@@ -1,0 +1,235 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec015.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: One holder per lane, in a dedicated verified state file. Behavior*: `gk lock --lane <lane> --program <program> [--ttl-min N] [--reason \u2026"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/015-lane-priority-lock/spec.md#FR-001",
+   "stage": "created",
+   "status": "supported",
+   "text": "One holder per lane, in a dedicated verified state file. Behavior*: `gk lock --lane <lane> --program <program> [--ttl-min N] [--reason TEXT]` acquires the lane's lock for a program (the agent). Lock state persists in LOCKS.json beside PAUSED.json \u2014 a mapping of lane to `{program, state, acquired_at, expires_at, ttl_min, reason, notify_chat}` \u2014 written ONLY through the FR-013 verified-write path (_write_text_file: verified temp file, atomic rename, read-back), exactly like the pause and hosts records. A second acquire on a lane already locked \u2014 in either state, ACTIVE or SUSPENDED \u2014 by a \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec015.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The lock is a lane-scoped admission filter, joined to spec 013's single admission evaluation; priority never trumps it. Behavior*: the \u2026"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/015-lane-priority-lock/spec.md#FR-002",
+   "stage": "created",
+   "status": "supported",
+   "text": "The lock is a lane-scoped admission filter, joined to spec 013's single admission evaluation; priority never trumps it. Behavior*: the dispatch pass evaluates the lock as one more admission gate inside the existing evaluation, after the pause/focus/stop gate and the host-hold gate: while a lane is ACTIVE-locked by program P, a submitted job on that lane is dispatch-eligible only if it is P's job (or maintenance, FR-008). A non-holder job is NOT refused, cancelled, or reordered in its record \u2014 it simply does not dispatch this pass; it stays submitted, its watermarks keep escalating (that \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec015.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Release is one command, effective at the sweep boundary, with a distinctly ledgered operator override. Behavior*: `gk unlock --lane <lane> \u2026"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/015-lane-priority-lock/spec.md#FR-003",
+   "stage": "created",
+   "status": "supported",
+   "text": "Release is one command, effective at the sweep boundary, with a distinctly ledgered operator override. Behavior*: `gk unlock --lane <lane> [--program <program>] [--force]` removes the lane's lock through the verified-write path. The actor discipline is uniform across lock verbs: --program names the actor. Release by the holder (--program equals the holder) ledgers lock_released with the actor. Release by anyone else requires --force (the operator override, the same precedent as gk reboot --force): it ledgers lock_released_override with holder and actor, and appends an outbox notice to the \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec015.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Global pause and focus never mutate lock state; focus and lock compose by conjunction. Behavior*: gk pause, gk focus, gk resume, and gk \u2026"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/015-lane-priority-lock/spec.md#FR-004",
+   "stage": "created",
+   "status": "supported",
+   "text": "Global pause and focus never mutate lock state; focus and lock compose by conjunction. Behavior*: gk pause, gk focus, gk resume, and gk start neither create, alter, nor clear any lock; LOCKS.json is not read or written by those commands' state transitions. While the fleet is paused or stopped, no dispatch happens anyway; when it resumes, every lock is exactly as it was. Admission composes by conjunction: a job dispatches only if it passes the pause/focus gate (spec 013 FR-002) AND, on an ACTIVE-locked lane, is the holder's (FR-002) \u2014 focus admitting a program does not admit it onto another \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec015.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: A lock can suspend and resume its own enforcement without surrendering the claim. Behavior*: gk lock --lane <lane> --suspend moves an \u2026"
+   ],
+   "id": "FR-005",
+   "kind": "requirement",
+   "source_ref": "specs/015-lane-priority-lock/spec.md#FR-005",
+   "stage": "created",
+   "status": "supported",
+   "text": "A lock can suspend and resume its own enforcement without surrendering the claim. Behavior*: gk lock --lane <lane> --suspend moves an ACTIVE lock to SUSPENDED: the lane flows as if unlocked (any program's jobs are dispatch-eligible), but the claim is remembered \u2014 a SUSPENDED lock still blocks NEW acquires by other programs (FR-001's refusal applies in both states). gk lock --lane <lane> --resume moves SUSPENDED back to ACTIVE without re-competing: no other program could have taken the lane meanwhile, so resuming never races. Both transitions go through the verified-write path and are ledgered \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec015.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Host drain and host holds are unaffected, in both directions. Behavior*: a host drain or going-down hold (spec 011 FR-006/FR-007 \u2026"
+   ],
+   "id": "FR-006",
+   "kind": "requirement",
+   "source_ref": "specs/015-lane-priority-lock/spec.md#FR-006",
+   "stage": "created",
+   "status": "supported",
+   "text": "Host drain and host holds are unaffected, in both directions. Behavior*: a host drain or going-down hold (spec 011 FR-006/FR-007 vocabulary: the going-down ingest, the per-host dispatch hold, gk host-resume, and spec 013 FR-005's pipeline drain settle) neither reads, blocks on, nor clears lock state, and a lock neither blocks nor is affected by any of them. The two compose only where they already meet \u2014 inside the dispatch evaluation, as independent conjunction terms (FR-002, FR-004): a job on a held host waits whether or not it holds the lane's lock, and a host-resume restores exactly the \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec015.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Every lock expires; expiry is a release by another name. Behavior*: every lock carries a TTL. The bounds are config (FR-011) \u2026"
+   ],
+   "id": "FR-007",
+   "kind": "requirement",
+   "source_ref": "specs/015-lane-priority-lock/spec.md#FR-007",
+   "stage": "created",
+   "status": "supported",
+   "text": "Every lock expires; expiry is a release by another name. Behavior*: every lock carries a TTL. The bounds are config (FR-011): lock.default_ttl_min (default 240) when --ttl-min is not given, and lock.max_ttl_min (default 1440); a --ttl-min outside [1, max] is REFUSED (exit 3) naming the bounds. Expiry is evaluated at dispatch time \u2014 at the head of the dispatch pass, and on entry to the lock/unlock commands \u2014 never by a separate timer. An expired lock is removed through the verified write and behaves EXACTLY like a release: the lane flows from that pass on, lock_expired is ledgered (lane \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec015.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Maintenance jobs bypass lane locks, and every bypass is ledgered. (RECOMMENDATION \u2014 flagged in the PR for owner ratification.) Behavior*: a \u2026"
+   ],
+   "id": "FR-008",
+   "kind": "requirement",
+   "source_ref": "specs/015-lane-priority-lock/spec.md#FR-008",
+   "stage": "created",
+   "status": "supported",
+   "text": "Maintenance jobs bypass lane locks, and every bypass is ledgered. (RECOMMENDATION \u2014 flagged in the PR for owner ratification.) Behavior*: a maintenance job (submit --maintenance \u2014 the operator's own infrastructure class, including the gatekeeper's internal gk-reboot- and gk-hold-/ gk-unhold- signal jobs) is dispatch-eligible on an ACTIVE-locked lane exactly as it is under a pause: the lock filter does not apply to it. Every maintenance dispatch that lands while its lane is ACTIVE-locked by a different program is ledgered lock_bypassed with the job id, key, lane, and holder. Rationale: the \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec015.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Lock state is visible on the board, in the outbox, and standalone. Behavior*: gk status renders a LOCKS section in all modes (running \u2026"
+   ],
+   "id": "FR-009",
+   "kind": "requirement",
+   "source_ref": "specs/015-lane-priority-lock/spec.md#FR-009",
+   "stage": "created",
+   "status": "supported",
+   "text": "Lock state is visible on the board, in the outbox, and standalone. Behavior*: gk status renders a LOCKS section in all modes (running, paused, focused, draining, stopped): one line per lock \u2014 lane, holder program, state (ACTIVE / SUSPENDED), acquired_at, expires_at, reason \u2014 or none when no lock stands. The waiting list in status additionally marks a waiting non-holder job on an ACTIVE-locked lane [lock-held by <program>], beside the existing pause/focus marks. gk lock --list prints the same section standalone. Lock events append outbox NOTIFY groups addressed to the holder's registered chat \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec015.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Nothing else moves; absence of the file is the old world. Behavior*: locks never cancel, preempt, suspend, or reorder a running run, and \u2026"
+   ],
+   "id": "FR-010",
+   "kind": "requirement",
+   "source_ref": "specs/015-lane-priority-lock/spec.md#FR-010",
+   "stage": "created",
+   "status": "supported",
+   "text": "Nothing else moves; absence of the file is the old world. Behavior*: locks never cancel, preempt, suspend, or reorder a running run, and never reorder the waiting set \u2014 the filter removes eligibility, it does not touch order (spec 013 FR-012's sort is evaluated exactly as before). Every lock mutation is an FR-013 verified write: a failed write leaves the prior LOCKS.json byte-identical and the command exits non-zero with nothing ledgered as done. Lock state survives a gatekeeper restart by construction (it is a file, read fresh by every command and pass; there is no in-memory lock state to \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec015.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Config and documentation currency. Behavior*: the lock tunables live in a new config section, lock (default_ttl_min 240, max_ttl_min 1440 \u2014 \u2026"
+   ],
+   "id": "FR-011",
+   "kind": "requirement",
+   "source_ref": "specs/015-lane-priority-lock/spec.md#FR-011",
+   "stage": "created",
+   "status": "supported",
+   "text": "Config and documentation currency. Behavior*: the lock tunables live in a new config section, lock (default_ttl_min 240, max_ttl_min 1440 \u2014 RECOMMENDATION values, flagged in the PR for owner ratification), validated fail-closed in the spec 011/013 style (non-integer, boolean, non-positive, or default > max each fail at load with a named error), and mirrored exactly in config/syncyard.example.yaml. SKILL.md, the skills-pack source (and its generated editions), the gatekeeper README, and the CHANGELOG describe the lock verbs in the same change, citing this spec. VERSION is NOT bumped by this \u2026"
+  }
+ ]
+}

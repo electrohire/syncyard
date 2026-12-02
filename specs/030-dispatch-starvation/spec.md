@@ -9,6 +9,8 @@ tray hardening batch). Execution order: after spec 029
 (H5), before the extension refresh (spec 031). This change
 carries the spec only.
 
+**Implementation status (2026-12-02)**: Implemented and shipped after ratification (the sweep's queue-starvation fix is in gatekeeper/gk.py). No test_spec030.py battery exists yet; its aee-claims.json rests at partially_supported until one lands.
+
 **Direction**: PROGRAM-STATUS.md backlog item (k), mechanism
 verified against the live gatekeeper source on 2026-11-05;
 tray red team attack 22 / item H11

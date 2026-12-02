@@ -1,0 +1,114 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec027.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The gatekeeper MUST record, per host with a tray beat, whether the reported build equals the current published tray release version, and \u2026"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/027-version-drift-detection/spec.md#FR-001",
+   "stage": "created",
+   "status": "supported",
+   "text": "The gatekeeper MUST record, per host with a tray beat, whether the reported build equals the current published tray release version, and MUST ledger transitions exactly once (tray_drift carrying both versions, tray_current)."
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec027.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: A failed or absent release-manifest read MUST leave the drift state unknown, never current; the status line MUST render unknown as unknown."
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/027-version-drift-detection/spec.md#FR-002",
+   "stage": "created",
+   "status": "supported",
+   "text": "A failed or absent release-manifest read MUST leave the drift state unknown, never current; the status line MUST render unknown as unknown."
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec027.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: gk status MUST show each host's tray build and its drift state on the host line."
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/027-version-drift-detection/spec.md#FR-003",
+   "stage": "created",
+   "status": "supported",
+   "text": "gk status MUST show each host's tray build and its drift state on the host line."
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec027.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The tray source battery MUST assert the .nsi VERSION define, the assembly AssemblyVersion / AssemblyFileVersion, and the BuildId string are \u2026"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/027-version-drift-detection/spec.md#FR-004",
+   "stage": "created",
+   "status": "supported",
+   "text": "The tray source battery MUST assert the .nsi VERSION define, the assembly AssemblyVersion / AssemblyFileVersion, and the BuildId string are all equal, and MUST fail when any one moves alone."
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec027.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The manifest read MUST ride an existing sweep cadence and cache; it MUST NOT add a per-status or per-minute poll (fleet GitHub discipline \u2026"
+   ],
+   "id": "FR-005",
+   "kind": "requirement",
+   "source_ref": "specs/027-version-drift-detection/spec.md#FR-005",
+   "stage": "created",
+   "status": "supported",
+   "text": "The manifest read MUST ride an existing sweep cadence and cache; it MUST NOT add a per-status or per-minute poll (fleet GitHub discipline: the release read is not a contents-API heartbeat read and is budgeted accordingly). Falsifier: Point a host's tray beat at an old build (or run an old tray in the venue): if gk status does not show that host behind within one sweep of the beat arriving, this spec has failed. Equally: break the manifest read and show any host as current \u2014 that is the failure this spec exists to prevent."
+  }
+ ]
+}

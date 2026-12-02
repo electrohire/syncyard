@@ -1,0 +1,172 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: runner/tray/test_tray_source.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: A connection state, computed on the tray's tick \u2014 The tray computes one of three connection states on each existing refresh tick, from the \u2026"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/018-tray-connection-indicator/spec.md#FR-001",
+   "stage": "created",
+   "status": "supported",
+   "text": "A connection state, computed on the tray's tick \u2014 The tray computes one of three connection states on each existing refresh tick, from the age of the newest available signal: CONNECTED \u2014 newest signal age \u2264 connection.stale_s (default 600 s). STALE \u2014 age \u2264 connection.down_s (default 900 s, mirroring the gatekeeper's host liveness limit). DISCONNECTED \u2014 age beyond connection.down_s, or"
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: runner/tray/test_tray_source.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The icon carries the connection state \u2014 The tray icon renders the connection state without conflating it with runner health: the existing \u2026"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/018-tray-connection-indicator/spec.md#FR-002",
+   "stage": "created",
+   "status": "supported",
+   "text": "The icon carries the connection state \u2014 The tray icon renders the connection state without conflating it with runner health: the existing runner dot (color by runner state) stays; connection is drawn as the icon's link mark \u2014 a small link glyph in the icon's corner, solid when CONNECTED, hollow/amber when STALE, and replaced by a broken-link mark (with the icon desaturated)"
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: runner/tray/test_tray_source.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The menu and tooltip say it in words \u2014 The tray menu gains a Connection line (and the tooltip carries the same text) of the form \u2026"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/018-tray-connection-indicator/spec.md#FR-003",
+   "stage": "created",
+   "status": "supported",
+   "text": "The menu and tooltip say it in words \u2014 The tray menu gains a Connection line (and the tooltip carries the same text) of the form: Connection: connected (heartbeat 42 s ago) Connection: stale (heartbeat 6 min ago) Connection: disconnected (no heartbeat for 22 min) Connection: unknown (no signal seen yet) The age is recomputed on the tick that opens/renders the"
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: runner/tray/test_tray_source.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Honesty about the signal set \u2014 When only the primary signal exists (today's fleet: the FR-009 snapshot publisher is unbuilt), the settings \u2026"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/018-tray-connection-indicator/spec.md#FR-004",
+   "stage": "created",
+   "status": "supported",
+   "text": "Honesty about the signal set \u2014 When only the primary signal exists (today's fleet: the FR-009 snapshot publisher is unbuilt), the settings dialog's Fleet section and the menu line's detail view state signal: backchannel heartbeat only. The indicator never implies a fleet-side confirmation it does not have. Acceptance (test)*: with no snapshot file present, the"
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: runner/tray/test_tray_source.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Thresholds are tray settings \u2014 connection.stale_s and connection.down_s live in tray-settings.json beside the other spec 014 settings \u2026"
+   ],
+   "id": "FR-005",
+   "kind": "requirement",
+   "source_ref": "specs/018-tray-connection-indicator/spec.md#FR-005",
+   "stage": "created",
+   "status": "supported",
+   "text": "Thresholds are tray settings \u2014 connection.stale_s and connection.down_s live in tray-settings.json beside the other spec 014 settings, edited through the existing settings dialog (validated: positive integers, stale < down; invalid values refused at save with the field named, prior values kept). Defaults reproduce FR-001's numbers exactly. Acceptance (test)*: round-trip and refusal cases in the"
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: runner/tray/test_tray_source.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Connection transitions are logged \u2014 Every connection state transition is written to the tray log with its timestamp and the signal age that \u2026"
+   ],
+   "id": "FR-006",
+   "kind": "requirement",
+   "source_ref": "specs/018-tray-connection-indicator/spec.md#FR-006",
+   "stage": "created",
+   "status": "supported",
+   "text": "Connection transitions are logged \u2014 Every connection state transition is written to the tray log with its timestamp and the signal age that caused it (connection CONNECTED -> STALE (heartbeat age 204 s)). No transition, no line \u2014 the log must be able to answer \"when did we lose the fleet?\" after the fact (the question the 2026-10-31 outage posed with no local answer)."
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: runner/tray/test_tray_source.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: No behavior change to supervision \u2014 The indicator is display only. It never starts, stops, or restarts a runner, never writes the signal \u2026"
+   ],
+   "id": "FR-007",
+   "kind": "requirement",
+   "source_ref": "specs/018-tray-connection-indicator/spec.md#FR-007",
+   "stage": "created",
+   "status": "supported",
+   "text": "No behavior change to supervision \u2014 The indicator is display only. It never starts, stops, or restarts a runner, never writes the signal files, and never gates any existing tray action on the connection state. A disconnected host's tray keeps supervising its runners exactly as today. Acceptance (test)*: the battery pins that the connection code path performs no process or signal-file writes (the"
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: runner/tray/test_tray_source.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Documentation in the same change \u2014 SKILL.md, the skills pack, the tray's README surface, and CHANGELOG.md describe the indicator, its three \u2026"
+   ],
+   "id": "FR-008",
+   "kind": "requirement",
+   "source_ref": "specs/018-tray-connection-indicator/spec.md#FR-008",
+   "stage": "created",
+   "status": "supported",
+   "text": "Documentation in the same change \u2014 SKILL.md, the skills pack, the tray's README surface, and CHANGELOG.md describe the indicator, its three states, and its signal honesty rule in this change (the standing currency rule). VERSION is not bumped by this spec (the spec 013 stack owns 0.4.0; a tray-only release decision is the owner's)."
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "gh extension (separate repo AXIOVEX/gh-syncyard)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Help and verb coverage at parity with the engine as of the last batch spec landed, proven by a parity check (the engine's verb list against \u2026"
+   ],
+   "id": "FR-031-01",
+   "kind": "requirement",
+   "source_ref": "specs/031-gh-extension-refresh/spec.md#FR-031-01",
+   "stage": "created",
+   "status": "draft",
+   "text": "Help and verb coverage at parity with the engine as of the last batch spec landed, proven by a parity check (the engine's verb list against the extension's), not by eye."
+  },
+  {
+   "boundary": [
+    "gh extension (separate repo AXIOVEX/gh-syncyard)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Install-path lookup covering this fleet's gatekeeper locations, with an honest failure when none is found."
+   ],
+   "id": "FR-031-02",
+   "kind": "requirement",
+   "source_ref": "specs/031-gh-extension-refresh/spec.md#FR-031-02",
+   "stage": "created",
+   "status": "draft",
+   "text": "Install-path lookup covering this fleet's gatekeeper locations, with an honest failure when none is found."
+  },
+  {
+   "boundary": [
+    "gh extension (separate repo AXIOVEX/gh-syncyard)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Version bump and release through the extension's own release path; only when the extension is solid and released does it become the front \u2026"
+   ],
+   "id": "FR-031-03",
+   "kind": "requirement",
+   "source_ref": "specs/031-gh-extension-refresh/spec.md#FR-031-03",
+   "stage": "created",
+   "status": "draft",
+   "text": "Version bump and release through the extension's own release path; only when the extension is solid and released does it become the front door used here."
+  }
+ ]
+}

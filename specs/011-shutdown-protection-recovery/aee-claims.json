@@ -1,0 +1,444 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/guard/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_golden.py (Phase 1 tasks T001-T003 marked done in tasks.md). Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: (Part D, below) is added : a controlled, drain-aware host reboot verb for the gatekeeper."
+   ],
+   "id": "FR-015",
+   "kind": "requirement",
+   "source_ref": "specs/011-shutdown-protection-recovery/spec.md#FR-015",
+   "stage": "created",
+   "status": "supported",
+   "text": "(Part D, below) is added : a controlled, drain-aware host reboot verb for the gatekeeper."
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/guard/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: (gk drain --host, the operator drain). Behavior: signal every running checkpoint-capable job on the host first, then set the host's drain \u2026"
+   ],
+   "id": "FR-007-A",
+   "kind": "requirement",
+   "source_ref": "specs/011-shutdown-protection-recovery/spec.md#FR-007-A",
+   "stage": "created",
+   "status": "draft",
+   "text": "(gk drain --host, the operator drain). Behavior: signal every running checkpoint-capable job on the host first, then set the host's drain hold, then wait per lane (the host's checkpoint window, FR-005) and print a per-job verdict \u2014 CHECKPOINTED, FINISHED, ENDED, or UNCHECKPOINTED with a named reason \u2014 exiting 0 exactly when no job is left uncheckpointed. Queued jobs on the host are never signaled; they wait under the drain hold. The verdict covers gatekeeper jobs only: no supervised work is registered until the FR-008 vehicle exists (Phase 4), and the verdict text says so. Acceptance mode \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/guard/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: (guard duty (a) \u2014 the block, immediately). The guard MUST register the OS shutdown block with a reason string naming the running-job count \u2026"
+   ],
+   "id": "FR-002-A",
+   "kind": "requirement",
+   "source_ref": "specs/011-shutdown-protection-recovery/spec.md#FR-002-A",
+   "stage": "created",
+   "status": "draft",
+   "text": "(guard duty (a) \u2014 the block, immediately). The guard MUST register the OS shutdown block with a reason string naming the running-job count as soon as it observes running work (pre-registered in steady state, so no registration race exists inside the shutdown's own countdown), and MUST veto a session-end attempt while a drain is incomplete. Acceptance mode: test (source battery, runner/guard/test_guard_source.py) + oracle at T006. *This does not establish* the block against a forced shutdown (/f, a critical session end): Windows law (the design envelope) says those cannot be reliably blocked \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/guard/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: (guard duty (b) \u2014 local hold raising). On a session-end signal the guard MUST raise the hold file of every running checkpoint-capable job \u2026"
+   ],
+   "id": "FR-008-A",
+   "kind": "requirement",
+   "source_ref": "specs/011-shutdown-protection-recovery/spec.md#FR-008-A",
+   "stage": "created",
+   "status": "draft",
+   "text": "(guard duty (b) \u2014 local hold raising). On a session-end signal the guard MUST raise the hold file of every running checkpoint-capable job it can see in the running-job registry, at the exact spec 013 paths carried by each registry entry, by local file creation only \u2014 no gatekeeper round-trip, no network call of any kind exists in the component. The registry is maintained by the transport workflows themselves (an entry written before the job runs, removed when it ends, aged out by its started stamp when orphaned): the guard covers exactly the checkpoint-capable set, the same set gk drain \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/guard/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: (guard duty (c) \u2014 the writer, fastest channel). The guard MUST write the going-down record \u2014 the Phase 1 shape exactly, dedupe keyed by \u2026"
+   ],
+   "id": "FR-003-A",
+   "kind": "requirement",
+   "source_ref": "specs/011-shutdown-protection-recovery/spec.md#FR-003-A",
+   "stage": "created",
+   "status": "draft",
+   "text": "(guard duty (c) \u2014 the writer, fastest channel). The guard MUST write the going-down record \u2014 the Phase 1 shape exactly, dedupe keyed by (host, ts) \u2014 BEFORE vetoing, through a verified write (temp file, read-back compare, rename), to the well-known host file the backchannel agent merges into the heartbeat payload. Channel, stated and justified: the heartbeat payload is the only input the shipped Phase 1 ingest reads, and the sweep already spends exactly one read of it per pass; the merge therefore adds no new API class, no new heartbeat format, and no ingest change \u2014 the fastest channel the \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/guard/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: (guard duty (d) \u2014 bounded release + re-issue). The guard MUST release the block when the registry empties (every running job checkpointed \u2026"
+   ],
+   "id": "FR-005-A",
+   "kind": "requirement",
+   "source_ref": "specs/011-shutdown-protection-recovery/spec.md#FR-005-A",
+   "stage": "created",
+   "status": "draft",
+   "text": "(guard duty (d) \u2014 bounded release + re-issue). The guard MUST release the block when the registry empties (every running job checkpointed or ended) or when the configured checkpoint window expires \u2014 the guard's own window_s, default 120 s, set independently of the gatekeeper's drain.window_s because the guard must act with the gatekeeper unreachable \u2014 MUST write a drain outcome record either way, and MUST then re-issue the pending action: a logoff via ExitWindowsEx, anything else as a restart. Restart is a named design decision for the owner's review: WM_QUERYENDSESSION cannot distinguish the \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/guard/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_golden.py (Phase 1 tasks T001-T003 marked done in tasks.md). Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Host liveness is a gatekeeper record. Behavior*: every host emits a liveness heartbeat the gatekeeper itself reads on its sweep cadence \u2026"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/011-shutdown-protection-recovery/spec.md#FR-001",
+   "stage": "created",
+   "status": "supported",
+   "text": "Host liveness is a gatekeeper record. Behavior*: every host emits a liveness heartbeat the gatekeeper itself reads on its sweep cadence (the backchannel heartbeat may be the transport, but the gatekeeper keeps its own last-seen timestamp per host and gk status shows host age next to runner state). A host older than a configurable threshold is shown DOWN, not merely stale. Acceptance*: test \u2014 a fixture host heartbeat aging past the threshold flips the status rendering to DOWN in the status battery; the sweep's host read is pinned by the golden battery so it costs no extra API class beyond what \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/guard/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The guard registers a shutdown block while work is active. Behavior*: a host-side guard component (running in the owner's session alongside \u2026"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/011-shutdown-protection-recovery/spec.md#FR-002",
+   "stage": "created",
+   "status": "draft",
+   "text": "The guard registers a shutdown block while work is active. Behavior*: a host-side guard component (running in the owner's session alongside the tray, and/or as the tray itself grown this duty) registers a shutdown block reason via ShutdownBlockReasonCreate whenever the host carries active gatekeeper jobs or running supervised work, and releases it the moment the host is idle. The registered reason names the counts (\"Syncyard: 2 jobs running, 1 supervised campaign \u2014 checkpointing before shutdown\"). A non-forced shutdown or logoff arriving while blocked is vetoed via WM_QUERYENDSESSION for the \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/guard/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_golden.py (Phase 1 tasks T001-T003 marked done in tasks.md). Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The going-down record is written first. Behavior*: the instant the guard detects an impending shutdown or logoff \u2014 before any drain step \u2014 \u2026"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/011-shutdown-protection-recovery/spec.md#FR-003",
+   "stage": "created",
+   "status": "supported",
+   "text": "The going-down record is written first. Behavior*: the instant the guard detects an impending shutdown or logoff \u2014 before any drain step \u2014 it writes a going-down record with verified-write discipline (spec 001's FR-012/FR-013 pattern: temp file, read-back verify, atomic rename): host, timestamp, trigger (shutdown / logoff / update / unknown), the active gatekeeper run ids, and the supervised-work ids with their checkpoint pointers. The record is written host-side *and* pushed to the gatekeeper through the backchannel, so a copy survives even if the host's disk state is the thing being lost. \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/guard/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_golden.py (Phase 1 tasks T001-T003 marked done in tasks.md). Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Shutdown events notify immediately. Behavior*: the going-down record's arrival at the gatekeeper produces a push through the existing \u2026"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/011-shutdown-protection-recovery/spec.md#FR-004",
+   "stage": "created",
+   "status": "supported",
+   "text": "Shutdown events notify immediately. Behavior*: the going-down record's arrival at the gatekeeper produces a push through the existing outbox mechanism to the owning chat and to every notify target registered on an affected run: \"host going down, N runs interrupted, drain in progress / drain skipped (forced).\" Notification rides the backchannel and the sweep's normal cadence; it never depends on the host staying up. Acceptance*: test \u2014 a fixture going-down record produces exactly one outbox group per affected notify registration and one to the owning chat, with no duplicates on re-sweep. This \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/guard/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: A bounded checkpoint window, then release. Behavior*: on a drain signal (from the guard, or from the deliberate-drain command of FR-007) \u2026"
+   ],
+   "id": "FR-005",
+   "kind": "requirement",
+   "source_ref": "specs/011-shutdown-protection-recovery/spec.md#FR-005",
+   "stage": "created",
+   "status": "draft",
+   "text": "A bounded checkpoint window, then release. Behavior*: on a drain signal (from the guard, or from the deliberate-drain command of FR-007), each active job and each supervised campaign gets a bounded window \u2014 configurable per lane, default 120 seconds \u2014 to reach a checkpoint and record its resume state. When every active unit has checkpointed, or the window expires, the guard releases the block and the shutdown proceeds. Units that did not checkpoint are named in the going-down record as uncheckpointed. Acceptance*: test \u2014 fixture units that checkpoint inside the window are recorded \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/guard/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_golden.py (Phase 1 tasks T001-T003 marked done in tasks.md). Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The gatekeeper records host-going-down against every affected run. Behavior*: on receiving a going-down record, the gatekeeper ledgers a \u2026"
+   ],
+   "id": "FR-006",
+   "kind": "requirement",
+   "source_ref": "specs/011-shutdown-protection-recovery/spec.md#FR-006",
+   "stage": "created",
+   "status": "supported",
+   "text": "The gatekeeper records host-going-down against every affected run. Behavior*: on receiving a going-down record, the gatekeeper ledgers a host_going_down event carrying the host, timestamp, and trigger, and annotates each affected job record with interrupted_by: host-shutdown and the going-down timestamp. Dispatch to that host stops immediately (the host is DOWN per FR-001 until its recovery handshake, FR-010); queued jobs for the host wait rather than rerouting \u2014 no silent venue fallback (spec 010 FR-004 is unchanged). Acceptance*: test \u2014 the golden battery drives a fixture going-down record \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/guard/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: A deliberate drain is one command. Behavior*: gk drain --host <host> (and the matching tray action) runs the owner-restart protocol of \u2026"
+   ],
+   "id": "FR-007",
+   "kind": "requirement",
+   "source_ref": "specs/011-shutdown-protection-recovery/spec.md#FR-007",
+   "stage": "created",
+   "status": "draft",
+   "text": "A deliberate drain is one command. Behavior*: gk drain --host <host> (and the matching tray action) runs the owner-restart protocol of scenario 2: pause dispatch to the host, signal active units to checkpoint, wait out the window, then print the verdict in plain language \u2014 CLEAN (nothing active, or everything checkpointed) or INTERRUPTING (naming what will be interrupted and whether each unit resumes or is lost). The command never shuts anything down itself; it tells the owner when *he* can. Acceptance*: oracle \u2014 the owner runs a deliberate drain on the production host during a quiet window \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/guard/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Supervised work is a first-class Syncyard vehicle (the anchor, generalized). Behavior*: Syncyard ships a supervised-work vehicle \u2026"
+   ],
+   "id": "FR-008",
+   "kind": "requirement",
+   "source_ref": "specs/011-shutdown-protection-recovery/spec.md#FR-008",
+   "stage": "created",
+   "status": "draft",
+   "text": "Supervised work is a first-class Syncyard vehicle (the anchor, generalized). Behavior*: Syncyard ships a supervised-work vehicle generalizing the proven anchor pattern: a supervisor process per campaign, a periodic ensure mechanism that relaunches a dead supervisor, and a heartbeat file the gatekeeper and the guard both read. A campaign is registered with the gatekeeper (program, key, checkpoint contract: what a completed unit looks like and how the campaign skips it on relaunch). Job-launched detached processes are explicitly *not* a vehicle \u2014 they die at job teardown on the fleet host \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/guard/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Runners return without an interactive logon. Behavior*: on host boot, every runner lane returns to online without the owner logging on \u2026"
+   ],
+   "id": "FR-009",
+   "kind": "requirement",
+   "source_ref": "specs/011-shutdown-protection-recovery/spec.md#FR-009",
+   "stage": "created",
+   "status": "draft",
+   "text": "Runners return without an interactive logon. Behavior*: on host boot, every runner lane returns to online without the owner logging on interactively. The spec requires the implementation phase to evaluate, on a test host, three shapes and pick by evidence: (a) service-mode runners \u2014 full boot independence, but session 0 cannot reliably reach the owner's WSL distro, GPU, audio, or bench devices (the reason spec 007 FR-003 forbids this conversion today; adopting it *amends spec 007* and narrows which job classes those lanes may carry); (b) autologon + tray \u2014 the tray starts the runners in a \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/guard/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Boot recovery is a sequenced handshake, not a hope. Behavior*: on host return, in order: (1) the WSL ensure mechanism (a Windows-side \u2026"
+   ],
+   "id": "FR-010",
+   "kind": "requirement",
+   "source_ref": "specs/011-shutdown-protection-recovery/spec.md#FR-010",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "Boot recovery is a sequenced handshake, not a hope. Behavior*: on host return, in order: (1) the WSL ensure mechanism (a Windows-side scheduled task, the proven anchor-ensure shape) starts the distro and verifies the backchannel agent answers with a fresh self-test; (2) runners return per FR-009; (3) supervised campaigns relaunch from their checkpoints per FR-008; (4) the host sends a recovery handshake to the gatekeeper carrying the going-down record it matches (or none \u2014 the forced / power-loss case) and its post-boot self-report. The gatekeeper keeps the host DOWN for dispatch until the \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/guard/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The gatekeeper reconciles every interrupted run against GitHub's truth. Behavior*: when a host's recovery handshake lands (or the host is \u2026"
+   ],
+   "id": "FR-011",
+   "kind": "requirement",
+   "source_ref": "specs/011-shutdown-protection-recovery/spec.md#FR-011",
+   "stage": "created",
+   "status": "draft",
+   "text": "The gatekeeper reconciles every interrupted run against GitHub's truth. Behavior*: when a host's recovery handshake lands (or the host is declared dead under FR-001/scenario 4), the sweep reconciles each run that was active at the going-down record \u2014 or, with no record, each run the gatekeeper believes was active on that host \u2014 by adopting GitHub's terminal state exactly once: completed / failed / cancelled / never-started. A never-started or host-killed run is closed in the gatekeeper with interrupted_by: host-shutdown and is *not* silently re-dispatched; re-dispatch is the owning program's \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/guard/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Every shutdown produces a recovery report, and loss is stated plainly. Behavior*: after reconciliation, the gatekeeper emits a recovery \u2026"
+   ],
+   "id": "FR-012",
+   "kind": "requirement",
+   "source_ref": "specs/011-shutdown-protection-recovery/spec.md#FR-012",
+   "stage": "created",
+   "status": "draft",
+   "text": "Every shutdown produces a recovery report, and loss is stated plainly. Behavior*: after reconciliation, the gatekeeper emits a recovery report to the owning chat covering: the shutdown (time, trigger, drained or forced), what was interrupted (each run and campaign by name), what resumed (campaigns relaunched, units skipped as already-complete), what was lost (runs closed without a verdict, units a campaign must redo, anything uncheckpointed), and the host's current state. Loss lines are never smoothed: a thing that was lost is listed as lost, with its name. A shutdown with zero loss says \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/guard/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The whole path is drilled, not just built. Behavior*: the release battery includes three drills on a test host: (1) cooperative shutdown \u2026"
+   ],
+   "id": "FR-013",
+   "kind": "requirement",
+   "source_ref": "specs/011-shutdown-protection-recovery/spec.md#FR-013",
+   "stage": "created",
+   "status": "draft",
+   "text": "The whole path is drilled, not just built. Behavior*: the release battery includes three drills on a test host: (1) cooperative shutdown with active fixture work (drain + checkpoint + recover); (2) forced shutdown mid-run (no drain; recover from records, report the loss); (3) host-never-returns (reconcile and close out from the gatekeeper side alone). Drills run in CI-adjacent form where the platform allows and as a scripted manual drill where it does not; a release with a red drill does not ship, per spec 010 FR-008's standing rule. Acceptance*: test \u2014 the three drill scripts exist, are \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "runner/guard/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Configuration, docs, and skill currency. Behavior*: the drain window, liveness threshold, and per-lane session requirements are config \u2026"
+   ],
+   "id": "FR-014",
+   "kind": "requirement",
+   "source_ref": "specs/011-shutdown-protection-recovery/spec.md#FR-014",
+   "stage": "created",
+   "status": "draft",
+   "text": "Configuration, docs, and skill currency. Behavior*: the drain window, liveness threshold, and per-lane session requirements are config (spec 010 FR-001 system), documented in the example config with defaults and failure modes. SECURITY.md gains a shutdown-and recovery section stating the protection level in this spec's own words (delay + drain + checkpoint + notify, never prevent) and the FR-009 boot shape's security tradeoff as chosen. SKILL.md and the skills pack gain the drain command, the supervised-work vehicle, and the host-DOWN states in the same change as the behavior (the standing \u2026"
+  }
+ ]
+}

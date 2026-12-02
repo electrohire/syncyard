@@ -14,6 +14,8 @@ rule: the GPU lane applies only to machines with GPUs).
 Execution order: after spec 027 (H3). This change carries
 the spec only.
 
+**Implementation status (2026-12-02)**: Implemented and shipped after ratification (settings resilience, per-machine lane sets, multi-instance runner supervision). No dedicated battery covers this spec yet; its aee-claims.json rests at partially_supported until one lands.
+
 **Direction**: the tray hardening batch from the 2026-11-05
 tray red team (TRAY-REDTEAM-2026-11-05.md, items H4 and H14;
 attacks 5, 6, 7, 20), plus the owner's per-machine lane-set

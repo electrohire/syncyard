@@ -1,0 +1,151 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec025.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The tray MUST write tray-heartbeat.json beside its log at startup and on a ~30 s wall-clock cadence while it runs, atomically (temp file + \u2026"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/025-tray-liveness-heartbeat/spec.md#FR-001",
+   "stage": "created",
+   "status": "supported",
+   "text": "The tray MUST write tray-heartbeat.json beside its log at startup and on a ~30 s wall-clock cadence while it runs, atomically (temp file + replace), with the fields named in the design. A failed write MUST NOT kill or stall the tray; the failure is logged on its first occurrence until a write succeeds again."
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec025.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The beat MUST carry the tray's real per-lane state at write time (a lane at its restart cap reads faulted: true), its build stamp, its pid \u2026"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/025-tray-liveness-heartbeat/spec.md#FR-002",
+   "stage": "created",
+   "status": "supported",
+   "text": "The beat MUST carry the tray's real per-lane state at write time (a lane at its restart cap reads faulted: true), its build stamp, its pid and session, and the gatekeeper host name from settings (heartbeatHost, default desktop; the settings writer MUST emit exactly the keys the reader consumes, battery-proven as for every settings key)."
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec025.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The backchannel agent MUST merge a present, non-empty tray object into its heartbeat payload under the key tray, from SYNCBC_TRAY_FILE (or \u2026"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/025-tray-liveness-heartbeat/spec.md#FR-003",
+   "stage": "created",
+   "status": "supported",
+   "text": "The backchannel agent MUST merge a present, non-empty tray object into its heartbeat payload under the key tray, from SYNCBC_TRAY_FILE (or its default), and MUST skip a missing, unreadable, or non-object file without failing the heartbeat \u2014 the guard merge's contract, verbatim."
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec025.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The gatekeeper MUST store each tray beat on its host's liveness record and MUST judge staleness relative to the carrying heartbeat's ts \u2026"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/025-tray-liveness-heartbeat/spec.md#FR-004",
+   "stage": "created",
+   "status": "supported",
+   "text": "The gatekeeper MUST store each tray beat on its host's liveness record and MUST judge staleness relative to the carrying heartbeat's ts against liveness.tray_stale_after_s (config-validated positive number, default 300). Transitions MUST ledger exactly once (tray_stale, tray_recovered)."
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec025.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: gk status MUST render the tray beat on the host line (beat time and build) and MUST mark a stale beat distinctly as the \u2026"
+   ],
+   "id": "FR-005",
+   "kind": "requirement",
+   "source_ref": "specs/025-tray-liveness-heartbeat/spec.md#FR-005",
+   "stage": "created",
+   "status": "supported",
+   "text": "gk status MUST render the tray beat on the host line (beat time and build) and MUST mark a stale beat distinctly as the agent-alive/tray-dead state. A host with no tray beat recorded renders no tray claim at all \u2014 the honest unknown, never a guessed state."
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec025.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The packaged watchdog (runner/tray/tray-watchdog.ps1) MUST: relaunch an absent tray whose exe exists; refuse to relaunch past 5 relaunches \u2026"
+   ],
+   "id": "FR-006",
+   "kind": "requirement",
+   "source_ref": "specs/025-tray-liveness-heartbeat/spec.md#FR-006",
+   "stage": "created",
+   "status": "supported",
+   "text": "The packaged watchdog (runner/tray/tray-watchdog.ps1) MUST: relaunch an absent tray whose exe exists; refuse to relaunch past 5 relaunches in any rolling hour, writing an owner-needed marker instead; write the owner-needed marker and never attempt a launch when the exe is missing; honor a standing stopped-by-user marker; and record every decision (relaunch, stand-down reason, cap, missing exe) in its log beside the tray log. The tray's Exit path MUST write the stopped-by-user marker and any tray start MUST clear it."
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec025.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The test batteries MUST fail before and pass after: the tray source battery pins the heartbeat writer (fields, atomic write, cadence \u2026"
+   ],
+   "id": "FR-007",
+   "kind": "requirement",
+   "source_ref": "specs/025-tray-liveness-heartbeat/spec.md#FR-007",
+   "stage": "created",
+   "status": "supported",
+   "text": "The test batteries MUST fail before and pass after: the tray source battery pins the heartbeat writer (fields, atomic write, cadence, settings parity, the Exit marker), the agent source battery pins the merge, and a gatekeeper scenario battery proves the judge (fresh beat stored and not stale; a beat lagging its carrier past the bound is stale, ledgered once across repeat sweeps, and shown in the status lines; a fresh beat recovers, ledgered once). Falsifier: Run the venue tray, kill it with the agent still beating, and watch one sweep: if gk status does not show the host's tray as stale (or \u2026"
+  }
+ ]
+}

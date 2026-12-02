@@ -1,0 +1,1154 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-01 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-01",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-01",
+   "stage": "created",
+   "status": "draft",
+   "text": "Cutover MUST be one move; \"rollback\" MUST NOT be claimed unless the rehearsed round-trip proof of section 1 exists and is current for the train (C1)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-02 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-02",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-02",
+   "stage": "created",
+   "status": "draft",
+   "text": "If the round trip cannot be proven, the cutover plan MUST carry a named state-freeze window instead of any rollback claim (C1)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-03 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-03",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-03",
+   "stage": "created",
+   "status": "draft",
+   "text": "The daemon MUST hold live records RAM-authoritative, serve a Unix socket, and enforce single-writer via flock shared with the fallback path (spec 032)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-04 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-04",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-04",
+   "stage": "created",
+   "status": "draft",
+   "text": "Dirty state MUST flush every 60 s and on transition with verified writes; flush health MUST be a snapshot field (spec 032)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-05 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-05",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-05",
+   "stage": "created",
+   "status": "draft",
+   "text": "The pre-dispatch record MUST be written off-VM and confirmed before dispatch; dispatch MUST work mid-wave (spec 032)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-06 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-06",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-06",
+   "stage": "created",
+   "status": "draft",
+   "text": "Control files MUST be a fifth RAM class; the mirror lift leg MUST migrate to a gk dispatch verb before/with cutover; the born-denied cure rule (one self-restart across a clear window) MUST hold (spec 032 kickoff decisions)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-07 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-07",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-07",
+   "stage": "created",
+   "status": "draft",
+   "text": "The daemon MUST be on the memory-watchdog exclusion set before cutover (C2)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-08 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-08",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-08",
+   "stage": "created",
+   "status": "draft",
+   "text": "Dispatch MUST be a two-phase ledgered protocol with a GitHub-verifiable idempotency key (C2 / ERR-01 support)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-09 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-09",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-09",
+   "stage": "created",
+   "status": "draft",
+   "text": "A daemon MUST dispatch only while holding the current fencing epoch, acquired by CAS on the off-VM record's blob sha (H1)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-10 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-10",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-10",
+   "stage": "created",
+   "status": "draft",
+   "text": "Boot reconciliation MUST be mandatory, MUST resolve disagreements in GitHub's favor, MUST ledger divergences, and MUST never overwrite a payload verdict (ERR-07)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-11 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-11",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-11",
+   "stage": "created",
+   "status": "draft",
+   "text": "Gatekeeper state MUST live in a state home independent of code location."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-12 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-12",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-12",
+   "stage": "created",
+   "status": "draft",
+   "text": "Lanes MUST bind to venues, not runner labels; occupancy MUST be settle-first, the scan work-conserving, caps exact, starvation ledgered once per episode (spec 030 fold-in)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-13 in specs/038-rust-core-architecture/spec.md runs and passes",
+    "Named acceptance test T038-14 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-13",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-13",
+   "stage": "created",
+   "status": "draft",
+   "text": "Mini-server battery legs 2 and 3 (desktop-submitted container job on the local Docker venue; same with desktop off) MUST pass before the lane model is done."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-15 in specs/038-rust-core-architecture/spec.md runs and passes",
+    "Named acceptance test T038-16 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-14",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-14",
+   "stage": "created",
+   "status": "draft",
+   "text": "Declared job needs MUST be enforced as hard limits; measured-vs-declared MUST be ledgered per program; repeat under-declaration MUST widen enforced envelopes (H3)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-17 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-15",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-15",
+   "stage": "created",
+   "status": "draft",
+   "text": "Capability records MUST carry observation time; placement MUST refuse stale records with a ledgered named constraint; unknown MUST record as unknown (M7)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-18 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-16",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-16",
+   "stage": "created",
+   "status": "draft",
+   "text": "Opportunistic nodes MUST be classed non-requireable; distributed-inference node loss mid-job MUST be job failure, never silent degradation (M2)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-19 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-17",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-17",
+   "stage": "created",
+   "status": "draft",
+   "text": "Docker execution MUST use only the four shared images pinned by digest with multi-arch manifests; warm containers; persistent named volumes (spec 033)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-20 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-18",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-18",
+   "stage": "created",
+   "status": "draft",
+   "text": "Job containers MUST be non-root, read-only rootfs, drop-all-caps, secrets via per-job tmpfs removed at job end, deny-by-default egress with per-image allowlists; the Docker socket MUST never be mounted (spec 033)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-21 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-19",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-19",
+   "stage": "created",
+   "status": "draft",
+   "text": "Job start MUST assert secret absence everywhere a prior job could have written; a planted leftover MUST block start and MUST never be readable (M1)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-22 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-20",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-20",
+   "stage": "created",
+   "status": "draft",
+   "text": "The Windows VM venue MUST use KVM/libvirt with MSDM/SLIC + SMBIOS passthrough, guests pinned per host, activation proof before first job (section 5)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-23 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-21",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-21",
+   "stage": "created",
+   "status": "draft",
+   "text": "Guest activation MUST be continuously probed on heartbeat; deactivation MUST take the venue offline with a named constraint; machine type/SMBIOS MUST be pinned in version control (H2)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-24 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-22",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-22",
+   "stage": "created",
+   "status": "draft",
+   "text": "Every binary MUST ship linux-aarch64 alongside linux-x86_64 and windows-x86_64; the four images MUST publish multi-arch manifests."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-25 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-23",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-23",
+   "stage": "created",
+   "status": "draft",
+   "text": "Ghost reconciliation MUST be a built-in function completing records truthfully from GitHub evidence with a ledgered repair event per record (section 6)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-26 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-24",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-24",
+   "stage": "created",
+   "status": "draft",
+   "text": "Before any ghost is completed, a pause record or per-job holds MUST cover every waiting non-maintenance job; holds MUST release only by named operator act (backlog (o))."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-27 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-25",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-25",
+   "stage": "created",
+   "status": "draft",
+   "text": "Every multi-destination publish MUST write and read-back-verify every destination before reporting success (ERR-04; defect-named test in FR-038-42)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-28 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-26",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-26",
+   "stage": "created",
+   "status": "draft",
+   "text": "Every lock MUST be taken over when its owner is provably dead, regardless of age, and never while its owner lives (ERR-05)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-29 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-27",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-27",
+   "stage": "created",
+   "status": "draft",
+   "text": "Tailnet-IP-bound services MUST be systemd-owned with a readiness wait for the tailnet address."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-30 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-28",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-28",
+   "stage": "created",
+   "status": "draft",
+   "text": "Pins MUST be compared mechanically from source records; eyeball comparison MUST NOT be a verification step anywhere."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-31 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-29",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-29",
+   "stage": "created",
+   "status": "draft",
+   "text": "Fleet names MUST be tower-compute, laptop-bench, mini-server, sbc-inference, tower-offsite, air-inference; anchor resolution failure MUST stop placement as a named constraint (M5)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-32 in specs/038-rust-core-architecture/spec.md runs and passes",
+    "Named acceptance test T038-33 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-30",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-30",
+   "stage": "created",
+   "status": "draft",
+   "text": "The ACL matrix MUST be a versioned artifact with automated deny-case probes per node class; backup keys MUST be held off the backup target (M5)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-34 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-31",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-31",
+   "stage": "created",
+   "status": "draft",
+   "text": "Harvest MUST quarantine foreign marker lines (with spec 034 FR-034-08)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-35 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-32",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-32",
+   "stage": "created",
+   "status": "draft",
+   "text": "Killing the daemon at any dispatch step MUST yield zero double and zero lost dispatches after reconciliation (ERR-01)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-36 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-33",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-33",
+   "stage": "created",
+   "status": "draft",
+   "text": "VM loss MUST lose no dispatched job, verdict, or recorded submit; unrecorded acknowledged submits MUST be named at reconciliation (ERR-02)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-37 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-34",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-34",
+   "stage": "created",
+   "status": "draft",
+   "text": "Host power loss MUST leave jobs in named recoverable states, reconciled from GitHub evidence before new lane work (ERR-03)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-38 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-35",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-35",
+   "stage": "created",
+   "status": "draft",
+   "text": "Migration MUST round-trip losslessly with a per-record manifest; any failure MUST block cutover (ERR-06)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-39 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-36",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-36",
+   "stage": "created",
+   "status": "draft",
+   "text": "A detected write wave MUST switch writers to fail-fast with a named ledger constraint and bounded retries; no pass may die on an uncaught write error (ERR-08)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-40 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-37",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-37",
+   "stage": "created",
+   "status": "draft",
+   "text": "Every component MUST self-start from its own state after any restart and announce recovered state and gaps by name (ERR-09)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-41 in specs/038-rust-core-architecture/spec.md runs and passes",
+    "Named acceptance test T038-42 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-38",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-38",
+   "stage": "created",
+   "status": "draft",
+   "text": "All components MUST share one version number from one VERSION source on one release train; settings MUST live inside the one app as a separate surface (Q3/Q7)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-43 in specs/038-rust-core-architecture/spec.md runs and passes",
+    "Named acceptance test T038-44 in specs/038-rust-core-architecture/spec.md runs and passes",
+    "Named acceptance test T038-45 in specs/038-rust-core-architecture/spec.md runs and passes",
+    "Named acceptance test T038-46 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-39",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-39",
+   "stage": "created",
+   "status": "draft",
+   "text": "Reporting MUST satisfy REP-01..07: exactly-one-per-channel, structured dedupe, daily cap with digest, diagnostics bundles, mechanical severity, private-only with credential scan, issue-only reporting credential (H5)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-47 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-40",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-40",
+   "stage": "created",
+   "status": "draft",
+   "text": "Dispatch, state, publish, and reporting MUST use separate least-privilege credentials; the reporting credential MUST NOT dispatch and the state credential MUST NOT write code/workflows (C5)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-48 in specs/038-rust-core-architecture/spec.md runs and passes",
+    "Named acceptance test T038-49 in specs/038-rust-core-architecture/spec.md runs and passes",
+    "Named acceptance test T038-50 in specs/038-rust-core-architecture/spec.md runs and passes",
+    "Named acceptance test T038-51 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-41",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-41",
+   "stage": "created",
+   "status": "draft",
+   "text": "Auto-fix MUST satisfy FIX-01..08: enumerated recipes, per-cycle/daily budgets with backoff, latch-off after two failures, acyclic supervision, never-fix list, hardware verify-and-revert, ledgered attempts, global kill switch (H4)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-52 in specs/038-rust-core-architecture/spec.md runs and passes",
+    "Named acceptance test T038-53 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-42",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-42",
+   "stage": "created",
+   "status": "draft",
+   "text": "The two 2026-11-06 publisher defects MUST be regression-tested by defect name: single-path publish and stranded lock."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-54 in specs/038-rust-core-architecture/spec.md runs and passes",
+    "Named acceptance test T038-55 in specs/038-rust-core-architecture/spec.md runs and passes",
+    "Named acceptance test T038-56 in specs/038-rust-core-architecture/spec.md runs and passes",
+    "Named acceptance test T038-57 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-43",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-43",
+   "stage": "created",
+   "status": "draft",
+   "text": "Updates MUST satisfy UPD-01..09: one version, canary-first staged rollout, identity+synthetic-job health gate, local rollback without network or console window, updater travels alone, no interruption of running jobs, dual-channel hash pinning until signing, compatibility matrix, full ledgering (C3/C4/M6)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-58 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-44",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-44",
+   "stage": "created",
+   "status": "draft",
+   "text": "Until the OV certificate (owner purchase act) is live, auto-update MUST be disabled on any host with neither signing nor dual-channel pinning in force (C4)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-59 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-45",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-45",
+   "stage": "created",
+   "status": "draft",
+   "text": "Host profiles MUST apply transactionally: restore point/snapshot first, health gate after, automatic revert on failure, one machine at a time (M4)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-60 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-46",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-46",
+   "stage": "created",
+   "status": "draft",
+   "text": "Every record MUST carry a monotonic per-source sequence beside wall-clock time; reconciliation ordering MUST use sequence (L4)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-61 in specs/038-rust-core-architecture/spec.md runs and passes",
+    "Named acceptance test T038-62 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-47",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-47",
+   "stage": "created",
+   "status": "draft",
+   "text": "Tower-offsite MUST be in the host test matrix as the Linux tray test host, passing (a) windowless COSMIC coexistence and (b) timer-under-masked-sleep proofs from box records."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-63 in specs/038-rust-core-architecture/spec.md runs and passes",
+    "Named acceptance test T038-64 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-48",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-48",
+   "stage": "created",
+   "status": "draft",
+   "text": "Raw-drive jobs MUST route through the elevated kit path and say so in the record; the kit MUST open devices via a proper device handle (writer-route defects, 2026-11-06)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-65 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-49",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-49",
+   "stage": "created",
+   "status": "draft",
+   "text": "The iSMART fold-in MUST stage by consequence: read-only/build first, flash only after the named clean-job count plus the native-venue simulation scenario, per-job owner go for flash until then (H7)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-66 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-50",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-50",
+   "stage": "created",
+   "status": "draft",
+   "text": "The program MUST deliver: a threat model document, a diagnostics privacy/retention rule, a Python decommissioning plan, and a stated GitHub API budget with per-component shares and 403 stand-down (missing items 2, 3, 6, 7)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-67 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-51",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-51",
+   "stage": "created",
+   "status": "draft",
+   "text": "The control plane's end-state MUST be one home: the server migration (with fencing) is specced under this spec; two control-plane homes MUST never be a steady state (missing item 5)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-68 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-52",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-52",
+   "stage": "created",
+   "status": "draft",
+   "text": "The door repo's workflows MUST be versioned and pinned under this spec's ownership until a replacement is specced (missing item 4)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-69 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-53",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-53",
+   "stage": "created",
+   "status": "draft",
+   "text": "The Rust core MUST expose an MCP server (submission/status, capability registry, streaming progress, incident reporting, log harvest); the gh syncyard extension MUST be solid first, the Muse connector a thin wrapper after (sequencing ruling)."
+  },
+  {
+   "boundary": [
+    "Rust core (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T038-70 in specs/038-rust-core-architecture/spec.md runs and passes"
+   ],
+   "id": "FR-038-54",
+   "kind": "requirement",
+   "source_ref": "specs/038-rust-core-architecture/spec.md#FR-038-54",
+   "stage": "created",
+   "status": "draft",
+   "text": "No component of the core MAY open a visible console window on any platform, ever (fleet hard constraint)."
+  }
+ ]
+}

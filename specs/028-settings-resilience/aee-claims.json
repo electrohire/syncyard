@@ -1,0 +1,151 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Settings save MUST be atomic (temp + replace) and MUST keep the last good file as .bak; load MUST fall back live file \u2192 .bak \u2192 machine \u2026"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/028-settings-resilience/spec.md#FR-001",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "Settings save MUST be atomic (temp + replace) and MUST keep the last good file as .bak; load MUST fall back live file \u2192 .bak \u2192 machine profile \u2192 compiled defaults, logging which source won whenever it is not the live file."
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The tray MUST read its per-machine default profile from data installed beside the exe (never compiled constants naming another machine's \u2026"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/028-settings-resilience/spec.md#FR-002",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "The tray MUST read its per-machine default profile from data installed beside the exe (never compiled constants naming another machine's paths); the profile carries at least runner root, fleet path, heartbeat path, heartbeatHost, stale bounds, and the lane set."
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: When the runner root is missing or no enabled lane directory exists under it, the tray MUST present \"supervising nothing\" in its menu \u2026"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/028-settings-resilience/spec.md#FR-003",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "When the runner root is missing or no enabled lane directory exists under it, the tray MUST present \"supervising nothing\" in its menu header and in its heartbeat, and MUST NOT present a normal all-up state."
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The tray's runner table MUST be built from the machine's lane set; a lane with no directory on the machine MUST NOT appear in the menu, the \u2026"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/028-settings-resilience/spec.md#FR-004",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "The tray's runner table MUST be built from the machine's lane set; a lane with no directory on the machine MUST NOT appear in the menu, the status window, or the heartbeat."
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: A lane with multiple instance directories MUST be supervised per instance (liveness, restart, cap), with the lane's surfaces aggregating \u2026"
+   ],
+   "id": "FR-005",
+   "kind": "requirement",
+   "source_ref": "specs/028-settings-resilience/spec.md#FR-005",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "A lane with multiple instance directories MUST be supervised per instance (liveness, restart, cap), with the lane's surfaces aggregating its instances; the heartbeat MUST report each instance's state."
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Restart history and Faulted state MUST persist across tray restarts (disk-backed), so the restart cap is a property of the lane instance \u2026"
+   ],
+   "id": "FR-006",
+   "kind": "requirement",
+   "source_ref": "specs/028-settings-resilience/spec.md#FR-006",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "Restart history and Faulted state MUST persist across tray restarts (disk-backed), so the restart cap is a property of the lane instance, not of the tray process."
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Listener identity MUST be the exact runner directory (the listener exe's directory equals the lane instance dir), never a path-prefix \u2026"
+   ],
+   "id": "FR-007",
+   "kind": "requirement",
+   "source_ref": "specs/028-settings-resilience/spec.md#FR-007",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "Listener identity MUST be the exact runner directory (the listener exe's directory equals the lane instance dir), never a path-prefix match, in both the tray and runner/runner-watchdog.ps1 (red team H14). Falsifier: In the venue: corrupt the settings file mid-save (kill during write) and restart the tray on a laptop-shaped profile \u2014 if it loads anything but the last good settings or the laptop profile, or presents a normal icon while its runner root is absent, this spec has failed. Equally: stop one of three instances of a multi-instance lane \u2014 if the tray neither restarts it nor reports it \u2026"
+  }
+ ]
+}

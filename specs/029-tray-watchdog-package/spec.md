@@ -12,6 +12,8 @@ defined and shipped by spec 025 (H1) FR-006; this spec makes
 it an installed, versioned part of every machine's tray
 install.
 
+**Implementation status (2026-12-02)**: Implemented and shipped after ratification (runner/tray-watchdog.ps1, tray-watchdog.ps1, tray-watchdog-task.xml). No dedicated battery covers this spec yet; its aee-claims.json rests at partially_supported until one lands.
+
 **Direction**: the tray hardening batch from the 2026-11-05
 tray red team (TRAY-REDTEAM-2026-11-05.md, item H5; attacks
 1, 10, 14, 15).

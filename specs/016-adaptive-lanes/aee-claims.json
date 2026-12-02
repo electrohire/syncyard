@@ -1,0 +1,193 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec016.py, gatekeeper/test_per_host_cwd.py, gatekeeper/test_profile_suggest.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Lanes live in named profiles; exactly one is active. Behavior*: the config's lanes section becomes a profile table: lanes.active_profile (a \u2026"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/016-adaptive-lanes/spec.md#FR-001",
+   "stage": "created",
+   "status": "supported",
+   "text": "Lanes live in named profiles; exactly one is active. Behavior*: the config's lanes section becomes a profile table: lanes.active_profile (a profile name), lanes.auto_default (FR-004; default false), `lanes. capability_max_age_min (FR-005; default 60), and lanes. profiles.<name>` \u2014 each profile a lane table in the pre-016 per-lane shape (host, runner_label, concurrency, queued/executing watermarks) plus the FR-002 fields. The loader validates the whole table, then *resolves* the active profile's enabled lanes into the flat lane mapping every existing consumer reads (cfg[\"lanes\"]), and exposes \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec016.py, gatekeeper/test_per_host_cwd.py, gatekeeper/test_profile_suggest.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: A profile may define lanes from scratch, and validation is fail-closed. Behavior*: a lane in any profile is a mapping with the pre-016 \u2026"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/016-adaptive-lanes/spec.md#FR-002",
+   "stage": "created",
+   "status": "supported",
+   "text": "A profile may define lanes from scratch, and validation is fail-closed. Behavior*: a lane in any profile is a mapping with the pre-016 fields plus optional resource_class (cpu gpu | any, default any), duration_band ([lo, hi] in minutes, either end nullable for an open band, default open), enabled (boolean, default true), and workflow (a declared workflow name pinning the lane to that one workflow, default unpinned). Validation rejects, each with a named ConfigError at load: a profile or lane name outside ^[a-z][a-z0-9-]*$; a duplicate lane name within a profile (the subset parser already \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec016.py, gatekeeper/test_per_host_cwd.py, gatekeeper/test_profile_suggest.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Jobs declare resource hints at submit. Behavior*: gk submit gains --needs-cpu N, needs-ram-mb N, --needs-storage-mb N (non-negative \u2026"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/016-adaptive-lanes/spec.md#FR-003",
+   "stage": "created",
+   "status": "supported",
+   "text": "Jobs declare resource hints at submit. Behavior*: gk submit gains --needs-cpu N, needs-ram-mb N, --needs-storage-mb N (non-negative integers; a negative value is a usage refusal, exit 2) and needs-gpu [VRAM_MB] (the flag alone declares a GPU need with the size open; a value declares a minimum VRAM), plus --venue <auto|native|wsl|docker> (default auto). Hints and venue are recorded on the job (needs, venue) for any submission, explicit lane or auto: on an explicitly laned job they are informational only \u2014 auto never overrides an explicit lane (FR-004) \u2014 and on an auto job they are scoring \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec016.py, gatekeeper/test_per_host_cwd.py, gatekeeper/test_profile_suggest.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: --lane auto opts in; the default does not move. Behavior*: gk submit --lane auto submits a job with no lane (lane: null, lane_request \u2026"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/016-adaptive-lanes/spec.md#FR-004",
+   "stage": "created",
+   "status": "supported",
+   "text": "--lane auto opts in; the default does not move. Behavior*: gk submit --lane auto submits a job with no lane (lane: null, lane_request: \"auto\"), resolved by the sweep under FR-006. --lane may be omitted only when config lanes.auto_default is true, in which case the omission means auto; with it false (the default \u2014 RECOMMENDATION, flagged in the PR), an omitted lane is the usage error it has always effectively been, so every existing submitter sees zero change unless it opts in. Resolution happens once, at the head of the first dispatch pass that sees the job submitted, and the resolved lane is \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec016.py, gatekeeper/test_per_host_cwd.py, gatekeeper/test_profile_suggest.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Hosts carry a normalized capability snapshot, probed per platform, honest when unknown. Behavior*: a host's capability snapshot is a record \u2026"
+   ],
+   "id": "FR-005",
+   "kind": "requirement",
+   "source_ref": "specs/016-adaptive-lanes/spec.md#FR-005",
+   "stage": "created",
+   "status": "supported",
+   "text": "Hosts carry a normalized capability snapshot, probed per platform, honest when unknown. Behavior*: a host's capability snapshot is a record in the gatekeeper's host-state file (hosts.json, beside the liveness record, under the host's capability key): `{platform, hostname, cpu_cores, cpu_model, cpu_load_1m, ram_total_mb, ram_free_mb, storage_free_gb, gpus: [{name, vram_mb, class}], venues, probed_at}` \u2014 where class is discrete | unified | none, venues lists the execution venues the probe actually found (native, wsl, docker), and every measured field may be null: unknown is recorded as unknown \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec016.py, gatekeeper/test_per_host_cwd.py, gatekeeper/test_profile_suggest.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Auto scoring: eligible lanes only, deterministic, fully recorded. Behavior*: for an auto job, the sweep builds the candidate set from the \u2026"
+   ],
+   "id": "FR-006",
+   "kind": "requirement",
+   "source_ref": "specs/016-adaptive-lanes/spec.md#FR-006",
+   "stage": "created",
+   "status": "supported",
+   "text": "Auto scoring: eligible lanes only, deterministic, fully recorded. Behavior*: for an auto job, the sweep builds the candidate set from the active profile's resolved lanes and applies hard eligibility first. A lane is *ineligible* when: its host does not route the job's workflow (including a lane workflow pin); its host is under a going-down dispatch hold; it is ACTIVE-locked by another program and the job is not maintenance (spec 015 FR-002's rule, applied at routing time so auto can never resolve onto a lane the dispatch pass would then hold \u2014 and the dispatch pass re-checks the lock anyway \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec016.py, gatekeeper/test_per_host_cwd.py, gatekeeper/test_profile_suggest.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Auto is subordinate, and estimates are advisory forever. Behavior*: auto never overrides: an explicitly named lane (resolution simply never \u2026"
+   ],
+   "id": "FR-007",
+   "kind": "requirement",
+   "source_ref": "specs/016-adaptive-lanes/spec.md#FR-007",
+   "stage": "created",
+   "status": "supported",
+   "text": "Auto is subordinate, and estimates are advisory forever. Behavior*: auto never overrides: an explicitly named lane (resolution simply never runs for such jobs); any human decision (a human priority, a focus selector, a lock, a hold \u2014 resolution composes with all of them as one more eligibility term, and the dispatch pass's own gates apply unchanged after resolution); the profile pin (candidates come only from the active profile on the fleet's own configured hosts \u2014 auto never invents a lane, a profile, or a host); and the budget guard (the sweep's stand-down still suppresses the whole \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec016.py, gatekeeper/test_per_host_cwd.py, gatekeeper/test_profile_suggest.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Status shows the profile, the capabilities, and every auto decision's why. Behavior*: gk status prints the active profile (name, resolved \u2026"
+   ],
+   "id": "FR-008",
+   "kind": "requirement",
+   "source_ref": "specs/016-adaptive-lanes/spec.md#FR-008",
+   "stage": "created",
+   "status": "supported",
+   "text": "Status shows the profile, the capabilities, and every auto decision's why. Behavior*: gk status prints the active profile (name, resolved lanes, whether auto is opt-in or default) beside the mode banners; a CAPABILITY section rendering each host's snapshot (platform, CPU cores, RAM total, GPU count, venues, probed_at, fresh/STALE) or `unknown (no probe recorded)`; and in the waiting list, an unresolved auto job renders lane auto with `[auto: no fit yet \u2014 <reasons>]` from its last evaluation, while a resolved auto job carries [auto\u2192<lane> score=<n>] (plus degraded when its evaluation was) from \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec016.py, gatekeeper/test_per_host_cwd.py, gatekeeper/test_profile_suggest.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Config and documentation currency. Behavior*: the routing knobs live in the lanes section (FR-001) validated fail-closed and mirrored \u2026"
+   ],
+   "id": "FR-009",
+   "kind": "requirement",
+   "source_ref": "specs/016-adaptive-lanes/spec.md#FR-009",
+   "stage": "created",
+   "status": "supported",
+   "text": "Config and documentation currency. Behavior*: the routing knobs live in the lanes section (FR-001) validated fail-closed and mirrored exactly in config/syncyard.example.yaml, whose adopter examples are updated to the profile shape (a pre-016 flat example would teach a shape the loader now refuses). SKILL.md, the skills-pack source (and its generated editions), the gatekeeper README, and the CHANGELOG describe profiles, custom lanes, the hint flags, gk profile, `gk probe-host`, and auto routing in the same change, citing this spec. VERSION is NOT bumped by this change: spec 013 owns 0.4.0 on \u2026"
+  }
+ ]
+}

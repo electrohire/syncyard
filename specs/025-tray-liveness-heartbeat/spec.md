@@ -9,6 +9,8 @@ all specs and approve all decisions based on your
 recommendations"). Execution order for the hardening batch:
 H1 first. This change carries the spec and the implementation.
 
+**Implementation status (2026-12-02)**: Implemented (the ratifying change carried the implementation, per the status above) and covered by gatekeeper/test_spec025.py.
+
 **Direction**: the tray hardening batch from the 2026-11-05
 tray red team (TRAY-REDTEAM-2026-11-05.md, item H1; attacks 1,
 14, 21; inventory section 1.10).

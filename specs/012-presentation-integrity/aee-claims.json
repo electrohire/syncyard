@@ -1,0 +1,202 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "runner/tray/",
+    "gatekeeper status surfaces"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Deterministic status rendering. A new gk report <job-id|key> command renders a fixed-format evidence block from the queue record and ledger \u2026"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/012-presentation-integrity/spec.md#FR-001",
+   "stage": "created",
+   "status": "draft",
+   "text": "Deterministic status rendering. A new gk report <job-id|key> command renders a fixed-format evidence block from the queue record and ledger lines only: job id, key, program, state, run id, conclusion, and the record's verdict lines quoted verbatim, plus the SHA-256 of the queue record file. This block is the only sanctioned text for forwarding a job's status; coordinators forward it verbatim rather than paraphrasing it."
+  },
+  {
+   "boundary": [
+    "runner/tray/",
+    "gatekeeper status surfaces"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Outbound validation. A gk verify-text command takes a draft message and a set of cited job records and fails (exit non-zero, listing each \u2026"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/012-presentation-integrity/spec.md#FR-002",
+   "stage": "created",
+   "status": "draft",
+   "text": "Outbound validation. A gk verify-text command takes a draft message and a set of cited job records and fails (exit non-zero, listing each offender) if the draft contains any run identifier, verdict line, count, or timestamp that does not appear in the cited records. Intended to gate coordinator forwards and program-chat status posts alike."
+  },
+  {
+   "boundary": [
+    "runner/tray/",
+    "gatekeeper status surfaces"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Terminal-only admissibility (doctrine). SKILL.md, the skills pack, and the gatekeeper README state as doctrine: interim deliveries of \u2026"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/012-presentation-integrity/spec.md#FR-003",
+   "stage": "created",
+   "status": "draft",
+   "text": "Terminal-only admissibility (doctrine). SKILL.md, the skills pack, and the gatekeeper README state as doctrine: interim deliveries of in-flight work are non-evidence; a status is admissible only from a queue record carrying a log_harvested ledger event, read from the stored record. Interim material may be reported only as \"still running\" with elapsed time."
+  },
+  {
+   "boundary": [
+    "runner/tray/",
+    "gatekeeper status surfaces"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Sweep reconciliation against GitHub. Each sweep's existing batched run-list pass also diffs GitHub runs against ledger and queue and \u2026"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/012-presentation-integrity/spec.md#FR-004",
+   "stage": "created",
+   "status": "draft",
+   "text": "Sweep reconciliation against GitHub. Each sweep's existing batched run-list pass also diffs GitHub runs against ledger and queue and ledgers an integrity_alert event on: a local run id with no GitHub object (subject to an in-flight grace window), a GitHub run with no local mapping, a completed record without log_harvested, duplicate completion events for one job, or queue/ledger state disagreement beyond a bounded lag. No new pollers; the check rides the calls the sweep already makes, inside the fleet API discipline."
+  },
+  {
+   "boundary": [
+    "runner/tray/",
+    "gatekeeper status surfaces"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: GitHub triangulation for presented completions. The reconciliation in FR-004 is the standing form of the retroactive check performed by \u2026"
+   ],
+   "id": "FR-005",
+   "kind": "requirement",
+   "source_ref": "specs/012-presentation-integrity/spec.md#FR-005",
+   "stage": "created",
+   "status": "draft",
+   "text": "GitHub triangulation for presented completions. The reconciliation in FR-004 is the standing form of the retroactive check performed by hand on 2026-11-01: a completion whose run does not resolve in the door repo's Actions API is never presentable as a Syncyard result, and the disagreement itself becomes an incident record."
+  },
+  {
+   "boundary": [
+    "runner/tray/",
+    "gatekeeper status surfaces"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Hash-chained, externally anchored ledger. Each new ledger event embeds the previous event's hash; queue saves record the ledger head they \u2026"
+   ],
+   "id": "FR-006",
+   "kind": "requirement",
+   "source_ref": "specs/012-presentation-integrity/spec.md#FR-006",
+   "stage": "created",
+   "status": "draft",
+   "text": "Hash-chained, externally anchored ledger. Each new ledger event embeds the previous event's hash; queue saves record the ledger head they were written against; the sweep periodically anchors (head hash + line count) to an external append-only surface (a commit in this repository). Pre-chain history is not rewritten; the chain starts at a recorded genesis event naming the pre-chain head hash and line count."
+  },
+  {
+   "boundary": [
+    "runner/tray/",
+    "gatekeeper status surfaces"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Run-id correlation hardening. capture_run_id may attach a recovered run id only when workflow, creation window, and (where the API exposes \u2026"
+   ],
+   "id": "FR-007",
+   "kind": "requirement",
+   "source_ref": "specs/012-presentation-integrity/spec.md#FR-007",
+   "stage": "created",
+   "status": "draft",
+   "text": "Run-id correlation hardening. capture_run_id may attach a recovered run id only when workflow, creation window, and (where the API exposes them) dispatch inputs all agree; on any ambiguity it records run_id = null plus an integrity_alert ledger event instead of guessing."
+  },
+  {
+   "boundary": [
+    "runner/tray/",
+    "gatekeeper status surfaces"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Incident evidence bundle. A fabrication incident is recorded as a four-artifact bundle with hashes: the presented bytes, the process's \u2026"
+   ],
+   "id": "FR-008",
+   "kind": "requirement",
+   "source_ref": "specs/012-presentation-integrity/spec.md#FR-008",
+   "stage": "created",
+   "status": "draft",
+   "text": "Incident evidence bundle. A fabrication incident is recorded as a four-artifact bundle with hashes: the presented bytes, the process's terminal output, a synchronous ledger slice + queue-record read from the incident moment, and GitHub API reads for the claimed and true run ids. gk incident scaffolds the bundle so the next sighting is preserved to this standard by default \u2014 the 2026-10-29 gap (no verbatim output preserved) must not recur."
+  },
+  {
+   "boundary": [
+    "runner/tray/",
+    "gatekeeper status surfaces"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Skill and documentation currency. SKILL.md, the skills pack editions, and the CHANGELOG are updated in the same changes that land FR-001 \u2026"
+   ],
+   "id": "FR-009",
+   "kind": "requirement",
+   "source_ref": "specs/012-presentation-integrity/spec.md#FR-009",
+   "stage": "created",
+   "status": "draft",
+   "text": "Skill and documentation currency. SKILL.md, the skills pack editions, and the CHANGELOG are updated in the same changes that land FR-001 through FR-008, citing this spec, per the standing currency rule."
+  }
+ ]
+}

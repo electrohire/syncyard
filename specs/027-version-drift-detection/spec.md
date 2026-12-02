@@ -8,6 +8,8 @@
 tray hardening batch). Execution order: after spec 026 (H2).
 This change carries the spec only.
 
+**Implementation status (2026-12-02)**: Implemented and shipped after ratification; covered by gatekeeper/test_spec027.py.
+
 **Direction**: the tray hardening batch from the 2026-11-05
 tray red team (TRAY-REDTEAM-2026-11-05.md, item H3; attacks 2,
 14, 30).

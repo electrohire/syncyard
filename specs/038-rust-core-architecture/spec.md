@@ -7,6 +7,8 @@
 **Companions**: Spec 032 (daemon design, inherited wholesale in section 2), spec 033 (Docker-native execution, inherited in section 4), spec 030 (settle-first occupancy and work-conserving scan, folded in section 3), spec 029 (tray watchdog package, folded into the app/update sections), spec 036 (the binding test gate).
 **Sources folded in**: REDTEAM-RUST-PROGRAM-2026-11-06.md — all 24 findings (C1-C5, H1-H7, M1-M8, L1-L4), all 33 robustness requirements (ERR-01..09, REP-01..07, FIX-01..08, UPD-01..09), and all 8 missing program items appear below as FRs with named tests.
 
+**Implementation status (2026-12-02)**: Ratified 2026-11-07; NOT yet implemented. No code, battery, or build artifact for this spec exists in the tree (2026-12-02 slop audit); its aee-claims.json rests entirely at draft.
+
 ## 1. Cutover (Q1, red-team C1)
 
 The Python gatekeeper is replaced in **one move**. The word "rollback" is **removed** from the cutover plan unless a rehearsed reverse migration exists: before cutover day, a rehearsal on a byte-copy of live state MUST prove the full round trip (Python state to Rust state to Python rollback) with zero record loss and zero double dispatch, executed and recorded; the drill re-runs on every release train thereafter. If the round trip cannot be proven, the cutover plan MUST instead carry a state-freeze window in which in-flight jobs (including iSMART's exception work) complete before the switch, named as such. An unrehearsed "keep the old binary on hand" is a hypothesis, not a capability, and MUST NOT be described as rollback.

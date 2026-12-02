@@ -11,6 +11,8 @@ recorded in the Phase 1 state report (Desktop Access chat,
 including two places where the field's picture of spec 011
 was stale and the record corrects it.
 
+**Implementation status (2026-12-02)**: Implemented. The power verb family (gk power, gk downtime, gk wol, host-restart, drain) is in gatekeeper/gk.py and covered by gatekeeper/test_spec042.py; the three newest commits on main at the 2026-12-02 slop audit were spec 042 work. The 'Draft, no implementation' line above is superseded by this note.
+
 **Direction (owner, 2026-11-17 07:53 ET, Fleet umbrella
 chat)**: "make sure we have syncyard controlling controlled
 reboots and shutdowns and perhaps other adjacent things. add

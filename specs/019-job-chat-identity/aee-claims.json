@@ -1,0 +1,193 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Registry. Gatekeeper config gains a routing section mapping program \u2192 chat id. Loading a config whose routing section names a program \u2026"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/019-job-chat-identity/spec.md#FR-001",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "Registry. Gatekeeper config gains a routing section mapping program \u2192 chat id. Loading a config whose routing section names a program twice, or a chat id that is not a plausible chat id, fails closed. Falsifier: a config with a duplicated program loads and runs."
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Submit derives routing. gk submit takes the program; the notify chat is derived from the registry. An explicit --notify-chat that disagrees \u2026"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/019-job-chat-identity/spec.md#FR-002",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "Submit derives routing. gk submit takes the program; the notify chat is derived from the registry. An explicit --notify-chat that disagrees with the registry is refused (exit 2, named error). An unregistered program is refused the same way \u2014 registration is a deliberate act (FR-007), not something a submit line invents. Falsifier: a submission naming a non-registry chat, or an unregistered program, is accepted."
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Ledger identity event. Every accepted submit appends a ledger event carrying key, program, derived chat, and script SHA-256, written before \u2026"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/019-job-chat-identity/spec.md#FR-003",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "Ledger identity event. Every accepted submit appends a ledger event carrying key, program, derived chat, and script SHA-256, written before dispatch is possible. Falsifier: a dispatched job with no identity event, or an identity event whose chat differs from what the outbox used."
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Three-way check at notification. The sweep's outbox emits a job's notification only when registry, ledger identity event, and queue record \u2026"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/019-job-chat-identity/spec.md#FR-004",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "Three-way check at notification. The sweep's outbox emits a job's notification only when registry, ledger identity event, and queue record agree on (program, chat). The check runs per job, per sweep, from the records \u2014 not from cached state. Falsifier: a notification emitted where any pair disagrees."
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Discrepancy quarantine. Any disagreement \u2014 including an unknown or corrupted program string \u2014 quarantines that job's notification: it is \u2026"
+   ],
+   "id": "FR-005",
+   "kind": "requirement",
+   "source_ref": "specs/019-job-chat-identity/spec.md#FR-005",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "Discrepancy quarantine. Any disagreement \u2014 including an unknown or corrupted program string \u2014 quarantines that job's notification: it is never sent and never rerouted by inference. The sweep writes a routing_discrepancy ledger event carrying all three values as found, and surfaces the quarantine as material in its summary. The job's completion record itself is untouched; only routing is held. Falsifier: a quarantined job's notification reaches any chat, or a discrepancy passes with no ledger event."
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Forced red team. A quarantined notification stays quarantined until a red team pass on the junction (registry history, the identity event \u2026"
+   ],
+   "id": "FR-006",
+   "kind": "requirement",
+   "source_ref": "specs/019-job-chat-identity/spec.md#FR-006",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "Forced red team. A quarantined notification stays quarantined until a red team pass on the junction (registry history, the identity event, the record's provenance) is recorded as a ledger event: routing_released naming the correct chat from evidence, or routing_voided closing the notification as undeliverable. No other path releases a quarantine; in particular, editing the queue record to match is itself a discrepancy class (the ledger event already pinned the original). Falsifier: a quarantine released by record edit, operator flag, or passage of time."
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Registration is deliberate. Adding or changing a program \u2192 chat mapping happens only as a config change in the repo (reviewed, attributed \u2026"
+   ],
+   "id": "FR-007",
+   "kind": "requirement",
+   "source_ref": "specs/019-job-chat-identity/spec.md#FR-007",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "Registration is deliberate. Adding or changing a program \u2192 chat mapping happens only as a config change in the repo (reviewed, attributed, reversible). The gatekeeper never learns a mapping from a submission. Falsifier: a mapping that exists at runtime but not in the reviewed config."
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Migration. The registry is seeded from the 2026-11-04 census's dominant mappings (26 programs; the seed table ships with the implementation \u2026"
+   ],
+   "id": "FR-008",
+   "kind": "requirement",
+   "source_ref": "specs/019-job-chat-identity/spec.md#FR-008",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "Migration. The registry is seeded from the 2026-11-04 census's dominant mappings (26 programs; the seed table ships with the implementation PR and is reviewable line by line). The historical anomalies in \"The gap\" are documented in the seed PR, not silently normalized. Programs with no registration (arcturus family, pwless-proof, syncyard-tray, smoke-test) receive no routing: their completions report only in the operator chat, exactly as today. cleanup-coord is retired as a program name; its work registers under each owning program instead. Falsifier: a seeded mapping that contradicts the \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Fleet adoption. The live gatekeeper adopts the registry at the next fleet deploy. Until then the operator applies FR-004/FR-005 \u2026"
+   ],
+   "id": "FR-009",
+   "kind": "requirement",
+   "source_ref": "specs/019-job-chat-identity/spec.md#FR-009",
+   "stage": "created",
+   "status": "draft",
+   "text": "Fleet adoption. The live gatekeeper adopts the registry at the next fleet deploy. Until then the operator applies FR-004/FR-005 procedurally: every forward is checked against a census-derived registry file kept with the fleet gatekeeper, and a mismatch is held and reported, never forwarded. (In force from 2026-11-04, the day of the census.) Falsifier: a fleet forward made against a mismatching registry entry during the interim."
+  }
+ ]
+}

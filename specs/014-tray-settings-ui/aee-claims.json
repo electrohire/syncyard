@@ -1,0 +1,256 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: runner/tray/test_tray_source.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: A tray-owned settings file, loaded at startup, defaulted safely. Behavior*: the tray persists its settings as flat JSON in \u2026"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/014-tray-settings-ui/spec.md#FR-001",
+   "stage": "created",
+   "status": "supported",
+   "text": "A tray-owned settings file, loaded at startup, defaulted safely. Behavior*: the tray persists its settings as flat JSON in tray-settings.json beside the tray executable (AppDomain.CurrentDomain.BaseDirectory). The file is written and read by one class (TraySettings) whose writer emits exactly the keys its reader consumes (the battery proves the parity). A missing file, a missing key, or an unparseable file yields documented defaults (supervision on, restart cap 3, tick 5 s, stray-console hiding on, all lanes supervised, fleet staleness bound 900 s) plus a line in tray.log \u2014 settings can never \u2026"
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: runner/tray/test_tray_source.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Settings take effect without reinstalling. Behavior*: saving in the dialog applies the new values to the running tray in the same act: the \u2026"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/014-tray-settings-ui/spec.md#FR-002",
+   "stage": "created",
+   "status": "supported",
+   "text": "Settings take effect without reinstalling. Behavior*: saving in the dialog applies the new values to the running tray in the same act: the supervision tick interval is re-assigned from the saved cadence, the restart cap and supervision/lane toggles gate the very next supervision pass, and the save is recorded in tray.log with the values that changed hands. A tray restart re-reads the same file (FR-001), so the running state and the persisted state cannot drift apart by more than one explicit save. Acceptance*: test \u2014 the battery pins that the timer interval is assigned from settings at \u2026"
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: runner/tray/test_tray_source.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: One dialog, user-summoned, the tray's only window. Behavior*: the tray context menu gains a \"Settings...\" item that opens a single-instance \u2026"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/014-tray-settings-ui/spec.md#FR-003",
+   "stage": "created",
+   "status": "supported",
+   "text": "One dialog, user-summoned, the tray's only window. Behavior*: the tray context menu gains a \"Settings...\" item that opens a single-instance settings dialog: opening it again while it is up activates the existing dialog instead of stacking a second. The dialog is the only window the tray ever shows, and only on this explicit menu act \u2014 the tray itself stays windowless on the supervision path (spec 007 FR-001/FR-002, whose \"no window of its own\" is hereby read as *no window except a settings surface the owner opens*. RATIFIED by the owner 2026-11-02: \"settings window is an intentional UI \u2026"
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: runner/tray/test_tray_source.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Tray behavior settings. Behavior*: the dialog's tray section manages: supervision on/off (the master switch for auto-start and \u2026"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/014-tray-settings-ui/spec.md#FR-004",
+   "stage": "created",
+   "status": "supported",
+   "text": "Tray behavior settings. Behavior*: the dialog's tray section manages: supervision on/off (the master switch for auto-start and auto-restart; the status surface and all manual controls keep working while it is off), the restart cap (restarts per runner per hour, 1\u201320), the refresh cadence (2\u201360 s), and stray-console hiding on/off (the automatic leg; the menu's manual \"Hide runner consoles now\" remains an explicit act regardless). Every change is a settings-file value (Part A) applied on save (FR-002) and logged. Acceptance*: test \u2014 the battery pins the four settings in the persisted key set \u2026"
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: runner/tray/test_tray_source.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Autostart, told truthfully and changed only from the dialog. Behavior*: the dialog's autostart checkbox is initialized from the live HKCU \u2026"
+   ],
+   "id": "FR-005",
+   "kind": "requirement",
+   "source_ref": "specs/014-tray-settings-ui/spec.md#FR-005",
+   "stage": "created",
+   "status": "supported",
+   "text": "Autostart, told truthfully and changed only from the dialog. Behavior*: the dialog's autostart checkbox is initialized from the live HKCU Run value (...\\CurrentVersion\\Run\\SyncyardTray) at dialog open, so what it shows is the machine's actual state, whether an installer, the spec 011 conversion, or a previous dialog session set it. Saving with the box changed adds the value (pointing at the currently running exe) or removes it. Nothing else in the tray writes the Run key: in particular the tray never re-registers itself at startup, so an external decision to retire autostart (the spec 011 \u2026"
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: runner/tray/test_tray_source.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Per-lane controls in the dialog. Behavior*: for each lane the dialog shows its live state (running / stopped / faulted) and offers: a \u2026"
+   ],
+   "id": "FR-006",
+   "kind": "requirement",
+   "source_ref": "specs/014-tray-settings-ui/spec.md#FR-006",
+   "stage": "created",
+   "status": "supported",
+   "text": "Per-lane controls in the dialog. Behavior*: for each lane the dialog shows its live state (running / stopped / faulted) and offers: a \"supervised\" checkbox (a settings value \u2014 while unticked, the supervision pass skips the lane entirely: no auto-start, no auto-restart; the lane's state still displays everywhere it displayed before), and Start, Stop, and Restart buttons that act immediately, like the menu's controls, with Stop asking for confirmation first (a stopped listener kills its running job \u2014 the menu's existing discipline), and every action logged to tray.log in the existing idiom. \u2026"
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: runner/tray/test_tray_source.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The fleet section renders spec 013's published status shape. Behavior*: when a fleet snapshot is available, the tray renders: the pipeline \u2026"
+   ],
+   "id": "FR-007",
+   "kind": "requirement",
+   "source_ref": "specs/014-tray-settings-ui/spec.md#FR-007",
+   "stage": "created",
+   "status": "supported",
+   "text": "The fleet section renders spec 013's published status shape. Behavior*: when a fleet snapshot is available, the tray renders: the pipeline mode \u2014 RUNNING, PAUSED, FOCUSED (with its selectors: keys, programs, chats), plus DRAINING whenever a drain stands (spec 013 FR-005/FR-006) \u2014 the recorded reason, the count of waiting jobs, and the waiting queue in effective dispatch order (priority, then arrival \u2014 spec 013 FR-003), each row showing key, program, lane, priority, the priority's source when the snapshot carries one (priority_source: human or auto \u2014 a human decision outranks the \u2026"
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: runner/tray/test_tray_source.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The feed contract, and honest unavailability. Behavior*: the tray reads an optional JSON snapshot from the path named by the \u2026"
+   ],
+   "id": "FR-008",
+   "kind": "requirement",
+   "source_ref": "specs/014-tray-settings-ui/spec.md#FR-008",
+   "stage": "created",
+   "status": "supported",
+   "text": "The feed contract, and honest unavailability. Behavior*: the tray reads an optional JSON snapshot from the path named by the fleetStatusPath setting (default `C:\\Users\\trist\\Development\\Syncyard\\status\\ fleet-status.json`) at most once per tick. The snapshot's shape mirrors spec 013's status: top-level generated_at (ISO 8601), mode, draining, reason, focus ({keys, programs, chats}), and waiting, an array in effective dispatch order of {key, program, lane, priority, priority_source, held}. Absent file, unparseable content, or a snapshot older than the fleetStaleSeconds setting yields the fleet \u2026"
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: runner/tray/test_tray_source.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Publishing the snapshot is a named follow-up, not part of this change. Behavior*: this change builds the reader and the contract (FR-008) \u2026"
+   ],
+   "id": "FR-009",
+   "kind": "requirement",
+   "source_ref": "specs/014-tray-settings-ui/spec.md#FR-009",
+   "stage": "created",
+   "status": "supported",
+   "text": "Publishing the snapshot is a named follow-up, not part of this change. Behavior*: this change builds the reader and the contract (FR-008), not the publisher. Until a publisher exists \u2014 a gatekeeper-side or backchannel-side writer that lands the snapshot at the contract path on a cadence \u2014 the fleet section's unavailable state is the correct and expected display on the fleet desktop, and the desktop-local settings (Parts A and B) work fully regardless. Recording the publisher as a follow-up is deliberate: the transport between the operator VM and the desktop is a fleet-architecture decision \u2026"
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: runner/tray/test_tray_source.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: State changes show on the existing tick, with no new rendering churn. Behavior*: the menu header, the tooltip, and (while it is open) the \u2026"
+   ],
+   "id": "FR-010",
+   "kind": "requirement",
+   "source_ref": "specs/014-tray-settings-ui/spec.md#FR-010",
+   "stage": "created",
+   "status": "supported",
+   "text": "State changes show on the existing tick, with no new rendering churn. Behavior*: the menu header, the tooltip, and (while it is open) the settings dialog's dynamic sections refresh on the tray's existing supervision tick \u2014 the dialog by re-setting text on its existing controls and rebuilding its queue list only when the snapshot's generated_at changes, never by recreating the dialog or its controls per tick. Fleet data never triggers an icon render: the icon still renders only when the runner-derived icon state changes, through the existing cached SetIcon path (PR #39: clone + DestroyIcon \u2026"
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: runner/tray/test_tray_source.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Windowless discipline is unchanged. Behavior*: the tray stays a GUI-subsystem (/target:winexe) application; no code path in the tray writes \u2026"
+   ],
+   "id": "FR-011",
+   "kind": "requirement",
+   "source_ref": "specs/014-tray-settings-ui/spec.md#FR-011",
+   "stage": "created",
+   "status": "supported",
+   "text": "Windowless discipline is unchanged. Behavior*: the tray stays a GUI-subsystem (/target:winexe) application; no code path in the tray writes to or allocates a console (the source contains no Console. use, pinned by the battery); the settings dialog of FR-003 is the single, user-summoned exception to the tray having no window, and nothing in the supervision path can open it. Acceptance*: test \u2014 the battery pins the absence of Console. and that exactly one class in the source derives from Form. This does not establish* anything about job payloads' windows \u2014 that stays spec 007 FR-004's \u2026"
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: runner/tray/test_tray_source.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Documentation currency, minimal-overlap. Behavior*: SKILL.md's windowless-supervision section and the CHANGELOG's [Unreleased] section \u2026"
+   ],
+   "id": "FR-012",
+   "kind": "requirement",
+   "source_ref": "specs/014-tray-settings-ui/spec.md#FR-012",
+   "stage": "created",
+   "status": "supported",
+   "text": "Documentation currency, minimal-overlap. Behavior*: SKILL.md's windowless-supervision section and the CHANGELOG's [Unreleased] section describe the settings surface and the fleet display in the same change, citing this spec. VERSION is deliberately not bumped here: the sibling spec 013 change owns the next version bump together with its skills-edition regeneration (the skills battery pins editions to VERSION), and two changes bumping the same line guarantees a needless conflict; whichever change lands second carries the tray's entry under its version. Acceptance*: test \u2014 the CI \u2026"
+  }
+ ]
+}
