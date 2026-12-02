@@ -1,0 +1,103 @@
+# Syncyard linux-long workflow - version 0.1.0
+# Part of electrohire/syncyard. Dispatch-only by design: this workflow binds
+# self-hosted runners and must NEVER be triggered by pull_request,
+# pull_request_target, issues, or any other unprivileged event.
+# See SECURITY.md - the security model depends on it.
+#
+# The long-window twin of linux.yml (spec 047): identical in every
+# input, step and contract, differing only in the job timeout and
+# the names that carry it. It exists for the small class of jobs
+# whose honest expectation exceeds linux.yml's 24-hour window -
+# first case: the RCPH Spec 095 oversized whole blocks, seven of
+# which linux.yml's timeout cut at exactly 24h on 2026-12-02 with
+# their partial progress credited zero under whole-block
+# accounting. The owner's completion-route ruling of 2026-12-02
+# adopted this workflow as the venue-window fix.
+#
+# Host contract: the `lane` input addresses the
+# runner; any native Linux host whose runner carries that lane label
+# can serve this transport. This is the bash counterpart of wsl.yml
+# for hosts with no Windows parent (tower-offsite is the first).
+# The gatekeeper always passes cwd explicitly (from the host's
+# config cwd map); the default below is only a fallback for manual
+# dispatch. Job scripts prove the venue with the host's identity
+# markers (config: hosts.<name>.identity).
+#
+# timeout-minutes is 7200, the five-day ceiling GitHub publishes
+# for self-hosted runners. linux.yml stays at 1440 on purpose:
+# that value is the fleet's stuck-job backstop for every ordinary
+# Linux job, and only work submitted against THIS workflow gets
+# the long window. A job here holds its runner and lane slot for
+# the whole run, its Actions log finalizes only at job end, and a
+# host reboot or runner restart mid-job still kills it.
+name: linux-long
+
+on:
+  workflow_dispatch:
+    inputs:
+      lane:
+        description: "Runner lane label (from the gatekeeper's config)"
+        required: false
+        default: 'lane-tower-long'
+      cmd_b64:
+        description: "Base64-encoded bash script to execute on the addressed Linux host"
+        required: true
+      cwd:
+        description: "Working directory"
+        required: false
+        default: '/var/lib/runner'
+      hold_file:
+        description: "Checkpoint hold-signal path on this host; the job reads it via $SYNCYARD_HOLD_FILE"
+        required: false
+
+jobs:
+  linux-long:
+    runs-on: [self-hosted, "${{ inputs.lane }}"]
+    timeout-minutes: 7200
+    steps:
+      # The checkout step runs with an isolated global git config: a job
+      # payload may legitimately write the runner user's real global git
+      # config (e.g. a repo-scoped insteadOf for a deploy key), and that
+      # config must never be able to break the transport's own checkout
+      # of this repo (which authenticates over HTTPS with the workflow
+      # token). The Execute step below uses the real global config.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        env:
+          GIT_CONFIG_GLOBAL: ${{ runner.temp }}/syncyard-checkout-gitconfig
+      - name: Execute
+        shell: bash
+        working-directory: ${{ inputs.cwd }}
+        env:
+          CMD_B64: ${{ inputs.cmd_b64 }}
+          SYNCYARD_HOLD_FILE: ${{ inputs.hold_file }}
+        run: |
+          script="$(printf '%s' "$CMD_B64" | base64 -d)"
+          # Running-job registry: same contract
+          # as run.yml / wsl.yml - while this job runs, an entry
+          # file in the `running` dir beside the holds dir names
+          # it, so the host guard learns locally which
+          # checkpoint-capable jobs are live. Best-effort: a
+          # registration failure degrades guard coverage, never
+          # the job. The entry is removed when the job ends.
+          reg_file=""
+          if [ -n "$SYNCYARD_HOLD_FILE" ]; then
+            mkdir -p "$(dirname "$SYNCYARD_HOLD_FILE")"
+            jid="$(basename "$SYNCYARD_HOLD_FILE" .hold)"
+            reg_dir="$(dirname "$(dirname "$SYNCYARD_HOLD_FILE")")/running"
+            if mkdir -p "$reg_dir" 2>/dev/null; then
+              reg_file="$reg_dir/$jid.entry"
+              { printf 'job_id=%s\n' "$jid"
+                printf 'run_id=%s\n' "${{ github.run_id }}"
+                printf 'workflow=linux-long.yml\n'
+                printf 'lane=%s\n' "${{ inputs.lane }}"
+                printf 'hold_file=%s\n' "$SYNCYARD_HOLD_FILE"
+                printf 'started=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+              } > "$reg_file.tmp" && mv "$reg_file.tmp" "$reg_file" || reg_file=""
+            fi
+          fi
+          f="$RUNNER_TEMP/job.sh"
+          printf '%s' "$script" > "$f"
+          bash "$f"
+          rc=$?
+          if [ -n "$reg_file" ]; then rm -f "$reg_file"; fi
+          exit $rc
