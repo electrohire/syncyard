@@ -39,6 +39,9 @@ jobs:
           python3 gatekeeper/test_audit_fixes.py
           python3 gatekeeper/test_per_host_cwd.py
           python3 gatekeeper/test_profile_suggest.py
+          python3 gatekeeper/test_staging.py
+          python3 gatekeeper/test_holds_per_host.py
+          python3 gatekeeper/test_spec042.py
 
       - name: Transport workflow contract battery
         run: python3 runner/test_workflow_contract.py
@@ -150,3 +153,72 @@ jobs:
         run: |
           python3 -m pip install -r docs/requirements.txt
           python3 -m mkdocs build --strict
+
+  # Spec-kit + AEE enforcement (2026-12-02). Toolchain pins are
+  # recorded in TOOLCHAIN.md (owner ruling 2026-12-02); keep the
+  # install step below in step with that file.
+  # Gate posture, deliberately: aee validate is a hard gate. The
+  # assess/gate outcome is RECORDED, not hard-gated, while the
+  # claims sit at stage "created" — the engine caps reportable
+  # status by stage, so every bundle currently lands at
+  # gather_evidence or iterate (gate exit 1) until claims advance
+  # through the recorded stage acts. A refusal (exit 2) at either
+  # step IS a hard failure: it means the engine could not read
+  # the bundle at all, which is the rot this job exists to catch.
+  # The structure evaluator's findings are likewise recorded
+  # (its structural expectations — plan.md, tasks.md, an
+  # assessment.json — are not this repo's conventions); an
+  # evaluator error fails the job.
+  aee-enforcement:
+    name: aee-enforcement
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python (enforcement)
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned spec-kit + AEE toolchain (TOOLCHAIN.md)
+        run: python3 -m pip install "specify-cli==1.4.1" "applied-epistemic-engineering==1.6.0"
+
+      - name: AEE validate (all claims bundles, hard gate)
+        run: |
+          fail=0
+          for f in specs/*/aee-claims.json; do
+            aee validate "$f" || fail=1
+          done
+          [ "$fail" -eq 0 ] && echo "all bundles valid"
+          exit $fail
+
+      - name: AEE assess + gate (outcomes recorded; refusal fails)
+        run: |
+          fail=0
+          for f in specs/*/aee-claims.json; do
+            out="$(mktemp -d)/assessment.json"
+            aee assess --no-ledger --project syncyard --phase after_implement \
+                --input "$f" --output "$out" > /dev/null 2>&1
+            arc=$?
+            if [ "$arc" -eq 2 ]; then
+              echo "ASSESS REFUSED (exit 2): $f"; fail=1; continue
+            fi
+            g="$(aee gate --input "$out" 2>/dev/null)"; grc=$?
+            if [ "$grc" -eq 2 ]; then
+              echo "GATE REFUSED (exit 2): $f"; fail=1; continue
+            fi
+            echo "$f -> $g"
+          done
+          exit $fail
+
+      - name: Spec structure evaluator (sample; findings recorded)
+        run: |
+          for d in specs/001-* specs/030-* specs/043-*; do
+            python3 .specify/extensions/evaluator/scripts/python/spec_structure_evaluator.py \
+              --feature-dir "$d" --phase after_implement > /tmp/eval.json || exit 1
+            python3 -c "import json; d=json.load(open('/tmp/eval.json')); print('$d', '->', d['outcome'], '(', len(d['findings']), 'findings )')"
+          done
+
+      - name: Traceability gate (spec 036 FR-036-01, ratchet)
+        run: python3 tools/traceability.py
