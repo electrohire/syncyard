@@ -32,7 +32,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 WF_DIR = os.path.join(HERE, "workflows")
 DOOR_LINUX_FIXTURE = os.path.join(
     HERE, "fixtures", "door-linux.yml")
-EXECUTE = ("run.yml", "wsl.yml", "linux.yml", "macos.yml", "docker.yml")
+EXECUTE = ("run.yml", "wsl.yml", "linux.yml", "linux-long.yml",
+           "macos.yml", "docker.yml")
 GRAB = ("grab.yml",)
 
 fails = []
