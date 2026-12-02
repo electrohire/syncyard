@@ -198,13 +198,14 @@ jobs:
           fail=0
           for f in specs/*/aee-claims.json; do
             out="$(mktemp -d)/assessment.json"
+            arc=0
             aee assess --no-ledger --project syncyard --phase after_implement \
-                --input "$f" --output "$out" > /dev/null 2>&1
-            arc=$?
+                --input "$f" --output "$out" > /dev/null 2>&1 || arc=$?
             if [ "$arc" -eq 2 ]; then
               echo "ASSESS REFUSED (exit 2): $f"; fail=1; continue
             fi
-            g="$(aee gate --input "$out" 2>/dev/null)"; grc=$?
+            grc=0
+            g="$(aee gate --input "$out" 2>/dev/null)" || grc=$?
             if [ "$grc" -eq 2 ]; then
               echo "GATE REFUSED (exit 2): $f"; fail=1; continue
             fi
