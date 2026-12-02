@@ -6,6 +6,39 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- Spec-kit + AEE enforcement (2026-12-02, owner-approved slop
+  audit follow-through): all 46 specs now carry an
+  `aee-claims.json` in the current engine format — the nine
+  legacy bundles (specs 001-010) were migrated off the legacy
+  "implemented"/"specified" status vocabulary the engine
+  refused to load, and bundles were backfilled for specs
+  011-046 with honest statuses (supported only where code and a
+  battery both exist). New specs landed: 043 GPU arbiter,
+  044 GPU management, 045 fleet watchdog program, 046 staging
+  store. `specs/README.md` indexes the register and records the
+  disposition of the 008/040/041 numbering gaps.
+- The spec 036 traceability gate exists: `tools/traceability.py`
+  generates the FR-to-test matrix (`docs/traceability.md`) from
+  the spec files and CI fails on any orphan FR not recorded in
+  `tools/traceability-baseline.json` (ratchet form of FR-036-01).
+- CI now runs the AEE gates (`aee validate` on every bundle,
+  `aee assess` with the gate decision recorded, the spec
+  structure evaluator on a spec sample) and every Python battery
+  including the three CI previously missed.
+- Toolchain pins recorded in `TOOLCHAIN.md` (owner ruling
+  2026-12-02): specify-cli 1.4.1, AEE engine 1.6.0, spec-kit-aee
+  extension 1.7.0, spec-kit-evaluator extension 1.1.2.
+
+### Fixed
+- `gatekeeper/test_staging.py` failed at head (4 FAIL + crash)
+  and was run by no CI workflow: the battery assumed the fleet's
+  lane-to-host mapping from the operator's local `syncyard.yaml`
+  (local-only by design, #100), which the repo does not carry.
+  The battery now pins the fixture mapping it assumes; no
+  assertion was changed. The staging store it tests is now
+  spec 046.
+
 ### Changed
 - Internal spec citations removed from the public tree (owner
   order 2026-11-12): the documentation scrub (#104) is extended to
