@@ -6,6 +6,8 @@
 **Direction**: Owner test-quality order 2026-11-06 11:40 ET: tests and coverage are not good enough; every defect class that reached the field is a missing requirement plus a missing test; full spec-kit + AEE traceability. Measured gap at order time: **zero** existing specs carry a test-case section; the CI battery is ~20 source-pinning scripts with no field-behavior simulation and no traceability enforcement.
 **Companions**: All of specs 034, 035, 037, 038, 039 are authored under this discipline: every FR carries at least one named test case and one acceptance mode in the spec text.
 
+**Implementation status (2026-12-02)**: Ratified 2026-11-07. The traceability generator and CI wiring (FR-036-01) land in the 2026-12-02 enforcement change in ratchet form (tools/traceability.py; the CI gate fails on NEW orphan FRs against a recorded baseline); the remaining requirements (field-simulation suites, Rust coverage bars, release-gate composition, drills) are NOT yet implemented and their claims rest at draft.
+
 ## The rule set
 
 ### 1. The traceability matrix

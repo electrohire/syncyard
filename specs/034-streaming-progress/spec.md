@@ -6,6 +6,8 @@
 **Direction**: Latency program 2026-11-06 (clean population n=469, median submit-to-verdict 421s, p90 5,691s; 51% of jobs waited >10 min for dispatch). Operators and program chats cannot tell a slow job from a wedged job without progress evidence. This spec defines the progress contract for the Rust core.
 **Companions**: Spec 020 (payload verdict), spec 030 (dispatch starvation), spec 032 (RAM-authoritative state, inherited by spec 038), spec 036 (test discipline — this spec is authored under it).
 
+**Implementation status (2026-12-02)**: Ratified 2026-11-07; NOT yet implemented. No code, battery, or build artifact for this spec exists in the tree (2026-12-02 slop audit); its aee-claims.json rests entirely at draft.
+
 ## The gap
 
 Today a job is silent between dispatch and harvest. The sweep learns the verdict only at completion; interim background deliveries are non-evidence under the fabricated-delivery protocol, yet they are the only interim signal that exists. The result: starved, wedged, and healthy long jobs are indistinguishable for hours, and progress claims get invented by presentation layers to fill the silence (spec 012, findings 4-5).

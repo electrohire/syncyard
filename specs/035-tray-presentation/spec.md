@@ -6,6 +6,8 @@
 **Direction**: The Rust successor app replaces the C# tray. This spec folds the presentation requirements of specs 012 (presentation integrity), 018 (connection indicator), 023 (tray convention), and 025 (liveness heartbeat) into the successor, restated for a cross-platform (Windows / Linux / macOS menu-bar) app.
 **Companions**: Spec 034 (progress values the tray displays), spec 037 (job control surface), spec 038 (identity, update, staleness machinery underneath), spec 039 (macOS menu-bar form).
 
+**Implementation status (2026-12-02)**: Ratified 2026-11-07; NOT yet implemented. No code, battery, or build artifact for this spec exists in the tree (2026-12-02 slop audit); its aee-claims.json rests entirely at draft.
+
 ## The gap
 
 The current tray's presentation rules live in four specs written against the old build, and the field record shows why each exists: invented statuses forwarded as results (012), a host silently off the fleet for ~1h45m with no indicator (018), a tooltip cut off mid-word in the owner's screenshot (023), and a tray that vanished with no off-box witness (025). The laptop additionally runs a build-folder tray copy fighting the canonical install (field defect, 2026-11-06), so presentation truth also depends on *which binary is running* being visible and singular.

@@ -1,0 +1,256 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T037-01 in specs/037-tray-job-control/spec.md runs and passes"
+   ],
+   "id": "FR-037-01",
+   "kind": "requirement",
+   "source_ref": "specs/037-tray-job-control/spec.md#FR-037-01",
+   "stage": "created",
+   "status": "draft",
+   "text": "Job control MUST exist only in the successor app; the current tray MUST NOT gain any job-control act (owner ruling Q4)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T037-02 in specs/037-tray-job-control/spec.md runs and passes"
+   ],
+   "id": "FR-037-02",
+   "kind": "requirement",
+   "source_ref": "specs/037-tray-job-control/spec.md#FR-037-02",
+   "stage": "created",
+   "status": "draft",
+   "text": "Every command MUST be a signed file carrying command id, target, action, issuer host, nonce, issued-at, and expiry (default 10 min, max 60 min)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T037-03 in specs/037-tray-job-control/spec.md runs and passes"
+   ],
+   "id": "FR-037-03",
+   "kind": "requirement",
+   "source_ref": "specs/037-tray-job-control/spec.md#FR-037-03",
+   "stage": "created",
+   "status": "draft",
+   "text": "Command authentication MUST bind to per-host keys; repository write access alone MUST NOT authenticate a command (red-team H6)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T037-04 in specs/037-tray-job-control/spec.md runs and passes"
+   ],
+   "id": "FR-037-04",
+   "kind": "requirement",
+   "source_ref": "specs/037-tray-job-control/spec.md#FR-037-04",
+   "stage": "created",
+   "status": "draft",
+   "text": "A nonce MUST be single-use: a replayed command file MUST be refused and the refusal ledgered (red-team H6)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T037-05 in specs/037-tray-job-control/spec.md runs and passes"
+   ],
+   "id": "FR-037-05",
+   "kind": "requirement",
+   "source_ref": "specs/037-tray-job-control/spec.md#FR-037-05",
+   "stage": "created",
+   "status": "draft",
+   "text": "An expired command MUST be refused, never executed, and the refusal MUST surface in the app with the command's age (red-team H6)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T037-06 in specs/037-tray-job-control/spec.md runs and passes"
+   ],
+   "id": "FR-037-06",
+   "kind": "requirement",
+   "source_ref": "specs/037-tray-job-control/spec.md#FR-037-06",
+   "stage": "created",
+   "status": "draft",
+   "text": "Every executed command MUST ledger as an operator act naming command id, issuing host, and action; every refusal MUST ledger with its reason."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T037-07 in specs/037-tray-job-control/spec.md runs and passes"
+   ],
+   "id": "FR-037-07",
+   "kind": "requirement",
+   "source_ref": "specs/037-tray-job-control/spec.md#FR-037-07",
+   "stage": "created",
+   "status": "draft",
+   "text": "The app MUST show a command as PENDING until its act or refusal is observed in published gatekeeper state; an expired-unconfirmed command MUST render EXPIRED \u2014 not executed."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T037-08 in specs/037-tray-job-control/spec.md runs and passes"
+   ],
+   "id": "FR-037-08",
+   "kind": "requirement",
+   "source_ref": "specs/037-tray-job-control/spec.md#FR-037-08",
+   "stage": "created",
+   "status": "draft",
+   "text": "Tray acts MUST be limited to cancel, hold, release-hold, reprioritize, and lift; content edits, record deletion, and verdict changes MUST NOT be expressible as tray commands (FIX-05 boundary)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T037-09 in specs/037-tray-job-control/spec.md runs and passes"
+   ],
+   "id": "FR-037-09",
+   "kind": "requirement",
+   "source_ref": "specs/037-tray-job-control/spec.md#FR-037-09",
+   "stage": "created",
+   "status": "draft",
+   "text": "A cancel of a running job MUST go through the gatekeeper's normal cancel path (GitHub-side cancel plus ledgered operator event); the app MUST NOT signal runners or hosts directly."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T037-10 in specs/037-tray-job-control/spec.md runs and passes"
+   ],
+   "id": "FR-037-10",
+   "kind": "requirement",
+   "source_ref": "specs/037-tray-job-control/spec.md#FR-037-10",
+   "stage": "created",
+   "status": "draft",
+   "text": "The repair kill switch (FIX-08) MUST be reachable from the app and the CLI, MUST halt all self-healing without halting job execution, and MUST stay set until manually cleared."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T037-11 in specs/037-tray-job-control/spec.md runs and passes"
+   ],
+   "id": "FR-037-11",
+   "kind": "requirement",
+   "source_ref": "specs/037-tray-job-control/spec.md#FR-037-11",
+   "stage": "created",
+   "status": "draft",
+   "text": "Commands MUST be refused with a version-naming message when the app and gatekeeper are in an illegal mixed-version combination (UPD-08 at this surface)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T037-12 in specs/037-tray-job-control/spec.md runs and passes"
+   ],
+   "id": "FR-037-12",
+   "kind": "requirement",
+   "source_ref": "specs/037-tray-job-control/spec.md#FR-037-12",
+   "stage": "created",
+   "status": "draft",
+   "text": "No job-control path MAY open a visible console window on any platform (fleet hard constraint)."
+  }
+ ]
+}

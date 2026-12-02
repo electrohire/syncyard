@@ -1,0 +1,148 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Kill the daemon mid-wave with dirty state, restart it, and the",
+    "During a wave, a submit plus dispatch through the socket MUST",
+    "A flush after a wave MUST land byte-identical records to what",
+    "With the daemon stopped, every CLI verb MUST behave exactly as"
+   ],
+   "id": "FR-032-01",
+   "kind": "requirement",
+   "source_ref": "specs/032-ram-authoritative-state/spec.md#FR-032-01",
+   "stage": "created",
+   "status": "draft",
+   "text": "Gatekeeper state is RAM-authoritative: a daemon holds state in memory and serves CLI verbs through a socket, so a submit plus dispatch completes in seconds during a write-denial wave (a completion time over 30 s mid-wave fails the spec)."
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Kill the daemon mid-wave with dirty state, restart it, and the",
+    "During a wave, a submit plus dispatch through the socket MUST",
+    "A flush after a wave MUST land byte-identical records to what",
+    "With the daemon stopped, every CLI verb MUST behave exactly as"
+   ],
+   "id": "FR-032-02",
+   "kind": "requirement",
+   "source_ref": "specs/032-ram-authoritative-state/spec.md#FR-032-02",
+   "stage": "created",
+   "status": "draft",
+   "text": "Any job that was DISPATCHED has its record off-VM before the dispatch, so a VM replacement loses at most submitted-but-never-dispatched jobs and unflushed ledger lines the next sweep re-derives."
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Kill the daemon mid-wave with dirty state, restart it, and the",
+    "During a wave, a submit plus dispatch through the socket MUST",
+    "A flush after a wave MUST land byte-identical records to what",
+    "With the daemon stopped, every CLI verb MUST behave exactly as"
+   ],
+   "id": "FR-032-03",
+   "kind": "requirement",
+   "source_ref": "specs/032-ram-authoritative-state/spec.md#FR-032-03",
+   "stage": "created",
+   "status": "draft",
+   "text": "On boot, the daemon loads disk state plus the off-VM records, reconciles against GitHub run states, and serves; after killing the daemon mid-wave with dirty state, the reconciled state MUST equal the GitHub-derived state for every dispatched job."
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Kill the daemon mid-wave with dirty state, restart it, and the",
+    "During a wave, a submit plus dispatch through the socket MUST",
+    "A flush after a wave MUST land byte-identical records to what",
+    "With the daemon stopped, every CLI verb MUST behave exactly as"
+   ],
+   "id": "FR-032-04",
+   "kind": "requirement",
+   "source_ref": "specs/032-ram-authoritative-state/spec.md#FR-032-04",
+   "stage": "created",
+   "status": "draft",
+   "text": "A flush after a wave MUST land byte-identical records to what the same transitions would have written live (hash comparison against a no-wave control run)."
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Kill the daemon mid-wave with dirty state, restart it, and the",
+    "During a wave, a submit plus dispatch through the socket MUST",
+    "A flush after a wave MUST land byte-identical records to what",
+    "With the daemon stopped, every CLI verb MUST behave exactly as"
+   ],
+   "id": "FR-032-05",
+   "kind": "requirement",
+   "source_ref": "specs/032-ram-authoritative-state/spec.md#FR-032-05",
+   "stage": "created",
+   "status": "draft",
+   "text": "The verified-write defense is never weakened: RAM authority ADDS a store; a disk write is only believed after read-back verification, everywhere it applies today."
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Kill the daemon mid-wave with dirty state, restart it, and the",
+    "During a wave, a submit plus dispatch through the socket MUST",
+    "A flush after a wave MUST land byte-identical records to what",
+    "With the daemon stopped, every CLI verb MUST behave exactly as"
+   ],
+   "id": "FR-032-06",
+   "kind": "requirement",
+   "source_ref": "specs/032-ram-authoritative-state/spec.md#FR-032-06",
+   "stage": "created",
+   "status": "draft",
+   "text": "With the daemon stopped, every CLI verb MUST behave exactly as today (fallback parity battery)."
+  }
+ ]
+}

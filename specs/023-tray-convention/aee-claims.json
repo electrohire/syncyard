@@ -1,0 +1,193 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Tooltip: one short line, composed, never chopped \u2014 The tray tooltip is ONE line composed of short parts in a fixed priority order (the \u2026"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/023-tray-convention/spec.md#FR-001",
+   "stage": "created",
+   "status": "draft",
+   "text": "Tooltip: one short line, composed, never chopped \u2014 The tray tooltip is ONE line composed of short parts in a fixed priority order (the tray's own name and up/down count first, then the connection word where the tray has a connection dimension, then a waiting count, then a stale flag). The composition carries a hard budget of 63 characters (the Windows NotifyIcon limit under .NET"
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Status vocabulary: the same words for the same states \u2014 All trays use the same words for the same states: Supervised things are up or down \u2026"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/023-tray-convention/spec.md#FR-002",
+   "stage": "created",
+   "status": "draft",
+   "text": "Status vocabulary: the same words for the same states \u2014 All trays use the same words for the same states: Supervised things are up or down (a count reads \"N/M runners up\", \"N/M services up\"). Transitional or held states a supervisor genuinely has (starting, parked) may be added per tray, but up/down are never renamed (never \"ready/off\", \"live/dead\", \"active\" for the same fact)."
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Menu flow: one order \u2014 The tray menu, top to bottom: 1. Status header: at most 3 short lines, disabled (greyed) as text, never as fake \u2026"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/023-tray-convention/spec.md#FR-003",
+   "stage": "created",
+   "status": "draft",
+   "text": "Menu flow: one order \u2014 The tray menu, top to bottom: 1. Status header: at most 3 short lines, disabled (greyed) as text, never as fake controls: the build line, the supervised-set summary, the connection line (where that dimension exists). 2. Open \u2014 where an app surface exists (a URL or window the tray can show). A tray supervising pure machinery"
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Verbs: Start/Stop for supervised things \u2014 One verb pair fleet-wide for acting on a supervised process or service: Start / Stop, with \u2026"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/023-tray-convention/spec.md#FR-004",
+   "stage": "created",
+   "status": "draft",
+   "text": "Verbs: Start/Stop for supervised things \u2014 One verb pair fleet-wide for acting on a supervised process or service: Start / Stop, with Restart offered beside them where a combined act is genuinely useful. Enable / Disable are reserved for flipping whether a supervisor may run something (a lane's enabled setting, a watchdog task) \u2014 an act that does not itself start or stop a process \u2014 and are never used as synonyms"
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Disabled means unavailable now, with the reason visible \u2014 A greyed (disabled) menu item means exactly one thing: this action is not \u2026"
+   ],
+   "id": "FR-005",
+   "kind": "requirement",
+   "source_ref": "specs/023-tray-convention/spec.md#FR-005",
+   "stage": "created",
+   "status": "draft",
+   "text": "Disabled means unavailable now, with the reason visible \u2014 A greyed (disabled) menu item means exactly one thing: this action is not available in the current state \u2014 already running, already stopped, a check already in flight, supervised elsewhere. It never means the feature is absent from this build (an absent feature is omitted), and a status line is never rendered as a disabled action"
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Status is observed, never assumed \u2014 Every state a tray displays is derived from the thing it supervises by direct observation on the tray's \u2026"
+   ],
+   "id": "FR-006",
+   "kind": "requirement",
+   "source_ref": "specs/023-tray-convention/spec.md#FR-006",
+   "stage": "created",
+   "status": "draft",
+   "text": "Status is observed, never assumed \u2014 Every state a tray displays is derived from the thing it supervises by direct observation on the tray's own poll cycle: the supervised process's presence, a health answer from the served surface (its build stamp where the surface carries one), the connection signal file's age. No tray displays a state it merely set earlier and never re-read,"
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Exit: last, always enabled, stays ended, logged, and says its effect \u2014 The exit item is named Exit (a project suffix is allowed: \"Exit \u2026"
+   ],
+   "id": "FR-007",
+   "kind": "requirement",
+   "source_ref": "specs/023-tray-convention/spec.md#FR-007",
+   "stage": "created",
+   "status": "draft",
+   "text": "Exit: last, always enabled, stays ended, logged, and says its effect \u2014 The exit item is named Exit (a project suffix is allowed: \"Exit tray\"), is the last menu item, is always present, and is never greyed. Choosing it: ends the tray process, and the tray stays ended until the user or a logon starts it again. Any watchdog, supervisor, or scheduled task that would relaunch the tray must stand down on a user exit: the exit path"
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The stack-stop pattern is the same marker discipline \u2014 FR-007's marker discipline is not tray-exit-only. Where a tray (or its user) stops a \u2026"
+   ],
+   "id": "FR-008",
+   "kind": "requirement",
+   "source_ref": "specs/023-tray-convention/spec.md#FR-008",
+   "stage": "created",
+   "status": "draft",
+   "text": "The stack-stop pattern is the same marker discipline \u2014 FR-007's marker discipline is not tray-exit-only. Where a tray (or its user) stops a supervised stack that a watchdog would otherwise revive, the stop sets the same kind of stopped-by-user record and stands the watchdog down, and the matching Start clears it and re-enables the watchdog. The fleet's reference implementation today is"
+  },
+  {
+   "boundary": [
+    "runner/tray/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: What is per-project, what the convention fixes \u2014 Per-project, never fixed by this convention: the tray's name and icon art; the list of \u2026"
+   ],
+   "id": "FR-009",
+   "kind": "requirement",
+   "source_ref": "specs/023-tray-convention/spec.md#FR-009",
+   "stage": "created",
+   "status": "draft",
+   "text": "What is per-project, what the convention fixes \u2014 Per-project, never fixed by this convention: the tray's name and icon art; the list of supervised services/runners and their names; the supervised things' own extra actions (console visibility, per-service Open URLs, log locations); thresholds and poll intervals; whether a connection dimension exists at all; whether supervised things keep"
+  }
+ ]
+}

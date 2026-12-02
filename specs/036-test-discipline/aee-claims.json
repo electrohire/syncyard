@@ -1,0 +1,358 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "specs/",
+    ".github/workflows/ci.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T036-01 in specs/036-test-discipline/spec.md runs and passes",
+    "Named acceptance test T036-02 in specs/036-test-discipline/spec.md runs and passes"
+   ],
+   "id": "FR-036-01",
+   "kind": "requirement",
+   "source_ref": "specs/036-test-discipline/spec.md#FR-036-01",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "The traceability matrix MUST be generated from the spec files in CI; an FR with no named test, a named test missing from the suite, a test naming no FR, or a missing acceptance mode MUST fail CI."
+  },
+  {
+   "boundary": [
+    "specs/",
+    ".github/workflows/ci.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree (spec status and changelog record the landing, 2026-12-02 slop audit)."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T036-03 in specs/036-test-discipline/spec.md runs and passes"
+   ],
+   "id": "FR-036-02",
+   "kind": "requirement",
+   "source_ref": "specs/036-test-discipline/spec.md#FR-036-02",
+   "stage": "created",
+   "status": "supported",
+   "text": "Every FR in specs 034-039 MUST carry at least one named test case and one acceptance mode (test / human-as-oracle / gate) in the spec text itself."
+  },
+  {
+   "boundary": [
+    "specs/",
+    ".github/workflows/ci.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T036-04 in specs/036-test-discipline/spec.md runs and passes"
+   ],
+   "id": "FR-036-03",
+   "kind": "requirement",
+   "source_ref": "specs/036-test-discipline/spec.md#FR-036-03",
+   "stage": "created",
+   "status": "draft",
+   "text": "Field-simulation suites MUST exist per surface: tray rendering fixtures, runner-log noise fixtures, ghost-record fixtures, wave fixtures, fault-injection fixtures, mixed-version fixtures."
+  },
+  {
+   "boundary": [
+    "specs/",
+    ".github/workflows/ci.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T036-05 in specs/036-test-discipline/spec.md runs and passes"
+   ],
+   "id": "FR-036-04",
+   "kind": "requirement",
+   "source_ref": "specs/036-test-discipline/spec.md#FR-036-04",
+   "stage": "created",
+   "status": "draft",
+   "text": "No field defect MUST close without a failing-before test named after the defect in the same change."
+  },
+  {
+   "boundary": [
+    "specs/",
+    ".github/workflows/ci.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T036-06 in specs/036-test-discipline/spec.md runs and passes"
+   ],
+   "id": "FR-036-05",
+   "kind": "requirement",
+   "source_ref": "specs/036-test-discipline/spec.md#FR-036-05",
+   "stage": "created",
+   "status": "draft",
+   "text": "Rust core line coverage MUST be measured per crate against the bars in section 4 and reported as measured; below-bar MUST fail the release gate."
+  },
+  {
+   "boundary": [
+    "specs/",
+    ".github/workflows/ci.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T036-07 in specs/036-test-discipline/spec.md runs and passes"
+   ],
+   "id": "FR-036-06",
+   "kind": "requirement",
+   "source_ref": "specs/036-test-discipline/spec.md#FR-036-06",
+   "stage": "created",
+   "status": "draft",
+   "text": "No release MUST ship unless matrix green + simulation suites pass + coverage bars met + fault-injection suite passes + compatibility matrix published."
+  },
+  {
+   "boundary": [
+    "specs/",
+    ".github/workflows/ci.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T036-08 in specs/036-test-discipline/spec.md runs and passes"
+   ],
+   "id": "FR-036-07",
+   "kind": "requirement",
+   "source_ref": "specs/036-test-discipline/spec.md#FR-036-07",
+   "stage": "created",
+   "status": "draft",
+   "text": "The fault-injection suite MUST kill the daemon at every dispatch-protocol step and prove zero double dispatches and zero lost dispatches (ERR-01)."
+  },
+  {
+   "boundary": [
+    "specs/",
+    ".github/workflows/ci.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T036-09 in specs/036-test-discipline/spec.md runs and passes"
+   ],
+   "id": "FR-036-08",
+   "kind": "requirement",
+   "source_ref": "specs/036-test-discipline/spec.md#FR-036-08",
+   "stage": "created",
+   "status": "draft",
+   "text": "Per release train, one owner-manual recovery drill per critical component MUST be run and recorded (owner + runbook, no agent) before the train ships (red-team M8)."
+  },
+  {
+   "boundary": [
+    "specs/",
+    ".github/workflows/ci.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T036-10 in specs/036-test-discipline/spec.md runs and passes"
+   ],
+   "id": "FR-036-09",
+   "kind": "requirement",
+   "source_ref": "specs/036-test-discipline/spec.md#FR-036-09",
+   "stage": "created",
+   "status": "draft",
+   "text": "A scenario test MUST prove safe degradation under 24 h of zero agent attention including a VM replacement and a write wave (red-team M8)."
+  },
+  {
+   "boundary": [
+    "specs/",
+    ".github/workflows/ci.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T036-11 in specs/036-test-discipline/spec.md runs and passes"
+   ],
+   "id": "FR-036-10",
+   "kind": "requirement",
+   "source_ref": "specs/036-test-discipline/spec.md#FR-036-10",
+   "stage": "created",
+   "status": "draft",
+   "text": "Backup restore verification MUST run on a stated cadence: a restic snapshot restores to scratch and verifies against its manifest (missing item 1)."
+  },
+  {
+   "boundary": [
+    "specs/",
+    ".github/workflows/ci.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T036-12 in specs/036-test-discipline/spec.md runs and passes"
+   ],
+   "id": "FR-036-11",
+   "kind": "requirement",
+   "source_ref": "specs/036-test-discipline/spec.md#FR-036-11",
+   "stage": "created",
+   "status": "draft",
+   "text": "A macOS compile-only CI target MUST build every Rust crate from the first release, so portability debt is measured continuously (red-team L1; full host is spec 039)."
+  },
+  {
+   "boundary": [
+    "specs/",
+    ".github/workflows/ci.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T036-13 in specs/036-test-discipline/spec.md runs and passes"
+   ],
+   "id": "FR-036-12",
+   "kind": "requirement",
+   "source_ref": "specs/036-test-discipline/spec.md#FR-036-12",
+   "stage": "created",
+   "status": "draft",
+   "text": "An automated token-scope audit MUST run in the release suite proving per-function credentials are least-privilege (red-team C5)."
+  },
+  {
+   "boundary": [
+    "specs/",
+    ".github/workflows/ci.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T036-14 in specs/036-test-discipline/spec.md runs and passes",
+    "Named acceptance test T036-15 in specs/036-test-discipline/spec.md runs and passes"
+   ],
+   "id": "FR-036-13",
+   "kind": "requirement",
+   "source_ref": "specs/036-test-discipline/spec.md#FR-036-13",
+   "stage": "created",
+   "status": "draft",
+   "text": "History compaction MUST preserve a verifiable hash chain over the pre-compaction ledger; chain verification MUST be a release test; compaction MUST be forbidden during a detected write wave (red-team L3)."
+  },
+  {
+   "boundary": [
+    "specs/",
+    ".github/workflows/ci.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T036-16 in specs/036-test-discipline/spec.md runs and passes"
+   ],
+   "id": "FR-036-14",
+   "kind": "requirement",
+   "source_ref": "specs/036-test-discipline/spec.md#FR-036-14",
+   "stage": "created",
+   "status": "draft",
+   "text": "The gh extension's command surface MUST be generated from the CLI's own schema; a CI drift test MUST fail when they disagree (red-team L2)."
+  },
+  {
+   "boundary": [
+    "specs/",
+    ".github/workflows/ci.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T036-17 in specs/036-test-discipline/spec.md runs and passes"
+   ],
+   "id": "FR-036-15",
+   "kind": "requirement",
+   "source_ref": "specs/036-test-discipline/spec.md#FR-036-15",
+   "stage": "created",
+   "status": "draft",
+   "text": "Runner-log noise fixtures MUST prove normal GitHub runner chatter (BrokerServer cancellation dump class) never surfaces as an agent error."
+  },
+  {
+   "boundary": [
+    "specs/",
+    ".github/workflows/ci.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T036-18 in specs/036-test-discipline/spec.md runs and passes"
+   ],
+   "id": "FR-036-16",
+   "kind": "requirement",
+   "source_ref": "specs/036-test-discipline/spec.md#FR-036-16",
+   "stage": "created",
+   "status": "draft",
+   "text": "Wave fixtures MUST exercise every state writer's save path under simulated write denial; no writer may die on an uncaught write error (ERR-08 test half)."
+  }
+ ]
+}

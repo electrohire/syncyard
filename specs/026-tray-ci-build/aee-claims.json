@@ -1,0 +1,88 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    ".github/workflows/tray-ci.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: .github/workflows/tray-ci.yml (tray compile + behavior tests). Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: CI MUST compile the tray from source on a GitHub-hosted Windows runner for every pull request touching runner/tray/, and MUST fail the \u2026"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/026-tray-ci-build/spec.md#FR-001",
+   "stage": "created",
+   "status": "supported",
+   "text": "CI MUST compile the tray from source on a GitHub-hosted Windows runner for every pull request touching runner/tray/, and MUST fail the check when csc fails. No step may run on a self-hosted runner."
+  },
+  {
+   "boundary": [
+    ".github/workflows/tray-ci.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: .github/workflows/tray-ci.yml (tray compile + behavior tests). Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The job MUST verify the built exe's identity stamps against the source's declared identity (assembly version, file version, product \u2026"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/026-tray-ci-build/spec.md#FR-002",
+   "stage": "created",
+   "status": "supported",
+   "text": "The job MUST verify the built exe's identity stamps against the source's declared identity (assembly version, file version, product, company) and fail on any mismatch \u2014 a build that compiles to the wrong identity is a failed build."
+  },
+  {
+   "boundary": [
+    ".github/workflows/tray-ci.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: .github/workflows/tray-ci.yml (tray compile + behavior tests). Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The job MUST smoke-run the built exe with scratch state (its own settings, log dir, and stub runner root \u2014 never any fleet path), MUST \u2026"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/026-tray-ci-build/spec.md#FR-003",
+   "stage": "created",
+   "status": "supported",
+   "text": "The job MUST smoke-run the built exe with scratch state (its own settings, log dir, and stub runner root \u2014 never any fleet path), MUST observe its startup from its own records (log start lines and a first heartbeat file per spec 025), and MUST fail if neither appears within a bounded wait."
+  },
+  {
+   "boundary": [
+    ".github/workflows/tray-ci.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: .github/workflows/tray-ci.yml (tray compile + behavior tests). Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The existing tray source battery MUST keep passing unchanged in behavior; this spec adds coverage, it does not retire source pins. \u2026"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/026-tray-ci-build/spec.md#FR-004",
+   "stage": "created",
+   "status": "supported",
+   "text": "The existing tray source battery MUST keep passing unchanged in behavior; this spec adds coverage, it does not retire source pins. Falsifier: Introduce a deliberate compile error (and, separately, a build whose identity stamps disagree with the source) on a branch: if either PR shows a green tray check, this spec has failed."
+  }
+ ]
+}

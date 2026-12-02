@@ -147,6 +147,37 @@ $GK probe-host --host <host> --ingest <report-file>
 $GK stop --reason "fleet maintenance"
 $GK start
 
+# Controlled power (spec 042): drain-aware host power
+# actions. reboot/poweroff run the drain discipline first
+# (checkpoint holds, per-lane windows); poweroff additionally
+# needs an explicit per-action confirmation. --at schedules
+# the action instead of signaling now; --action cancel
+# withdraws the host's open action. The action and its
+# boot-back verdict land on the audit record.
+$GK power --host <host> --action reboot|poweroff|cancel [--delay S] [--at ISO] [--drain] [--override-reason TEXT]
+
+# Fleet downtime (spec 042): the record for a host that is
+# down. --escalate flips the open record to NEEDS-PHYSICAL
+# (the one downtime push, main chat only); --close closes it
+# as RECOVERED-UNASSISTED with --note as the closing account.
+$GK downtime --host <host> [--note TEXT] [--escalate] [--close]
+
+# Wake-on-LAN (spec 042): send the host's configured WoL
+# packet. The verdict is the subsequent boot-back identity,
+# never the send itself.
+$GK wol --host <host>
+
+# Artifact delete: delete a grab job's uploaded artifact,
+# only when its contents hash to exactly the landed sha256
+# set the harvesting chat verified.
+$GK artifact-delete --job <job-id> --landed-sha256 <hex[,hex...]>
+
+# Staging store (spec 046): run one staging harvest pass by
+# hand — verify STAGED_FILE payloads in the store against
+# their marker hashes and land them in the harvest dir. The
+# sweep already runs one job per pass; this is the manual run.
+$GK staging-run [--job <job-id>] [--all]
+
 # Housekeeping: remove terminal (completed/cancelled) job records.
 # Dry-run unless --yes; job records carry the harvested evidence, so
 # purge with an age filter. --ledger also archives the ledger.

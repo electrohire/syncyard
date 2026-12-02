@@ -1,0 +1,258 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "gatekeeper (Rust core, unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T034-01 in specs/034-streaming-progress/spec.md runs and passes"
+   ],
+   "id": "FR-034-01",
+   "kind": "requirement",
+   "source_ref": "specs/034-streaming-progress/spec.md#FR-034-01",
+   "stage": "created",
+   "status": "draft",
+   "text": "Every job MUST be launched with SYNCYARD_PROGRESS_FILE set to a per-job path, and the runner MUST create the parent directory before payload start."
+  },
+  {
+   "boundary": [
+    "gatekeeper (Rust core, unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T034-02 in specs/034-streaming-progress/spec.md runs and passes",
+    "Named acceptance test T034-03 in specs/034-streaming-progress/spec.md runs and passes"
+   ],
+   "id": "FR-034-02",
+   "kind": "requirement",
+   "source_ref": "specs/034-streaming-progress/spec.md#FR-034-02",
+   "stage": "created",
+   "status": "draft",
+   "text": "The progress grammar MUST be exactly STARTED / MARKER / HEARTBEAT / PROGRESS k/n / COMPLETED as defined above; consumers MUST ignore unknown lines and MUST count malformed PROGRESS lines without failing the job."
+  },
+  {
+   "boundary": [
+    "gatekeeper (Rust core, unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T034-04 in specs/034-streaming-progress/spec.md runs and passes",
+    "Named acceptance test T034-05 in specs/034-streaming-progress/spec.md runs and passes"
+   ],
+   "id": "FR-034-03",
+   "kind": "requirement",
+   "source_ref": "specs/034-streaming-progress/spec.md#FR-034-03",
+   "stage": "created",
+   "status": "draft",
+   "text": "No progress line, including COMPLETED, MUST ever be rendered, forwarded, or ledgered as a payload verdict; the verdict is the payload exit code from the terminal record only."
+  },
+  {
+   "boundary": [
+    "gatekeeper (Rust core, unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T034-06 in specs/034-streaming-progress/spec.md runs and passes"
+   ],
+   "id": "FR-034-04",
+   "kind": "requirement",
+   "source_ref": "specs/034-streaming-progress/spec.md#FR-034-04",
+   "stage": "created",
+   "status": "draft",
+   "text": "The gatekeeper MUST refresh each running job's progress snapshot at most every ~60 s and MUST display snapshot age; a snapshot older than 180 s MUST render as \"progress stale\", never as current."
+  },
+  {
+   "boundary": [
+    "gatekeeper (Rust core, unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T034-07 in specs/034-streaming-progress/spec.md runs and passes"
+   ],
+   "id": "FR-034-05",
+   "kind": "requirement",
+   "source_ref": "specs/034-streaming-progress/spec.md#FR-034-05",
+   "stage": "created",
+   "status": "draft",
+   "text": "A job that writes no progress MUST display as \"no progress reported\" with elapsed time; no component MAY synthesize a marker, percentage, or heartbeat on its behalf."
+  },
+  {
+   "boundary": [
+    "gatekeeper (Rust core, unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T034-08 in specs/034-streaming-progress/spec.md runs and passes"
+   ],
+   "id": "FR-034-06",
+   "kind": "requirement",
+   "source_ref": "specs/034-streaming-progress/spec.md#FR-034-06",
+   "stage": "created",
+   "status": "draft",
+   "text": "PROGRESS k/n MUST be monotonic within a run as displayed: a later snapshot with smaller k MUST be shown with a regression note, never silently clamped."
+  },
+  {
+   "boundary": [
+    "gatekeeper (Rust core, unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T034-09 in specs/034-streaming-progress/spec.md runs and passes"
+   ],
+   "id": "FR-034-07",
+   "kind": "requirement",
+   "source_ref": "specs/034-streaming-progress/spec.md#FR-034-07",
+   "stage": "created",
+   "status": "draft",
+   "text": "Progress transport failure MUST degrade to \"progress unknown\" and MUST NOT affect dispatch, harvest, or the verdict path."
+  },
+  {
+   "boundary": [
+    "gatekeeper (Rust core, unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T034-10 in specs/034-streaming-progress/spec.md runs and passes"
+   ],
+   "id": "FR-034-08",
+   "kind": "requirement",
+   "source_ref": "specs/034-streaming-progress/spec.md#FR-034-08",
+   "stage": "created",
+   "status": "draft",
+   "text": "Harvest MUST attribute marker/progress lines to a job only when run id and log-source identity match that job's record; foreign lines MUST be quarantined and counted, never displayed as the payload's (defect: stray-frun-marker-lines-2026-11-06)."
+  },
+  {
+   "boundary": [
+    "gatekeeper (Rust core, unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T034-11 in specs/034-streaming-progress/spec.md runs and passes"
+   ],
+   "id": "FR-034-09",
+   "kind": "requirement",
+   "source_ref": "specs/034-streaming-progress/spec.md#FR-034-09",
+   "stage": "created",
+   "status": "draft",
+   "text": "The payload contract (markers, exit codes, progress file, verdict rule) MUST have a written contract document and a conformance kit runnable from PowerShell, bash, and Python callers (red-team M3)."
+  },
+  {
+   "boundary": [
+    "gatekeeper (Rust core, unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T034-12 in specs/034-streaming-progress/spec.md runs and passes"
+   ],
+   "id": "FR-034-10",
+   "kind": "requirement",
+   "source_ref": "specs/034-streaming-progress/spec.md#FR-034-10",
+   "stage": "created",
+   "status": "draft",
+   "text": "Door workflows MUST be pinned by commit sha at dispatch, with the sha recorded in the job record (red-team M3 / latency F8)."
+  },
+  {
+   "boundary": [
+    "gatekeeper (Rust core, unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T034-13 in specs/034-streaming-progress/spec.md runs and passes"
+   ],
+   "id": "FR-034-11",
+   "kind": "requirement",
+   "source_ref": "specs/034-streaming-progress/spec.md#FR-034-11",
+   "stage": "created",
+   "status": "draft",
+   "text": "The CLI/daemon contract MUST be versioned; CI MUST fail when the CLI contract and the daemon contract diverge (red-team M3)."
+  },
+  {
+   "boundary": [
+    "gatekeeper (Rust core, unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T034-14 in specs/034-streaming-progress/spec.md runs and passes"
+   ],
+   "id": "FR-034-12",
+   "kind": "requirement",
+   "source_ref": "specs/034-streaming-progress/spec.md#FR-034-12",
+   "stage": "created",
+   "status": "draft",
+   "text": "Streaming progress MUST be visible on the tray and via the MCP status surface with identical values, both read from the gatekeeper record, never from independent polls."
+  }
+ ]
+}

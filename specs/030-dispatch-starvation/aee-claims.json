@@ -1,0 +1,130 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Lane occupancy at dispatch-pass time MUST NOT count any run that has finished (by live run status or by a settle-first flip of its record \u2026"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/030-dispatch-starvation/spec.md#FR-001",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "Lane occupancy at dispatch-pass time MUST NOT count any run that has finished (by live run status or by a settle-first flip of its record in the same pass)."
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The dispatch pass MUST consider every waiting job in its order in a single pass; a job blocked only by its own lane's cap MUST NOT prevent \u2026"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/030-dispatch-starvation/spec.md#FR-002",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "The dispatch pass MUST consider every waiting job in its order in a single pass; a job blocked only by its own lane's cap MUST NOT prevent consideration of jobs behind it on other lanes."
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Lane concurrency caps MUST bind exactly as before: the fix never dispatches a lane past its cap, and the pass's other gates (pause/focus \u2026"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/030-dispatch-starvation/spec.md#FR-003",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "Lane concurrency caps MUST bind exactly as before: the fix never dispatches a lane past its cap, and the pass's other gates (pause/focus, lane locks, holds, duplicate policy) are unchanged."
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: A waiting episode crossing dispatch.starvation_after_s (config-validated positive, default 900) MUST ledger dispatch_starved once, with the \u2026"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/030-dispatch-starvation/spec.md#FR-004",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "A waiting episode crossing dispatch.starvation_after_s (config-validated positive, default 900) MUST ledger dispatch_starved once, with the wait duration, lane, and observed occupancy; dispatch of the job MUST ledger dispatch_unstarved once."
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: dispatch_one MUST keep its current contract (an operator lift is deliberate and stays possible); this spec changes the pass, not the lift."
+   ],
+   "id": "FR-005",
+   "kind": "requirement",
+   "source_ref": "specs/030-dispatch-starvation/spec.md#FR-005",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "dispatch_one MUST keep its current contract (an operator lift is deliberate and stays possible); this spec changes the pass, not the lift."
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The gatekeeper batteries MUST cover the defect shape fail-before/pass-after: a lane whose only holder is a finished-but-unsettled run \u2026"
+   ],
+   "id": "FR-006",
+   "kind": "requirement",
+   "source_ref": "specs/030-dispatch-starvation/spec.md#FR-006",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "The gatekeeper batteries MUST cover the defect shape fail-before/pass-after: a lane whose only holder is a finished-but-unsettled run admits its waiting job in the same pass; a full lane's blocked head does not stop a later free-lane job; a job waiting past the threshold ledgers dispatch_starved exactly once across repeated passes. Falsifier: Reproduce the 2026-11-05 shape in the battery sandbox: hold a lane with a run GitHub shows finished while its record still reads dispatched, queue a job behind it, run one pass. If the job is not dispatched (or the episode produces no dispatch_starved \u2026"
+  }
+ ]
+}

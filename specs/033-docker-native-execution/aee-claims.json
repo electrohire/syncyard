@@ -1,0 +1,148 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "runner/workflows/",
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Any converted job whose docker-venue payload verdict differs",
+    "A docker job that can see a host path it did not declare in its",
+    "The laptop conversion is a failure if any iSMART job is delayed"
+   ],
+   "id": "FR-033-01",
+   "kind": "requirement",
+   "source_ref": "specs/033-docker-native-execution/spec.md#FR-033-01",
+   "stage": "created",
+   "status": "draft",
+   "text": "A docker workflow venue exists: the runner step starts the job's container with the job script mounted, networking per the job's declared profile, GPU passthrough on probed hosts, container removed at job end, artifacts out through the standard path."
+  },
+  {
+   "boundary": [
+    "runner/workflows/",
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Any converted job whose docker-venue payload verdict differs",
+    "A docker job that can see a host path it did not declare in its",
+    "The laptop conversion is a failure if any iSMART job is delayed"
+   ],
+   "id": "FR-033-02",
+   "kind": "requirement",
+   "source_ref": "specs/033-docker-native-execution/spec.md#FR-033-02",
+   "stage": "created",
+   "status": "draft",
+   "text": "Job images are named, pinned artifacts the gatekeeper contract can reference by digest."
+  },
+  {
+   "boundary": [
+    "runner/workflows/",
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Any converted job whose docker-venue payload verdict differs",
+    "A docker job that can see a host path it did not declare in its",
+    "The laptop conversion is a failure if any iSMART job is delayed"
+   ],
+   "id": "FR-033-03",
+   "kind": "requirement",
+   "source_ref": "specs/033-docker-native-execution/spec.md#FR-033-03",
+   "stage": "created",
+   "status": "draft",
+   "text": "Gatekeeper contract: gk submit --workflow docker.yml becomes the default for Linux jobs; host capability probing gains the Docker facts; the queue record gains additive fields (venue, image digest)."
+  },
+  {
+   "boundary": [
+    "runner/workflows/",
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Any converted job whose docker-venue payload verdict differs",
+    "A docker job that can see a host path it did not declare in its",
+    "The laptop conversion is a failure if any iSMART job is delayed"
+   ],
+   "id": "FR-033-04",
+   "kind": "requirement",
+   "source_ref": "specs/033-docker-native-execution/spec.md#FR-033-04",
+   "stage": "created",
+   "status": "draft",
+   "text": "The backchannel agents convert to the Docker-native model under the named exceptions, each with its exit condition (laptop last, desktop with its conversion, WSL2 Docker store custody)."
+  },
+  {
+   "boundary": [
+    "runner/workflows/",
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Any converted job whose docker-venue payload verdict differs",
+    "A docker job that can see a host path it did not declare in its",
+    "The laptop conversion is a failure if any iSMART job is delayed"
+   ],
+   "id": "FR-033-05",
+   "kind": "requirement",
+   "source_ref": "specs/033-docker-native-execution/spec.md#FR-033-05",
+   "stage": "created",
+   "status": "draft",
+   "text": "Any converted job whose docker-venue payload verdict differs from its native-venue verdict on the same script fails the spec (falsifier)."
+  },
+  {
+   "boundary": [
+    "runner/workflows/",
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Any converted job whose docker-venue payload verdict differs",
+    "A docker job that can see a host path it did not declare in its",
+    "The laptop conversion is a failure if any iSMART job is delayed"
+   ],
+   "id": "FR-033-06",
+   "kind": "requirement",
+   "source_ref": "specs/033-docker-native-execution/spec.md#FR-033-06",
+   "stage": "created",
+   "status": "draft",
+   "text": "A docker job that can see a host path it did not declare fails the spec (falsifier)."
+  }
+ ]
+}

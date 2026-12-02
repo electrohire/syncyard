@@ -189,6 +189,16 @@ gk._sftp_run = store.run
 HOST = "tower-offsite"
 RDIR = "/hosts/%s/store" % HOST
 
+# Fixture pin (2026-12-02 enforcement fix): staging_init derives an
+# entry's host from the job's lane via gk.LANE_HOST, which comes from
+# the operator's syncyard.yaml. The repo carries no such file (the
+# live one is local-only, issue #100) and the built-in defaults use
+# the example lanes, so "tower-quick" resolved to no host and every
+# entry was created hostless. The battery's jobs ride the fleet's
+# real lane; pin the lane -> host mapping it assumes, the same way
+# _sftp_run and _staging_run_attempt are stubbed above.
+gk.LANE_HOST["tower-quick"] = HOST
+
 
 def make_job(suffix, markers, lane="tower-quick"):
     jid = "20261109T120000Z-staging-test-%s" % suffix

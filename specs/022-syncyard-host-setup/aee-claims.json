@@ -1,0 +1,158 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "gatekeeper/",
+    "packaging/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: A release MUST attach Syncyard-Setup-<version>.exe beside the tray exe and manifest, built from the release's own tree, its sha256 recorded \u2026"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/022-syncyard-host-setup/spec.md#FR-001",
+   "stage": "created",
+   "status": "draft",
+   "text": "A release MUST attach Syncyard-Setup-<version>.exe beside the tray exe and manifest, built from the release's own tree, its sha256 recorded in the release notes and the build record."
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "packaging/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The setup MUST install or upgrade the tray, the backchannel agent (this machine's own channel only), and the runner directory set as one \u2026"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/022-syncyard-host-setup/spec.md#FR-002",
+   "stage": "created",
+   "status": "draft",
+   "text": "The setup MUST install or upgrade the tray, the backchannel agent (this machine's own channel only), and the runner directory set as one operation, in that order, each step idempotent."
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "packaging/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The setup MUST refuse to configure the syncyard-dev channel on any host whose hostname is not TRISTEN-DESKTOP, and MUST refuse a channel \u2026"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/022-syncyard-host-setup/spec.md#FR-003",
+   "stage": "created",
+   "status": "draft",
+   "text": "The setup MUST refuse to configure the syncyard-dev channel on any host whose hostname is not TRISTEN-DESKTOP, and MUST refuse a channel name already claimed in the backchannel repo by another host's heartbeat."
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "packaging/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Credentials stay on the machine: the deploy key is generated locally and only its public half is displayed; runner registration is an owner \u2026"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/022-syncyard-host-setup/spec.md#FR-004",
+   "stage": "created",
+   "status": "draft",
+   "text": "Credentials stay on the machine: the deploy key is generated locally and only its public half is displayed; runner registration is an owner step the setup prepares and prints but never performs."
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "packaging/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Every run MUST write the machine manifest and print the closing summary with per-component verdicts; a run that leaves an attempted \u2026"
+   ],
+   "id": "FR-005",
+   "kind": "requirement",
+   "source_ref": "specs/022-syncyard-host-setup/spec.md#FR-005",
+   "stage": "created",
+   "status": "draft",
+   "text": "Every run MUST write the machine manifest and print the closing summary with per-component verdicts; a run that leaves an attempted component unverified MUST exit non-zero and name the failing check."
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "packaging/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Verification is from records: the tray by its installed hash and build stamp, the agent by a fresh heartbeat for this machine's channel \u2026"
+   ],
+   "id": "FR-006",
+   "kind": "requirement",
+   "source_ref": "specs/022-syncyard-host-setup/spec.md#FR-006",
+   "stage": "created",
+   "status": "draft",
+   "text": "Verification is from records: the tray by its installed hash and build stamp, the agent by a fresh heartbeat for this machine's channel read back through the repo plus a command round trip, the runners by their directory and config presence (registration state is the owner's step and is reported, not faked)."
+  },
+  {
+   "boundary": [
+    "gatekeeper/",
+    "packaging/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The uninstaller MUST remove only manifest-listed items and MUST leave the machine's channel, its deploy key registration, and all runner \u2026"
+   ],
+   "id": "FR-007",
+   "kind": "requirement",
+   "source_ref": "specs/022-syncyard-host-setup/spec.md#FR-007",
+   "stage": "created",
+   "status": "draft",
+   "text": "The uninstaller MUST remove only manifest-listed items and MUST leave the machine's channel, its deploy key registration, and all runner state untouched (those are retired by the Desktop Access chat and the owner, deliberately). Falsifier: Run the setup on a machine missing the backchannel agent (TRISTEN-LAPTOP's 2026-11-04 state). If the run reports success while any of (a) the agent heartbeat for the machine's channel, (b) the round-trip output, or (c) the tray's installed build stamp cannot be read back from its record, the setup has failed this spec. Equally: if the setup completes on a \u2026"
+  }
+ ]
+}

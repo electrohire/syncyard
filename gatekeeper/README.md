@@ -306,6 +306,29 @@ python3 gk.py reboot --host H [--force]    # controlled host reboot
   (`drain.guard_stale_after_s`, default 180), rendered in
   `gk status` — a stopped guard is visible, never silent.
 
+- **Controlled power and downtime (spec 042)** — `gk power --host <host>
+  --action reboot|poweroff|cancel` runs the drain discipline before it
+  signals (checkpoint holds, per-lane windows, boot-back verification
+  with a failure state); poweroff additionally requires an explicit
+  per-action confirmation, `--at` schedules the action, and
+  `--override-reason` records an operator override. `gk downtime --host
+  <host>` keeps the record for a down host (`--escalate` flips it to
+  NEEDS-PHYSICAL, `--close` closes it RECOVERED-UNASSISTED). `gk wol
+  --host <host>` sends the host's configured Wake-on-LAN packet; the
+  verdict is the subsequent boot-back identity, never the send.
+
+- **Artifact delete** — `gk artifact-delete --job <job-id>
+  --landed-sha256 <hex[,hex...]>` deletes a grab job's uploaded
+  artifact, only when its contents hash to exactly the landed set the
+  harvesting chat verified.
+
+- **Staging store (spec 046)** — `gk staging-run [--job <job-id>]
+  [--all]` runs one staging harvest pass by hand: STAGED_FILE payloads
+  are claimed, pulled, hash-verified against their markers, landed in
+  the harvest dir, and deleted remotely only after the verdict is on
+  record. The sweep runs the same pass at its own cadence (one job per
+  pass).
+
 One platform caveat, observed in the field: GitHub's run-level status
 for a run can lag or sit at `queued` while the job's log already holds
 the complete result. That is why the gatekeeper stores the log and the

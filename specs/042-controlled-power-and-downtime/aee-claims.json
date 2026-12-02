@@ -1,0 +1,403 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec042.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: One power verb family, every fleet OS. Behavior*: the gatekeeper gains a power verb family over the existing gk reboot: gk power --host \u2026"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/042-controlled-power-and-downtime/spec.md#FR-001",
+   "stage": "created",
+   "status": "supported",
+   "text": "One power verb family, every fleet OS. Behavior*: the gatekeeper gains a power verb family over the existing gk reboot: gk power --host <host> --action <reboot|poweroff|cancel> with --at <time> or --delay <seconds> for scheduling, requested-by <chat-id> required, and --force / override-reason <text> for the override path (FR-004). gk reboot remains as a compatibility alias for action reboot with its current semantics. Routes are per-OS and selected exactly as _reboot_route selects today \u2014 a route that *proves the host* (a fresh backchannel heartbeat naming the host, else an online runner of \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec042.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Power-off is a first-class action, gated harder than reboot. Behavior*: --action poweroff runs the same drain discipline as reboot (FR-003) \u2026"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/042-controlled-power-and-downtime/spec.md#FR-002",
+   "stage": "created",
+   "status": "supported",
+   "text": "Power-off is a first-class action, gated harder than reboot. Behavior*: --action poweroff runs the same drain discipline as reboot (FR-003) and additionally requires an explicit per-action confirmation: the command must carry confirm <host> repeating the host name, and the action record names the requesting chat and the confirmer. On acceptance the host's expected state is set to DOWN-BY-ACTION *before* the signal, so the downtime machinery (Part C) never raises an incident for a planned power-off, and the fleet-status surface shows the host as intentionally down with the action's id. The \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec042.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Drain before signal, always, reusing spec 011's machinery. Behavior*: every initiated action first accounts for the host's active jobs \u2026"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/042-controlled-power-and-downtime/spec.md#FR-003",
+   "stage": "created",
+   "status": "supported",
+   "text": "Drain before signal, always, reusing spec 011's machinery. Behavior*: every initiated action first accounts for the host's active jobs exactly as gk reboot does today (submitted / dispatching / dispatched on the host's lanes). With active jobs and no override, the action refuses and names them \u2014 the polite path is `gk drain host` (spec 011 FR-007, unchanged) or waiting. When the operator elects to proceed after a drain, the power verb invokes the same drain path (hold files via spec 013 FR-008, drain hold, per-lane window, per-job verdicts) and carries the drain's verdict into the action \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec042.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The override is explicit and recorded. Behavior*: --force skips the active-job refusal only when the invocation also carries \u2026"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/042-controlled-power-and-downtime/spec.md#FR-004",
+   "stage": "created",
+   "status": "supported",
+   "text": "The override is explicit and recorded. Behavior*: --force skips the active-job refusal only when the invocation also carries `--override-reason <text> and --requested-by <chat-id>`; all three are written into the action record and the ledger event. An override never skips the going-down record, the drain accounting* (the record still names every job the action will interrupt), or the audit trail \u2014 it skips only the wait. There is no config setting that pre-authorizes overrides, and no chat message, relayed or otherwise, substitutes for the flags on the command that acts. Acceptance*: test \u2014 \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec042.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Boot-back verification, with a failure state. Behavior*: a reboot action opens an expected-return window (config power.return_window_s \u2026"
+   ],
+   "id": "FR-005",
+   "kind": "requirement",
+   "source_ref": "specs/042-controlled-power-and-downtime/spec.md#FR-005",
+   "stage": "created",
+   "status": "supported",
+   "text": "Boot-back verification, with a failure state. Behavior*: a reboot action opens an expected-return window (config power.return_window_s, default 900 s) when the signal is sent. The action closes VERIFIED only when, inside the window, the host proves itself back by served identity*: a fresh backchannel heartbeat naming the host, the host's liveness record updated by the sweep, and \u2014 when spec 011's FR-010 recovery handshake exists (T014) \u2014 a handshake matching the action's going-down record. Until T014 lands, the interim identity is heartbeat-fresh + runner-state-per-labels, and every action \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec042.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Cancel is a real verb with a bounded claim. Behavior*: --action cancel aborts a *pending* action: a scheduled (not yet signaled) action is \u2026"
+   ],
+   "id": "FR-006",
+   "kind": "requirement",
+   "source_ref": "specs/042-controlled-power-and-downtime/spec.md#FR-006",
+   "stage": "created",
+   "status": "supported",
+   "text": "Cancel is a real verb with a bounded claim. Behavior*: --action cancel aborts a *pending* action: a scheduled (not yet signaled) action is withdrawn outright \u2014 ledgered, record closed CANCELLED, fleet-status surface cleared. A signaled-but-still-in-grace action is canceled through the OS's own abort where the platform offers one (Windows shutdown /a; Linux shutdown -c for shutdown-scheduled actions) over the same route that signaled it; where the signal was an immediate systemctl action with no abort handle, cancel reports NOT-CANCELLABLE with the reason, in those words. Cancel never claims \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec042.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The audit record is the action. Behavior*: every initiated action writes one action record (JSON, verified-write, beside the queue) \u2026"
+   ],
+   "id": "FR-007",
+   "kind": "requirement",
+   "source_ref": "specs/042-controlled-power-and-downtime/spec.md#FR-007",
+   "stage": "created",
+   "status": "supported",
+   "text": "The audit record is the action. Behavior*: every initiated action writes one action record (JSON, verified-write, beside the queue) carrying: id, host, action, requested-by, confirmer (power-off), override fields when present, scheduled/fire times, route selected and its evidence, the drain verdict and the going-down record's (host, ts) key, signal result, and the closing verdict in this spec's vocabulary (VERIFIED / VERIFIED-LATE / RETURN-MISSED / CONFIRMED-DOWN / CANCELLED-CONFIRMED / CANCEL-FAILED / NOT-CANCELLABLE / UNREACHABLE / REFUSED / UNVERIFIED) with the timestamps that back it. \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec042.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Power/status query is a first-class fleet record. IN. Behavior*: the per-host liveness record gains a power section, rendered by gk status \u2026"
+   ],
+   "id": "FR-008",
+   "kind": "requirement",
+   "source_ref": "specs/042-controlled-power-and-downtime/spec.md#FR-008",
+   "stage": "created",
+   "status": "supported",
+   "text": "Power/status query is a first-class fleet record. IN. Behavior*: the per-host liveness record gains a power section, rendered by gk status and carried in the fleet-status snapshot: power_state \u2208 UP / DOWN / DOWN-BY-ACTION / REBOOTING (action open) / RETURN-MISSED / UNKNOWN, last_action (id, action, verdict, ts), last_seen_alive, and expected_return_by while a reboot window is open. The snapshot the tray and dashboard read shows the same states \u2014 a planned-down host and a crashed host never render identically. Acceptance*: test \u2014 status and snapshot batteries pin each state's rendering from \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec042.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Stack restart is the lesser step, and it is a verb. IN. Behavior*: gk host-restart --host <host> restarts the host's Syncyard stack \u2014 \u2026"
+   ],
+   "id": "FR-009",
+   "kind": "requirement",
+   "source_ref": "specs/042-controlled-power-and-downtime/spec.md#FR-009",
+   "stage": "created",
+   "status": "supported",
+   "text": "Stack restart is the lesser step, and it is a verb. IN. Behavior*: gk host-restart --host <host> restarts the host's Syncyard stack \u2014 runners and backchannel agent \u2014 without touching the OS, over any live route that proves the host. It is the ladder's (Part D) first active step and an operator verb in its own right. Its verdict is the stack's own answer afterward: heartbeat fresh and runner states re-read, per component, so \"agent back, runners still dead\" is a possible and reportable outcome. The self-repair internals a restart triggers on the host are spec 040's; this verb is the \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec042.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Wake attempts where the platform supports them. IN, per-host configured. Behavior*: a host may carry a wol config block (mac, via \u2014 the \u2026"
+   ],
+   "id": "FR-010",
+   "kind": "requirement",
+   "source_ref": "specs/042-controlled-power-and-downtime/spec.md#FR-010",
+   "stage": "created",
+   "status": "supported",
+   "text": "Wake attempts where the platform supports them. IN, per-host configured. Behavior*: a host may carry a wol config block (mac, via \u2014 the LAN-resident fleet host that sends the magic packet, enabled). A wake attempt is: the via host sends the magic packet to the target's MAC on its LAN, logged with sender, target, and time. Wake is an attempt* \u2014 its verdict is only ever the target's subsequent boot-back identity (FR-005), never the send. Hosts without a wol block, hosts whose NIC/BIOS cannot wake, and hosts with no LAN-resident sender simply have no wake step; the ladder (Part D) records \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec042.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: One record per incident, deduped by construction. Behavior*: when a detector concludes a fleet host is down, the gatekeeper opens ONE \u2026"
+   ],
+   "id": "FR-011",
+   "kind": "requirement",
+   "source_ref": "specs/042-controlled-power-and-downtime/spec.md#FR-011",
+   "stage": "created",
+   "status": "supported",
+   "text": "One record per incident, deduped by construction. Behavior*: when a detector concludes a fleet host is down, the gatekeeper opens ONE downtime record keyed (host, incident-open ts). Detectors: the sweep's liveness transition (heartbeat age past liveness.down_after_s with no DOWN-BY-ACTION expected state), a missed expected-return window (FR-005), a going-down record whose host does not return and was not an initiated action, and an operator filing by hand (`gk downtime --host <host> note <text>`). Every later detector that finds the same host still down *appends evidence to the open record* \u2014 \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec042.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The record's fields, and class from evidence only. Behavior*: a downtime record carries: host; first-detected (ts + detector) \u2026"
+   ],
+   "id": "FR-012",
+   "kind": "requirement",
+   "source_ref": "specs/042-controlled-power-and-downtime/spec.md#FR-012",
+   "stage": "created",
+   "status": "supported",
+   "text": "The record's fields, and class from evidence only. Behavior*: a downtime record carries: host; first-detected (ts + detector); last-seen-alive (the liveness record's timestamp, named as such); detector chain (every detector that contributed, in order); class; jobs affected (the gatekeeper's own records for the host at detection: active runs interrupted, queued runs waiting, each named); ladder log (Part D, appended as it runs); state (OPEN / LADDER / RECOVERED-BY-LADDER / RECOVERED-UNASSISTED / NEEDS-PHYSICAL / CLOSED); and the closing account. Class is assigned only from evidence, by named \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec042.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The fleet is told, once per transition, in four places. (Push scope narrowed by the owner's 2026-11-17 ruling, decision 4 below: pushes go \u2026"
+   ],
+   "id": "FR-013",
+   "kind": "requirement",
+   "source_ref": "specs/042-controlled-power-and-downtime/spec.md#FR-013",
+   "stage": "created",
+   "status": "supported",
+   "text": "The fleet is told, once per transition, in four places. (Push scope narrowed by the owner's 2026-11-17 ruling, decision 4 below: pushes go to the main chat on ESCALATION ONLY; open and close are record-only. The ruling governs where it differs from the text below.) Behavior*: opening a record, flipping to NEEDS-PHYSICAL, and closing a record each produce exactly one outbox push to each of: the Syncyard chat (owner of record), the Fleet umbrella chat, the affected machine's own chat, and the main chat \u2014 via standing downtime notify registrations in config (a per-host chat map), which is the \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec042.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: A bounded, logged ladder, run before anyone is sent to a machine. Behavior*: on record opening (except BY-ACTION and the exception hosts \u2026"
+   ],
+   "id": "FR-014",
+   "kind": "requirement",
+   "source_ref": "specs/042-controlled-power-and-downtime/spec.md#FR-014",
+   "stage": "created",
+   "status": "supported",
+   "text": "A bounded, logged ladder, run before anyone is sent to a machine. Behavior*: on record opening (except BY-ACTION and the exception hosts, FR-016), the ladder runs, each step logged to the record with its evidence and timestamp: (1) Re-probe all independent channels: backchannel heartbeat age; runner states via the door repo's API (one read, on the sweep's existing discipline); the Syncyard agent channel for the host where one exists; RustDesk rendezvous presence where the fleet's server records it; a LAN probe only from a fleet host resident on the same LAN, where one exists. (2) Wake attempt \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec042.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: NEEDS PHYSICAL PRESENCE is a state with a name, an owner, and a checklist. Behavior*: the flip writes into the record: the named owner of \u2026"
+   ],
+   "id": "FR-015",
+   "kind": "requirement",
+   "source_ref": "specs/042-controlled-power-and-downtime/spec.md#FR-015",
+   "stage": "created",
+   "status": "supported",
+   "text": "NEEDS PHYSICAL PRESENCE is a state with a name, an owner, and a checklist. Behavior*: the flip writes into the record: the named owner of the physical step (Tristen for fleet hosts; Ryan Anderson for layer1labs-inference, whose record path is FR-016), the on-site checklist for the host's class \u2014 power source and cable, power-button state, display/console first screen, network cable and dock where the host has one (laptop-bench's wired NIC lives on its Thunderbolt dock), obvious damage or theft \u2014 and the ladder's full log as the \"already tried\" account, so the human never repeats a step blind. \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec042.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Roaming and off-fleet exceptions are hard rules, not tuning. Behavior*: hosts flagged roaming: true in config \u2014 air-inference and \u2026"
+   ],
+   "id": "FR-016",
+   "kind": "requirement",
+   "source_ref": "specs/042-controlled-power-and-downtime/spec.md#FR-016",
+   "stage": "created",
+   "status": "supported",
+   "text": "Roaming and off-fleet exceptions are hard rules, not tuning. Behavior*: hosts flagged roaming: true in config \u2014 air-inference and laptop-bench \u2014 never open a downtime record, never run a ladder, and never push a downtime notification, at any silence length. Their resources are exemption-only: a job that needs them waits or fails on its own terms, exactly as today. layer1labs-inference is not a dispatch venue and is not on the fleet tailnet: no ladder runs against it and no power verb targets it; if its own chat or the owner reports it down, an operator may file a record by hand (FR-011) whose \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec042.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Windowless, PowerShell 7, parse-gated, explicit cwd. Behavior*: every host-side element this spec adds obeys the standing rails: no visible \u2026"
+   ],
+   "id": "FR-017",
+   "kind": "requirement",
+   "source_ref": "specs/042-controlled-power-and-downtime/spec.md#FR-017",
+   "stage": "created",
+   "status": "supported",
+   "text": "Windowless, PowerShell 7, parse-gated, explicit cwd. Behavior*: every host-side element this spec adds obeys the standing rails: no visible console window on any owner machine, ever (hidden launches by construction, as spec 007/032 enforce); PowerShell 7 only on every Windows surface; every PowerShell job script passes the real parser with zero errors before submission (a parse error is NO VERDICT, never a pass); every run.yml submission passes --cwd explicitly (standing interim rule). The Linux signal bodies are shell through the agent/runner surfaces that already run windowless by \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec042.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: API and action discipline. Behavior*: GitHub API polling anywhere in this spec's machinery honors the fleet discipline (3\u20135 minute minimum \u2026"
+   ],
+   "id": "FR-018",
+   "kind": "requirement",
+   "source_ref": "specs/042-controlled-power-and-downtime/spec.md#FR-018",
+   "stage": "created",
+   "status": "supported",
+   "text": "API and action discipline. Behavior*: GitHub API polling anywhere in this spec's machinery honors the fleet discipline (3\u20135 minute minimum intervals, one watcher per run, 403 is a hard stop for the scope); the ladder's runner-state reads ride the sweep's existing reads wherever the sweep is the actor, and any ladder read beyond them is counted in the record's log. No power action runs against a host with running jobs except through FR-003's drain or FR-004's recorded override. No component in this spec dispatches work to a host in an open power action or an open downtime record except the \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec042.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Skill and docs currency, and the awareness broadcast. Behavior*: the change that ships each part updates, in the same change: the repo \u2026"
+   ],
+   "id": "FR-019",
+   "kind": "requirement",
+   "source_ref": "specs/042-controlled-power-and-downtime/spec.md#FR-019",
+   "stage": "created",
+   "status": "supported",
+   "text": "Skill and docs currency, and the awareness broadcast. Behavior*: the change that ships each part updates, in the same change: the repo SKILL.md and skills pack (the power verbs, the downtime record, the ladder, the exceptions \u2014 written so any agent can request a controlled reboot correctly, read a record, and run the duty), the dedicated Syncyard skill in the owner's custom-skills tree (created under this spec if it still does not exist), SECURITY.md's shutdown-and-recovery section (extended to initiated actions, in the envelope's words), and the example config. After the capability is built \u2026"
+  }
+ ]
+}

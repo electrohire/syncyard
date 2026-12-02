@@ -1,5 +1,11 @@
 #!/bin/bash
 # desktop-run.sh - Syncyard client: run a PowerShell command on a self-hosted
+# LEGACY DIRECT-DISPATCH CLIENT — constitution deviation on
+# record (specs/README.md, 2026-12-02): this client dispatches
+# workflows directly, outside the gatekeeper's one door
+# (constitution section I), and names workflows this repo no
+# longer carries. It is kept for interactive one-offs only;
+# all fleet work goes through the gatekeeper.
 # runner machine via GitHub Actions (electrohire/syncyard, workflow run.yml).
 #
 # PREFERRED ROUTE: submit jobs through the gatekeeper (gatekeeper/gk.py).

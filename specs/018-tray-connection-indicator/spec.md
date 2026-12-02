@@ -10,6 +10,8 @@ touches the running fleet, the desktop, or the installed tray.
 The branch is based on `main` (the spec 014 tray, PR #40) and
 is independent of the spec 013/015/016/017 stacks.
 
+**Implementation status (2026-12-02)**: Implemented in the shipped tray (the connection-state surface in runner/tray/SyncyardTray.cs) and covered by runner/tray/test_tray_source.py; the 'spec only' line above predates the landing.
+
 **Direction (owner, 2026-11-02 ~11:28 ET)**: "add TODO to add
 connection indicator on the Syncyard tray. you can work on
 that here just not on the remote until syncyard is back after

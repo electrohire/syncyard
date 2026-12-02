@@ -8,6 +8,8 @@
 **Proving machine**: air-inference — MacBookAir10,1, Apple M1, 8 GB unified memory, 256 GB SSD (~27-31 GB free), macOS 27.0.1 build 26A434 at readiness check 2026-11-06 17:59 ET; Tailscale installed and running; Homebrew, xcodebuild, git present; docker, ollama, cargo absent (routine install-time items). Key-only SSH over the tailnet verified 2026-11-06 19:47 ET. Signing: the owner's own Terminal read (`security find-identity -v -p codesigning`, 2026-11-06 18:06 ET) reports **0 valid identities** — no Developer ID exists on the machine. First proof signs **ad-hoc** (accepted by the owner in advance); Apple Developer enrollment + Developer ID creation is a named owner act required before notarized distribution.
 **Companions**: Spec 035 (presentation rules; the menu-bar app inherits them), spec 036 (compile-only CI discipline, FR-036-11), spec 038 (update discipline UPD-01..09 applies unchanged on macOS), spec 033 (Docker-native direction, carried here by FR-MAC-03).
 
+**Implementation status (2026-12-02)**: Ratified 2026-11-07; NOT yet implemented. No code, battery, or build artifact for this spec exists in the tree (2026-12-02 slop audit); its aee-claims.json rests entirely at draft.
+
 ## Requirements (FR-MAC-01..11 from the plan, restated with tests)
 
 | FR | Requirement | Named test case(s) | Acceptance mode |

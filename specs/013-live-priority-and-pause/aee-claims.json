@@ -1,0 +1,256 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec013.py, gatekeeper/test_fr013.py, gatekeeper/test_holds_per_host.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Focus is a first-class command over a superset pause schema. Behavior*: gk focus accepts repeatable selectors \u2014 except-key <key-or-prefix> \u2026"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/013-live-priority-and-pause/spec.md#FR-001",
+   "stage": "created",
+   "status": "supported",
+   "text": "Focus is a first-class command over a superset pause schema. Behavior*: gk focus accepts repeatable selectors \u2014 except-key <key-or-prefix>, --except-program <program>, except-chat <notify-chat-id> \u2014 and writes the pause record as a superset schema: the legacy fields (ts, reason, and any operator fields already present) plus mode, except_keys, except_programs, except_chats lists, through the same verified-write path as every other gatekeeper state write (spec 001 FR-012/FR-013). A key selector matches a job whose key equals it or begins with it (prefix), so a chat can focus a whole job family. \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec013.py, gatekeeper/test_fr013.py, gatekeeper/test_holds_per_host.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Admission under pause and focus is one rule. Behavior*: while a pause record stands, the dispatch pass admits a submitted job exactly when \u2026"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/013-live-priority-and-pause/spec.md#FR-002",
+   "stage": "created",
+   "status": "supported",
+   "text": "Admission under pause and focus is one rule. Behavior*: while a pause record stands, the dispatch pass admits a submitted job exactly when it is a maintenance job (as today), or it is the gatekeeper's own gk-reboot signal job under a host hold (spec 011 FR-015, unchanged), or it matches at least one focus selector (key / program / chat). With no selectors recorded \u2014 a plain pause \u2014 the rule reduces to today's behavior exactly. A stop record still halts everything non-maintenance in the pass (and sweeps still no-op while stopped). Host dispatch holds (FR-006 of spec 011) compose unchanged \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec013.py, gatekeeper/test_fr013.py, gatekeeper/test_holds_per_host.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Priority is a job-record field with a source. Behavior*: every job record carries priority (an integer, default 0) and priority_source \u2014 \u2026"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/013-live-priority-and-pause/spec.md#FR-003",
+   "stage": "created",
+   "status": "supported",
+   "text": "Priority is a job-record field with a source. Behavior*: every job record carries priority (an integer, default 0) and priority_source \u2014 human when the value was set explicitly (gk submit --priority N or gk priority, FR-004), auto otherwise. Records written before this change carry neither field and read as priority 0 / source auto. The waiting set is considered in the effective dispatch order FR-012 defines \u2014 human values are pinned, auto values are assigned by the optimizer \u2014 and the existing gates (lane serialization, the active cap, duplicate refusal) apply in that order. gk status lists \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec013.py, gatekeeper/test_fr013.py, gatekeeper/test_holds_per_host.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Priority changes are live, bounded, and ledgered. Behavior*: gk priority <job-id-or-key> <N> changes the priority of a job in state \u2026"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/013-live-priority-and-pause/spec.md#FR-004",
+   "stage": "created",
+   "status": "supported",
+   "text": "Priority changes are live, bounded, and ledgered. Behavior*: gk priority <job-id-or-key> <N> changes the priority of a job in state submitted only, and stamps priority_source: human with it \u2014 a job the operator has touched is pinned from that moment (FR-012), whatever its source was before. For a job in any other state \u2014 dispatching, dispatched, watching, held_at_checkpoint, completed, cancelled \u2014 the command refuses (exit 3) naming the job and its state, because ordering cannot apply to work already dispatched or done. The mutation goes through save_job (the FR-013 verified write); a failed \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec013.py, gatekeeper/test_fr013.py, gatekeeper/test_holds_per_host.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Auto-optimized priorities, under human precedence. (Added by the owner's refinement, 2026-11-02; numbered FR-012 to keep the earlier FR \u2026"
+   ],
+   "id": "FR-012",
+   "kind": "requirement",
+   "source_ref": "specs/013-live-priority-and-pause/spec.md#FR-012",
+   "stage": "created",
+   "status": "supported",
+   "text": "Auto-optimized priorities, under human precedence. (Added by the owner's refinement, 2026-11-02; numbered FR-012 to keep the earlier FR numbers stable, and placed here because it completes Part B.) Behavior*: the gatekeeper auto-optimizes the waiting set by default. For every waiting job whose priority is not human-set, the sweep's dispatch evaluation \u2014 and `gk status`, rendering the same function \u2014 assigns an effective priority by a deterministic integer policy over the job's own record: base* from its declared expectation (\u22642 min: 50; \u226410: 40; \u226430: 30; \u2264120: 20; longer, or undeclared \u2014 \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec013.py, gatekeeper/test_fr013.py, gatekeeper/test_holds_per_host.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Drain: executing work finishes, then the pause settles itself. Behavior*: gk pause --drain (and gk focus --drain) records drain: true on \u2026"
+   ],
+   "id": "FR-005",
+   "kind": "requirement",
+   "source_ref": "specs/013-live-priority-and-pause/spec.md#FR-005",
+   "stage": "created",
+   "status": "supported",
+   "text": "Drain: executing work finishes, then the pause settles itself. Behavior*: gk pause --drain (and gk focus --drain) records drain: true on the pause record. While draining, admission follows FR-002 unchanged \u2014 the pipeline drains toward* the admitted set: non-admitted jobs stop starting; admitted and maintenance jobs may still start, so a drain can target \"everything except the focused program winds down\". On each sweep, after the watch pass, if no non-admitted, non-maintenance job still holds a run, the sweep clears the drain flag in the record (verified write) and ledgers drain_settled with \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec013.py, gatekeeper/test_fr013.py, gatekeeper/test_holds_per_host.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Mode is always visible; resume clears everything. Behavior*: gk status prints the pipeline mode \u2014 RUNNING (no banner), PAUSED (the existing \u2026"
+   ],
+   "id": "FR-006",
+   "kind": "requirement",
+   "source_ref": "specs/013-live-priority-and-pause/spec.md#FR-006",
+   "stage": "created",
+   "status": "supported",
+   "text": "Mode is always visible; resume clears everything. Behavior*: gk status prints the pipeline mode \u2014 RUNNING (no banner), PAUSED (the existing banner line, unchanged), FOCUSED (a banner naming the selectors), plus a DRAINING line while a drain stands. The sweep summary's mode token extends the existing PAUSED token to FOCUSED / PAUSED DRAINING / FOCUSED DRAINING without changing the plain-pause token. gk resume removes the pause record entirely \u2014 pause, focus, and drain clear in one act, as resume clears a pause today. Acceptance*: test \u2014 the battery pins the FOCUSED and DRAINING status lines \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec013.py, gatekeeper/test_fr013.py, gatekeeper/test_holds_per_host.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The hold-signal contract. Behavior*: at dispatch, a script job (run.yml / wsl.yml) is passed a hold_file workflow input naming a per-job \u2026"
+   ],
+   "id": "FR-007",
+   "kind": "requirement",
+   "source_ref": "specs/013-live-priority-and-pause/spec.md#FR-007",
+   "stage": "created",
+   "status": "supported",
+   "text": "The hold-signal contract. Behavior*: at dispatch, a script job (run.yml / wsl.yml) is passed a hold_file workflow input naming a per-job venue path from config (checkpoint.holds_dir: C:\\Users\\trist\\Development\\Syncyard\\holds\\<job-id>.hold on the Windows side, `/home/tpierson/.syncyard/holds/ <job-id>.hold` in WSL). The transport workflows create the holds directory and export the path to the job's script as the environment variable named by checkpoint.env_var (default SYNCYARD_HOLD_FILE). The convention a job programs against: *if a file appears at that path, stop at the next checkpoint \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec013.py, gatekeeper/test_fr013.py, gatekeeper/test_holds_per_host.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: A checkpoint stop is a distinct state, not a failure. Behavior*: gk hold <job-id-or-key> records hold_requested on the job (verified write \u2026"
+   ],
+   "id": "FR-008",
+   "kind": "requirement",
+   "source_ref": "specs/013-live-priority-and-pause/spec.md#FR-008",
+   "stage": "created",
+   "status": "supported",
+   "text": "A checkpoint stop is a distinct state, not a failure. Behavior*: gk hold <job-id-or-key> records hold_requested on the job (verified write, ledgered hold_requested) and delivers the signal file to the venue as an internal maintenance job (gk-hold-<job-id>, same workflow as the target, quick lane) whose only act is creating that one file. Grab jobs (no script environment), terminal jobs, and workflows with no configured holds directory are refused (exit 3) with the reason. A completed run whose harvested markers contain the checkpoint marker (checkpoint.marker, default CHECKPOINT_PAUSED) is \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec013.py, gatekeeper/test_fr013.py, gatekeeper/test_holds_per_host.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Releasing a hold is one command, and continuation is a new submission. Behavior*: gk resume --job <job-id-or-key> clears hold_requested \u2026"
+   ],
+   "id": "FR-009",
+   "kind": "requirement",
+   "source_ref": "specs/013-live-priority-and-pause/spec.md#FR-009",
+   "stage": "created",
+   "status": "supported",
+   "text": "Releasing a hold is one command, and continuation is a new submission. Behavior*: gk resume --job <job-id-or-key> clears hold_requested (verified write, ledgered hold_released) and delivers removal of the venue signal file as an internal maintenance job (gk-unhold-<job-id>). A held_at_checkpoint job is releasable whether or not a gatekeeper request was ever recorded \u2014 the withdrawal is queued the same way when the hold was raised host-side (FR-007) and the flag clear is simply a no-op. On a still-running job this disarms the hold \u2014 its next poll finds no file and it runs on. On a \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec013.py, gatekeeper/test_fr013.py, gatekeeper/test_holds_per_host.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Nothing else moves. Behavior*: the duplicate script-hash and duplicate active-key refusals, lane serialization, the active cap, watermark \u2026"
+   ],
+   "id": "FR-010",
+   "kind": "requirement",
+   "source_ref": "specs/013-live-priority-and-pause/spec.md#FR-010",
+   "stage": "created",
+   "status": "supported",
+   "text": "Nothing else moves. Behavior*: the duplicate script-hash and duplicate active-key refusals, lane serialization, the active cap, watermark recording, the dispatch input size guard, host holds, and the budget discipline are unchanged; every new mutation (focus/pause writes, priority changes, hold flags) goes through the verified-write discipline and ledgers an event; the golden battery's pinned pre-spec-013 decisions stand except where this spec deliberately changes them (the dispatch argv gains exactly one input, FR-007). Acceptance*: test \u2014 the full local battery (config, FR-013, golden \u2026"
+  },
+  {
+   "boundary": [
+    "gatekeeper/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: gatekeeper/test_spec013.py, gatekeeper/test_fr013.py, gatekeeper/test_holds_per_host.py. Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Config and documentation currency. Behavior*: the checkpoint contract's tunables live in a new config section, checkpoint (exit_code \u2026"
+   ],
+   "id": "FR-011",
+   "kind": "requirement",
+   "source_ref": "specs/013-live-priority-and-pause/spec.md#FR-011",
+   "stage": "created",
+   "status": "supported",
+   "text": "Config and documentation currency. Behavior*: the checkpoint contract's tunables live in a new config section, checkpoint (exit_code, marker, env_var, holds_dir), validated fail-closed like the spec 011 sections (non-positive or out-of-range exit code, a marker that is not a valid marker token, an empty env var name, or a non-mapping holds_dir each fail at load with a named error), and mirrored exactly in config/syncyard.example.yaml. SKILL.md, the skills-pack source (and its generated editions), the gatekeeper README, and the CHANGELOG describe the new commands in the same change, citing \u2026"
+  }
+ ]
+}

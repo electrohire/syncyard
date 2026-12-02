@@ -1,0 +1,234 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "packaging/",
+    "docs/",
+    "skills/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: packaging/test_packaging.py and the release workflow (.github/workflows/release.yml). Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: One distribution, versioned from one source. Behavior*: the repository root carries a pyproject.toml defining exactly one distribution \u2026"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/017-standalone-distribution/spec.md#FR-001",
+   "stage": "created",
+   "status": "supported",
+   "text": "One distribution, versioned from one source. Behavior*: the repository root carries a pyproject.toml defining exactly one distribution, named syncyard, licensed Apache-2.0, with zero runtime dependencies (the gatekeeper and the backchannel client are Python standard library only, and the package adds nothing). The package version is read dynamically at build time from the repo VERSION file \u2014 the same file the skills pack and the CI changelog check already treat as the version source \u2014 so a later version bump (for example the 0.4.0 the spec 013 stack owns) flows into the package with no \u2026"
+  },
+  {
+   "boundary": [
+    "packaging/",
+    "docs/",
+    "skills/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: packaging/test_packaging.py and the release workflow (.github/workflows/release.yml). Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The console command is the gatekeeper, not a re-implementation. Behavior*: the package installs one console script, syncyard, whose entry \u2026"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/017-standalone-distribution/spec.md#FR-002",
+   "stage": "created",
+   "status": "supported",
+   "text": "The console command is the gatekeeper, not a re-implementation. Behavior*: the package installs one console script, syncyard, whose entry point is the gatekeeper module's own main() \u2014 the identical argparse surface (submit, adopt, status, cancel, sweep, pause, resume, start, stop, purge, outbox, host-resume, reboot). No verb is re-implemented, wrapped with changed semantics, or subsetted: arguments, output, and exit codes are whatever gk.py produces, because the entry point calls it directly. The backchannel client ships in the package as the importable module syncyard.backchannel.bc (stdlib \u2026"
+  },
+  {
+   "boundary": [
+    "packaging/",
+    "docs/",
+    "skills/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: packaging/test_packaging.py and the release workflow (.github/workflows/release.yml). Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The packaged code is the checkout code, byte for byte. Behavior*: the distribution maps the existing directories into the package \u2014 \u2026"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/017-standalone-distribution/spec.md#FR-003",
+   "stage": "created",
+   "status": "supported",
+   "text": "The packaged code is the checkout code, byte for byte. Behavior*: the distribution maps the existing directories into the package \u2014 gatekeeper/ becomes the syncyard package directory and backchannel/ becomes syncyard.backchannel (setuptools package-dir mapping of PEP 420 namespace packages; neither directory gains an init.py and no file is copied, generated, or transformed at build time). This works without touching the engine because gk.py already loads config.py by file path from its own directory: siblings on disk in the checkout stay siblings on disk in the install. The installed \u2026"
+  },
+  {
+   "boundary": [
+    "packaging/",
+    "docs/",
+    "skills/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Tag-triggered, tokenless, smoke-tested publishing. Behavior*: .github/workflows/release.yml runs on GitHub-hosted runners only. On a pushed \u2026"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/017-standalone-distribution/spec.md#FR-004",
+   "stage": "created",
+   "status": "draft",
+   "text": "Tag-triggered, tokenless, smoke-tested publishing. Behavior*: .github/workflows/release.yml runs on GitHub-hosted runners only. On a pushed v* tag it builds the sdist and wheel, runs twine check over both, installs the wheel into a clean virtual environment and smokes the console command (syncyard --help, syncyard status, and a configuration load), and only then publishes with pypa/gh-action-pypi-publish using OIDC trusted publishing (id-token: write scoped to the publish job only). No PyPI password or API token is stored anywhere. A workflow_dispatch dry run executes every step except \u2026"
+  },
+  {
+   "boundary": [
+    "packaging/",
+    "docs/",
+    "skills/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: OWNER GATE: the PyPI trusted publisher. Behavior*: before the first publish can succeed, the owner registers a pending trusted publisher \u2026"
+   ],
+   "id": "FR-005",
+   "kind": "requirement",
+   "source_ref": "specs/017-standalone-distribution/spec.md#FR-005",
+   "stage": "created",
+   "status": "draft",
+   "text": "OWNER GATE: the PyPI trusted publisher. Behavior*: before the first publish can succeed, the owner registers a pending trusted publisher for the project name syncyard on pypi.org, naming this repository (AXIOVEX/syncyard), the workflow release.yml, and the environment pypi. The project name was checked on 2026-11-02: `GET https://pypi.org/pypi/syncyard/json` returns 404 (and the same on test.pypi.org) \u2014 no project named syncyard exists, so the name is available for the pending-publisher flow as of this change. Registering is a one-time act on the owner's own PyPI account; no agent can or \u2026"
+  },
+  {
+   "boundary": [
+    "packaging/",
+    "docs/",
+    "skills/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: packaging/test_packaging.py and the release workflow (.github/workflows/release.yml). Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: A docs tree that builds strict, in CI and on RTD. Behavior*: the repository carries .readthedocs.yaml (configuration version 2, Python \u2026"
+   ],
+   "id": "FR-006",
+   "kind": "requirement",
+   "source_ref": "specs/017-standalone-distribution/spec.md#FR-006",
+   "stage": "created",
+   "status": "supported",
+   "text": "A docs tree that builds strict, in CI and on RTD. Behavior*: the repository carries .readthedocs.yaml (configuration version 2, Python 3.12, `fail_on_warning: true) and a MkDocs site (mkdocs.yml`, strict mode on) whose source lives in docs/: an index (what Syncyard is; the two install routes), installation (standalone pip/pipx and the gh extension), quickstart, concepts, the configuration reference, the skills page, the fleet standard and migration notes (the existing docs/ pages), and the changelog page (FR-009). MkDocs is the only docs dependency (pinned in docs/requirements.txt); the theme \u2026"
+  },
+  {
+   "boundary": [
+    "packaging/",
+    "docs/",
+    "skills/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: packaging/test_packaging.py and the release workflow (.github/workflows/release.yml). Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: OWNER GATE: the Read the Docs project. Behavior*: the owner imports this repository on readthedocs.org under his own account, claiming the \u2026"
+   ],
+   "id": "FR-007",
+   "kind": "requirement",
+   "source_ref": "specs/017-standalone-distribution/spec.md#FR-007",
+   "stage": "created",
+   "status": "supported",
+   "text": "OWNER GATE: the Read the Docs project. Behavior*: the owner imports this repository on readthedocs.org under his own account, claiming the syncyard project slug (syncyard.readthedocs.io). RTD then builds from the committed .readthedocs.yaml with no further repository changes. Like FR-005, this is a one-time act on the owner's account on a third-party site; the repository side is complete in this change. Acceptance*: gate \u2014 the owner's import on readthedocs.org; the first successful RTD build of the default branch is the evidence. This does not establish* a custom domain, versioned-docs \u2026"
+  },
+  {
+   "boundary": [
+    "packaging/",
+    "docs/",
+    "skills/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: packaging/test_packaging.py and the release workflow (.github/workflows/release.yml). Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Docs honesty: shipped is shipped, specified is labelled. Behavior*: the docs describe the behavior main carries. Concepts that exist only \u2026"
+   ],
+   "id": "FR-009",
+   "kind": "requirement",
+   "source_ref": "specs/017-standalone-distribution/spec.md#FR-009",
+   "stage": "created",
+   "status": "supported",
+   "text": "Docs honesty: shipped is shipped, specified is labelled. Behavior*: the docs describe the behavior main carries. Concepts that exist only in unmerged specs \u2014 priorities and focus (spec 013), lane locks (spec 015), adaptive lanes (spec 016) \u2014 are presented as *specified, not yet shipped*, in one clearly-marked place, never as current behavior. The changelog page is a byte-for-byte copy of the repo CHANGELOG.md committed beside it; the packaging battery fails if the two differ, so the site can never quietly carry a different history than the repository. Acceptance*: test \u2014 the battery's byte \u2026"
+  },
+  {
+   "boundary": [
+    "packaging/",
+    "docs/",
+    "skills/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: packaging/test_packaging.py and the release workflow (.github/workflows/release.yml). Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Every route, in every edition, from one source. Behavior*: wherever the skills pack names a command form or an install/setup route, the \u2026"
+   ],
+   "id": "FR-008",
+   "kind": "requirement",
+   "source_ref": "specs/017-standalone-distribution/spec.md#FR-008",
+   "stage": "created",
+   "status": "supported",
+   "text": "Every route, in every edition, from one source. Behavior*: wherever the skills pack names a command form or an install/setup route, the standalone route stands beside the checkout and gh syncyard routes: the shared source skills/_source/contract.md names syncyard (the standalone command) in its intro and in the Commands preamble, and the CLI-only edition's note names pipx install syncyard alongside the extension install. All eight editions are regenerated by skills/build_skills.py from the updated source \u2014 no edition is hand-edited \u2014 and the fleet's own root SKILL.md gains the matching \u2026"
+  },
+  {
+   "boundary": [
+    "packaging/",
+    "docs/",
+    "skills/"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree; coverage: packaging/test_packaging.py and the release workflow (.github/workflows/release.yml). Batteries passed in the 2026-12-02 slop-audit suite run (A-repo-census.md section 5.2); re-run in full by this enforcement change (2026-12-02)."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The fleet's door does not move. Behavior*: this change adds files and edits documentation, the skills source, the changelog, the README \u2026"
+   ],
+   "id": "FR-010",
+   "kind": "requirement",
+   "source_ref": "specs/017-standalone-distribution/spec.md#FR-010",
+   "stage": "created",
+   "status": "supported",
+   "text": "The fleet's door does not move. Behavior*: this change adds files and edits documentation, the skills source, the changelog, the README, and CI. It does not edit gatekeeper/gk.py, gatekeeper/config.py, or any other gatekeeper, runner, tray, or backchannel code file, and it does not change how the fleet invokes the gatekeeper (by path, from its own tree). The full pre-existing battery set passes exactly as before (config, FR-013, golden, workflow contract, transport smoke, tray source, backchannel unit + chaos, skills, gatekeeper offline smoke), plus the new packaging battery. Acceptance* \u2026"
+  }
+ ]
+}

@@ -1,0 +1,448 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T035-01 in specs/035-tray-presentation/spec.md runs and passes",
+    "Named acceptance test T035-02 in specs/035-tray-presentation/spec.md runs and passes"
+   ],
+   "id": "FR-035-01",
+   "kind": "requirement",
+   "source_ref": "specs/035-tray-presentation/spec.md#FR-035-01",
+   "stage": "created",
+   "status": "draft",
+   "text": "Every status surface MUST show the running build's train number and build stamp; a stamp/train disagreement MUST render as a defect state (UPD-01 display half)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T035-03 in specs/035-tray-presentation/spec.md runs and passes"
+   ],
+   "id": "FR-035-02",
+   "kind": "requirement",
+   "source_ref": "specs/035-tray-presentation/spec.md#FR-035-02",
+   "stage": "created",
+   "status": "draft",
+   "text": "The app MUST render job state, verdicts, counts, and timestamps verbatim from gatekeeper records and MUST NOT originate, paraphrase, or complete any status value (spec 012 FR-001/FR-003 fold-in)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T035-04 in specs/035-tray-presentation/spec.md runs and passes"
+   ],
+   "id": "FR-035-03",
+   "kind": "requirement",
+   "source_ref": "specs/035-tray-presentation/spec.md#FR-035-03",
+   "stage": "created",
+   "status": "draft",
+   "text": "Interim/in-flight work MUST render only as \"still running\" plus elapsed time and the latest spec 034 progress snapshot with its age."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T035-05 in specs/035-tray-presentation/spec.md runs and passes",
+    "Named acceptance test T035-06 in specs/035-tray-presentation/spec.md runs and passes"
+   ],
+   "id": "FR-035-04",
+   "kind": "requirement",
+   "source_ref": "specs/035-tray-presentation/spec.md#FR-035-04",
+   "stage": "created",
+   "status": "draft",
+   "text": "Connection MUST be computed from host-local signals only (heartbeat age primary, snapshot timestamp secondary) into CONNECTED / STALE / DISCONNECTED with defaults 180 s / 900 s; no signal ever seen MUST render DISCONNECTED/unknown, never connected (spec 018 fold-in)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T035-07 in specs/035-tray-presentation/spec.md runs and passes"
+   ],
+   "id": "FR-035-05",
+   "kind": "requirement",
+   "source_ref": "specs/035-tray-presentation/spec.md#FR-035-05",
+   "stage": "created",
+   "status": "draft",
+   "text": "The icon MUST carry runner health and connection as independent marks; a connection-only change MUST re-render; rendering is on-change only, never per tick (spec 018 FR-002 fold-in)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T035-08 in specs/035-tray-presentation/spec.md runs and passes"
+   ],
+   "id": "FR-035-06",
+   "kind": "requirement",
+   "source_ref": "specs/035-tray-presentation/spec.md#FR-035-06",
+   "stage": "created",
+   "status": "draft",
+   "text": "The menu and tooltip MUST state connection in words naming the signal rested on, and MUST state \"signal: backchannel heartbeat only\" when no snapshot exists (spec 018 FR-003/FR-004 fold-in)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T035-09 in specs/035-tray-presentation/spec.md runs and passes"
+   ],
+   "id": "FR-035-07",
+   "kind": "requirement",
+   "source_ref": "specs/035-tray-presentation/spec.md#FR-035-07",
+   "stage": "created",
+   "status": "draft",
+   "text": "Every connection transition MUST be logged with timestamp and causing signal age; steady state MUST log nothing (spec 018 FR-006 fold-in)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T035-10 in specs/035-tray-presentation/spec.md runs and passes"
+   ],
+   "id": "FR-035-08",
+   "kind": "requirement",
+   "source_ref": "specs/035-tray-presentation/spec.md#FR-035-08",
+   "stage": "created",
+   "status": "draft",
+   "text": "The connection indicator MUST be display-only: it MUST NOT start, stop, or restart anything and MUST NOT write the signal files (spec 018 FR-007 fold-in)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T035-11 in specs/035-tray-presentation/spec.md runs and passes"
+   ],
+   "id": "FR-035-09",
+   "kind": "requirement",
+   "source_ref": "specs/035-tray-presentation/spec.md#FR-035-09",
+   "stage": "created",
+   "status": "draft",
+   "text": "The tooltip MUST be one composed line under 63 characters, parts dropped whole in fixed priority order, never truncated mid-word (spec 023 FR-001 fold-in)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T035-12 in specs/035-tray-presentation/spec.md runs and passes"
+   ],
+   "id": "FR-035-10",
+   "kind": "requirement",
+   "source_ref": "specs/035-tray-presentation/spec.md#FR-035-10",
+   "stage": "created",
+   "status": "draft",
+   "text": "Status vocabulary MUST be exactly the shared set: up/down, linked / link stale / unlinked, \"N waiting\" (spec 023 FR-002 fold-in)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T035-13 in specs/035-tray-presentation/spec.md runs and passes"
+   ],
+   "id": "FR-035-11",
+   "kind": "requirement",
+   "source_ref": "specs/035-tray-presentation/spec.md#FR-035-11",
+   "stage": "created",
+   "status": "draft",
+   "text": "The menu MUST follow the shared skeleton order with Exit last and always enabled (spec 023 FR-003/FR-007 fold-in)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T035-14 in specs/035-tray-presentation/spec.md runs and passes"
+   ],
+   "id": "FR-035-12",
+   "kind": "requirement",
+   "source_ref": "specs/035-tray-presentation/spec.md#FR-035-12",
+   "stage": "created",
+   "status": "draft",
+   "text": "Action verbs MUST be Start/Stop (Restart beside them where genuine); Enable/Disable MUST be reserved for supervisor-permission flips and never used as Start/Stop synonyms (spec 023 FR-004 fold-in)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T035-15 in specs/035-tray-presentation/spec.md runs and passes"
+   ],
+   "id": "FR-035-13",
+   "kind": "requirement",
+   "source_ref": "specs/035-tray-presentation/spec.md#FR-035-13",
+   "stage": "created",
+   "status": "draft",
+   "text": "A greyed item MUST mean unavailable-now, with the reason visible in the label or header; absent features MUST be omitted, never greyed; status lines MUST NOT render as disabled action items (spec 023 FR-005 fold-in)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T035-16 in specs/035-tray-presentation/spec.md runs and passes"
+   ],
+   "id": "FR-035-14",
+   "kind": "requirement",
+   "source_ref": "specs/035-tray-presentation/spec.md#FR-035-14",
+   "stage": "created",
+   "status": "draft",
+   "text": "Every displayed state MUST be derived from direct observation on the app's own tick; icon, tooltip, and menu MUST move together from the same observation (spec 023 FR-006 fold-in)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T035-17 in specs/035-tray-presentation/spec.md runs and passes",
+    "Named acceptance test T035-18 in specs/035-tray-presentation/spec.md runs and passes"
+   ],
+   "id": "FR-035-15",
+   "kind": "requirement",
+   "source_ref": "specs/035-tray-presentation/spec.md#FR-035-15",
+   "stage": "created",
+   "status": "draft",
+   "text": "Exit MUST write a stopped-by-user marker and a log line before ending, MUST state its effect on supervised things in its label, and the watchdog MUST honor the marker so a user exit stays ended (spec 023 FR-007/FR-008 fold-in)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T035-19 in specs/035-tray-presentation/spec.md runs and passes"
+   ],
+   "id": "FR-035-16",
+   "kind": "requirement",
+   "source_ref": "specs/035-tray-presentation/spec.md#FR-035-16",
+   "stage": "created",
+   "status": "draft",
+   "text": "The app MUST write tray-heartbeat.json at startup and ~every 30 s, atomically, with host, build, pid, session, started_at, ts, tick, and per-lane running/faulted state; a failed write MUST NOT stall the app (spec 025 FR-001/FR-002 fold-in)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T035-20 in specs/035-tray-presentation/spec.md runs and passes"
+   ],
+   "id": "FR-035-17",
+   "kind": "requirement",
+   "source_ref": "specs/035-tray-presentation/spec.md#FR-035-17",
+   "stage": "created",
+   "status": "draft",
+   "text": "Exactly one app instance per host from the one canonical install path MUST be enforced (singleton by full install path); a second copy (e.g. a build-folder copy) MUST refuse to run and MUST say so in its log (defect: laptop-two-tray-fight-2026-11-06)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T035-21 in specs/035-tray-presentation/spec.md runs and passes"
+   ],
+   "id": "FR-035-18",
+   "kind": "requirement",
+   "source_ref": "specs/035-tray-presentation/spec.md#FR-035-18",
+   "stage": "created",
+   "status": "draft",
+   "text": "Any displayed value whose source record is older than its stated freshness bound MUST render as stale with its age, including capability and fleet values (red-team M7 display half)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T035-22 in specs/035-tray-presentation/spec.md runs and passes"
+   ],
+   "id": "FR-035-19",
+   "kind": "requirement",
+   "source_ref": "specs/035-tray-presentation/spec.md#FR-035-19",
+   "stage": "created",
+   "status": "draft",
+   "text": "Reporting-pipeline health (queue depth, dedupe rate, daily-cap state) MUST be visible in the app (red-team H5 / REP-03 display half)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T035-23 in specs/035-tray-presentation/spec.md runs and passes"
+   ],
+   "id": "FR-035-20",
+   "kind": "requirement",
+   "source_ref": "specs/035-tray-presentation/spec.md#FR-035-20",
+   "stage": "created",
+   "status": "draft",
+   "text": "Settings MUST be a separate surface inside the one app; there MUST be no second settings binary or external settings file editor shipped (owner ruling; spec 038 FR-038-38)."
+  },
+  {
+   "boundary": [
+    "tray successor app (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "No implementation in the tree as of 2026-12-02 (slop audit A-repo-census.md); the claim rests at draft until code and a covering battery land."
+    }
+   ],
+   "falsification_tests": [
+    "Named acceptance test T035-24 in specs/035-tray-presentation/spec.md runs and passes"
+   ],
+   "id": "FR-035-21",
+   "kind": "requirement",
+   "source_ref": "specs/035-tray-presentation/spec.md#FR-035-21",
+   "stage": "created",
+   "status": "draft",
+   "text": "No app surface MAY open a visible console window on any platform, ever (fleet hard constraint)."
+  }
+ ]
+}

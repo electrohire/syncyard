@@ -1,0 +1,130 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "runner/ (tray watchdog package)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The tray installer MUST install the packaged watchdog (script + scheduled task) on every machine it installs the tray on, with the task \u2026"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/029-tray-watchdog-package/spec.md#FR-001",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "The tray installer MUST install the packaged watchdog (script + scheduled task) on every machine it installs the tray on, with the task enabled, running the packaged script from the install directory, on a 1-minute repetition, windowless."
+  },
+  {
+   "boundary": [
+    "runner/ (tray watchdog package)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The installer MUST prove the install from records (task present and enabled, script sha256 equal to the packaged source, a first watchdog \u2026"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/029-tray-watchdog-package/spec.md#FR-002",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "The installer MUST prove the install from records (task present and enabled, script sha256 equal to the packaged source, a first watchdog log line) and MUST report any leg it could not prove as not installed, never as installed."
+  },
+  {
+   "boundary": [
+    "runner/ (tray watchdog package)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: Installing on the desktop MUST retire the loose pre-repo watchdog task in the same install, and the retirement MUST be recorded in the \u2026"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/029-tray-watchdog-package/spec.md#FR-003",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "Installing on the desktop MUST retire the loose pre-repo watchdog task in the same install, and the retirement MUST be recorded in the install log."
+  },
+  {
+   "boundary": [
+    "runner/ (tray watchdog package)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The watchdog MUST audit the machine's armed autostart and its own task state on an hourly cadence and MUST surface drift as an owner-needed \u2026"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/029-tray-watchdog-package/spec.md#FR-004",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "The watchdog MUST audit the machine's armed autostart and its own task state on an hourly cadence and MUST surface drift as an owner-needed marker (visible via the tray heartbeat's directory and the watchdog log), and MUST NOT silently change autostart state."
+  },
+  {
+   "boundary": [
+    "runner/ (tray watchdog package)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The watchdog log MUST rotate at a size cap with one backup."
+   ],
+   "id": "FR-005",
+   "kind": "requirement",
+   "source_ref": "specs/029-tray-watchdog-package/spec.md#FR-005",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "The watchdog log MUST rotate at a size cap with one backup."
+  },
+  {
+   "boundary": [
+    "runner/ (tray watchdog package)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Implemented in the shipped tree and live in the fleet, but no dedicated battery covers this spec as of 2026-12-02 (slop audit A-repo-census.md section 3.3); the claim therefore rests below supported."
+    }
+   ],
+   "falsification_tests": [
+    "A reproduced counterexample in the shipped system contradicting this requirement: The install battery (source pins plus the installer's own checks) MUST cover: task definition renders with no unsubstituted token, script \u2026"
+   ],
+   "id": "FR-006",
+   "kind": "requirement",
+   "source_ref": "specs/029-tray-watchdog-package/spec.md#FR-006",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "The install battery (source pins plus the installer's own checks) MUST cover: task definition renders with no unsubstituted token, script hash pin, and the retirement step's presence. The decision rules themselves are spec 025's battery, unchanged. Falsifier: Install the tray fresh on a venue machine: if the tray can be killed and stay dead past ~60 s with no watchdog log line explaining why, this spec has failed. Equally: if the desktop still carries two watchdog generations after the install, the retirement leg failed."
+  }
+ ]
+}

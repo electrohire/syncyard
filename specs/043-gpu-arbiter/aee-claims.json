@@ -1,0 +1,151 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "tower-compute GPU tenancy (systemd user units, ~/.syncyard/gpu-arbiter/)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "TC-1 PASS live on tower-compute 2026-11-29: backend inactive, socket active; GET 8771/health returned ready=true, backend \"real\" after 24.5 s cold start; TC-2 PASS: GET /jobs/<completed id> via 8771 returned the stored record (GPU-ARBITER-SPEC-2026-11-29.md, program record)."
+    }
+   ],
+   "falsification_tests": [
+    "A request to 8771/health with the backend stopped that fails, or returns a non-analyzer response, or requires a manual start"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/043-gpu-arbiter/spec.md#FR-001",
+   "stage": "created",
+   "status": "supported",
+   "text": "On-demand start: with the backend stopped and the proxy socket active, a request to 127.0.0.1:8771/health returns the analyzer's own health (ready=true, backend \"real\") without any manual service start."
+  },
+  {
+   "boundary": [
+    "tower-compute GPU tenancy (systemd user units, ~/.syncyard/gpu-arbiter/)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "TC-3 PASS live 2026-11-29: idle-stop run with IDLE_MINUTES=0 stopped the backend; GPU0 free returned to 9,375 MiB; a following 8771/health call restarted the backend on demand (program record)."
+    }
+   ],
+   "falsification_tests": [
+    "The backend still running after all idle conditions hold for a full stopper cycle, or stopped while a job file is non-terminal"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/043-gpu-arbiter/spec.md#FR-002",
+   "stage": "created",
+   "status": "supported",
+   "text": "Idle stop: the backend stops automatically when idle per the idle-stop conditions (proxy inactive, no established connections to 8779, no non-terminal job file, newest job activity at least IDLE_MINUTES old), and never stops while a job file is in a non-terminal state."
+  },
+  {
+   "boundary": [
+    "tower-compute GPU tenancy (systemd user units, ~/.syncyard/gpu-arbiter/)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "TC-4 PASS live 2026-11-29: arbiter run in-window stopped backend and proxy socket, started paird; 8771 refused connections; paird served /v1/models with GPU0 11,104 MiB and GPU1 14,273 MiB used (program record)."
+    }
+   ],
+   "falsification_tests": [
+    "Any minute inside a registered window where paird is inactive, or the backend or proxy socket is active, without a logged reason"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/043-gpu-arbiter/spec.md#FR-003",
+   "stage": "created",
+   "status": "supported",
+   "text": "Window state: inside a registered window, paird is active at its registered fingerprint and the analyzer backend and proxy socket are inactive."
+  },
+  {
+   "boundary": [
+    "tower-compute GPU tenancy (systemd user units, ~/.syncyard/gpu-arbiter/)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "TC-5 PASS live 2026-11-29: window end moved into the past, arbiter stopped paird and restarted the proxy socket; real window restored, arbiter restarted paird \u2014 both edges from the windows file alone (program record)."
+    }
+   ],
+   "falsification_tests": [
+    "paird still active, or the proxy socket still down, a full arbiter cycle after a window's end"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/043-gpu-arbiter/spec.md#FR-004",
+   "stage": "created",
+   "status": "supported",
+   "text": "Window end: at window end, paird stops and the proxy socket returns, without manual action."
+  },
+  {
+   "boundary": [
+    "tower-compute GPU tenancy (systemd user units, ~/.syncyard/gpu-arbiter/)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Install record 2026-11-29: the backend's code, models, and data dir untouched; the port move is a systemd drop-in (EDGELAB_ANALYZER_PORT=8779), process env verified in TC-1 (program record)."
+    }
+   ],
+   "falsification_tests": [
+    "Any file under the EdgeLab or paird code, model, or data trees modified by the arbiter install or operation"
+   ],
+   "id": "FR-005",
+   "kind": "requirement",
+   "source_ref": "specs/043-gpu-arbiter/spec.md#FR-005",
+   "stage": "created",
+   "status": "supported",
+   "text": "No tenant modification: no EdgeLab or paird code, model, or data files are modified; all changes are systemd units, drop-ins, and arbiter scripts under ~/.config/systemd/user and ~/.syncyard/gpu-arbiter."
+  },
+  {
+   "boundary": [
+    "tower-compute GPU tenancy (systemd user units, ~/.syncyard/gpu-arbiter/)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Arbiter log on tower-compute carries timestamped state lines every tick and action lines with reasons (TC-3/TC-4/TC-5 evidence, program record 2026-11-29)."
+    }
+   ],
+   "falsification_tests": [
+    "A tenant state change (start, stop, stand-down) with no corresponding timestamped log line naming the reason"
+   ],
+   "id": "FR-006",
+   "kind": "requirement",
+   "source_ref": "specs/043-gpu-arbiter/spec.md#FR-006",
+   "stage": "created",
+   "status": "supported",
+   "text": "Logged actions: every arbiter and idle-stop action is logged with a timestamp and the reason, so any state change can be explained from ~/.syncyard/gpu-arbiter/arbiter.log."
+  },
+  {
+   "boundary": [
+    "tower-compute GPU tenancy (systemd user units, ~/.syncyard/gpu-arbiter/)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "TC-6 is evidence-based, not live-tested: the analyzer's resume log line of 2026-11-28 (\"re-queued 0 persisted job(s)\", none outstanding) and its persisted job files (program record). No sacrificial job has been interrupted to prove the re-queue."
+    }
+   ],
+   "falsification_tests": [
+    "An analyzer job in a non-terminal state at window start that is absent, terminal-failed, or duplicated after the backend's next start"
+   ],
+   "id": "FR-007",
+   "kind": "requirement",
+   "source_ref": "specs/043-gpu-arbiter/spec.md#FR-007",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "Interrupted jobs survive: analyzer jobs interrupted by a window are not lost; the analyzer's own persisted-job resume re-queues them at next start."
+  }
+ ]
+}

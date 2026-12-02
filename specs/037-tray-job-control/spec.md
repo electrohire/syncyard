@@ -6,6 +6,8 @@
 **Direction**: Owner ruling Q4 (2026-11-06): job control exists in the successor app only. The current tray never gains job control.
 **Companions**: Spec 035 (the surface this lives in), spec 038 (the gatekeeper that executes the acts; the repair kill switch, FIX-08).
 
+**Implementation status (2026-12-02)**: Ratified 2026-11-07; NOT yet implemented. No code, battery, or build artifact for this spec exists in the tree (2026-12-02 slop audit); its aee-claims.json rests entirely at draft.
+
 ## The gap
 
 Today every job-control act (lift, cancel, hold, reprioritize) is an agent action in chat. The owner at his own machine has no direct control surface, and the one design on record — signed command files carried by the backchannel, executed by the gatekeeper as ledgered operator acts — carries a proven hazard: the laptop backchannel agent was idle from 2026-11-05T21:53:21Z while its commands could still have been delivered a day late (red-team H6). A stale command executing against a changed queue is worse than no command.

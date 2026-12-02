@@ -8,6 +8,12 @@ behavior.
 
 ## Route 1: standalone package (pip / pipx)
 
+**Not yet published.** The package is built and release-ready,
+but the first PyPI publish waits on the owner's one-time
+trusted-publisher registration on pypi.org (spec 017). Until
+then, use Route 3 (a checkout); the commands below are the
+route as it will work the day the publish lands.
+
 Requires Python 3.9 or newer (proven on 3.12). The package has
 **zero runtime dependencies** — the gatekeeper is Python
 standard library only.
