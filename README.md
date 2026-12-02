@@ -81,9 +81,9 @@ python3 gatekeeper/gk.py status
 
 A scheduled `gk.py sweep` (every 5 minutes) dispatches within budget, watches all runs in one batched pass, and records the verdict markers each job prints. See [gatekeeper/README.md](gatekeeper/README.md).
 
-Prefer the GitHub CLI? Syncyard ships as an extension: `gh extension install electrohire/gh-syncyard`, then `gh syncyard status` drives the same gatekeeper.
+Prefer the GitHub CLI? Syncyard ships as an extension: `gh extension install electrohire/gh-syncyard`, then `gh syncyard status` drives the same gatekeeper. Honest state: the extension is at v0.1.0 and has drifted from the engine — its help omits verbs the engine has since gained (drain, lane locks, priority, probe-host, snapshot, hold/withdraw, spec 016 routing). Spec 031 is the recorded refresh that closes the gap; until it lands, the checkout's `gk.py` is the full verb surface.
 
-Prefer a standalone install? Syncyard also ships as a Python package: `pipx install syncyard` (or `pip install syncyard` in a venv), then the `syncyard` command drives the same gatekeeper — the packaged code is the checkout code, byte for byte, with zero runtime dependencies. An installed gatekeeper keeps its state beside the installed package and takes its fleet config from `SYNCYARD_CONFIG` or a `syncyard.yaml` beside the code; see the documentation's installation page for the details and the trade-offs.
+Prefer a standalone install? Syncyard is packaged as a Python package, but it is **not yet published**: the first PyPI publish waits on the owner's one-time trusted-publisher registration on pypi.org (spec 017), so today the standalone route is a checkout. Once published, `pipx install syncyard` (or `pip install syncyard` in a venv) will install the `syncyard` command driving the same gatekeeper — the packaged code is the checkout code, byte for byte, with zero runtime dependencies. An installed gatekeeper keeps its state beside the installed package and takes its fleet config from `SYNCYARD_CONFIG` or a `syncyard.yaml` beside the code; see the documentation's installation page for the details and the trade-offs.
 
 ### Windows host
 
@@ -96,7 +96,7 @@ gh api -X POST repos/<you>/<door-repo>/actions/runners/registration-token --jq .
 .\runner\setup-runner.ps1 -Name "myhost-quick" -Labels "lane-quick" -RunnerDir "C:\Users\<you>\Development\Syncyard\runners\quick" -RegistrationToken <token> -Start
 ```
 
-The full owner-session runbook — all four lanes, the tray supervisor install, and the per-lane identity proof — is [runner/SETUP.md](runner/SETUP.md). Supervise the runners windowlessly with the Syncyard Tray: download `SyncyardTray-Setup-0.1.0.exe` from [Releases](https://github.com/electrohire/syncyard/releases), run it (per-user, no admin), and the runners start hidden under a tray icon that shows per-lane state and restarts a dead runner.
+The full owner-session runbook — all four lanes, the tray supervisor install, and the per-lane identity proof — is [runner/SETUP.md](runner/SETUP.md). Supervise the runners windowlessly with the Syncyard Tray: download the tray installer from [Releases](https://github.com/electrohire/syncyard/releases) (current tray build 0.4.4.0), run it (per-user, no admin), and the runners start hidden under a tray icon that shows per-lane state and restarts a dead runner.
 - **How a job reaches it:** a job submitted with `--workflow run.yml` and a lane whose config host is this Windows machine dispatches to the runner carrying that lane's label. Identity markers: `LID_HOST`, `LID_WINUSER`, `LID_OS`.
 - **Honest limits:** runners started by the tray start at logon, not at boot — a rebooted machine serves no jobs until its user signs in (closing that gap is planned work, not a shipped feature). The runner process is not elevated; work that needs administrator rights is work the owner runs by hand from a prepared script.
 

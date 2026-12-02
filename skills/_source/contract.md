@@ -105,6 +105,21 @@ $GK probe-host --host <host> [--ingest <report-file>]
 $GK stop --reason "fleet maintenance"
 $GK start
 
+# Controlled power (spec 042): drain-aware host power —
+# reboot/poweroff drain first; poweroff needs an explicit
+# confirmation; --at schedules; cancel withdraws. Downtime
+# keeps the record for a down host; wol sends the packet
+# (the verdict is the boot-back identity, never the send).
+$GK power --host <host> --action reboot|poweroff|cancel [--delay S] [--at ISO] [--drain] [--override-reason TEXT]
+$GK downtime --host <host> [--note TEXT] [--escalate] [--close]
+$GK wol --host <host>
+
+# Artifact delete + staging harvest: delete a grab artifact
+# only against the harvest-verified sha256 set; staging-run
+# runs one staging-store harvest pass by hand.
+$GK artifact-delete --job <job-id> --landed-sha256 <hex[,hex...]>
+$GK staging-run [--job <job-id>] [--all]
+
 # Push notifications instead of polling: register once with
 # --notify-chat <endpoint> on submit/adopt; the coordinator
 # delivers start / completion / escalation pushes from the outbox.

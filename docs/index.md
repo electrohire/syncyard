@@ -38,14 +38,18 @@ Syncyard's answer is ordering and a gate, not more machines:
 
 Syncyard is one engine with two ways in:
 
-- **Standalone** — `pipx install syncyard` (or `pip install
-  syncyard`): the gatekeeper itself as a Python package, driven
-  as the `syncyard` command. See [Installation](installation.md).
+- **Standalone** — the gatekeeper itself as a Python package,
+  driven as the `syncyard` command once published (`pipx install
+  syncyard`). Not yet on PyPI: the first publish waits on the
+  owner's trusted-publisher registration, so today the standalone
+  route is a checkout. See [Installation](installation.md).
 - **GitHub CLI extension** — `gh extension install
   electrohire/gh-syncyard`: a thin dispatcher that adds `gh syncyard …`
   and forwards to an installed gatekeeper, unchanged.
 
-Both drive the identical code and the identical verb surface.
+Both drive the identical gatekeeper code. The extension is at
+v0.1.0 and has drifted from the engine's verb surface (spec 031
+records the refresh); the checkout's `gk.py` is the full surface.
 Which you pick depends on whether `gh` is already your front
 door.
 

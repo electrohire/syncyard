@@ -116,12 +116,12 @@ Its client ships in the standalone package as
 `syncyard.backchannel.bc`; the channel's ownership and rules
 are in the repository's `backchannel/README.md`.
 
-## Specified, not yet shipped
+## Specified, and since shipped
 
-These exist as numbered specifications in the repository
-(`specs/`) and are being built on their own branches. They
-are **not** part of the currently released behavior, and the
-rest of this site does not describe them as if they were:
+An earlier edition of this page listed the three features
+below as "specified, not yet shipped". All three have since
+landed and are part of the currently released behavior
+(specs 013, 015, and 016; their batteries pass in CI):
 
 - **Priorities and focus mode**: per-job priority
   values with an automatic optimizer under human override,
@@ -136,6 +136,6 @@ rest of this site does not describe them as if they were:
   RAM, and storage, with Docker and WSL as venues, from
   cross-platform host capability probes.
 
-When each merges and releases, this page moves it up into
-the shipped sections in the same change — that is the
+That they are described here, in the shipped sections, in
+the same change that records the landing — that is the
 project's standing skill-currency rule.

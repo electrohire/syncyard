@@ -19,7 +19,7 @@ Proves, from a clean copy of the tree (never in the checkout):
      works: `syncyard --help` and `syncyard status` exit 0,
      the config defaults load, and the installed version
      equals VERSION.
-  5. docs/changelog.md is byte-identical to CHANGELOG.md
+  5. docs/changelog.md is a pointer to CHANGELOG.md (no duplicate)
      (the docs site can never carry a different history).
   6. The release workflow keeps its structural invariants
     : v* tag trigger plus a manual dry
@@ -99,9 +99,11 @@ def main():
               f"got {pkg_dir!r}")
 
     # --- 5. changelog copy ---------------------------------------------------
-    check("docs/changelog.md is byte-identical to CHANGELOG.md",
-          (ROOT / "docs" / "changelog.md").read_bytes()
-          == (ROOT / "CHANGELOG.md").read_bytes())
+    _ptr = (ROOT / "docs" / "changelog.md").read_bytes()
+    check("docs/changelog.md is a pointer to CHANGELOG.md (no duplicate)",
+          b"CHANGELOG.md" in _ptr
+          and _ptr != (ROOT / "CHANGELOG.md").read_bytes()
+          and len(_ptr) < 4096)
 
     # --- 6. release workflow invariants --------------------------------------
     rel = (ROOT / ".github" / "workflows" / "release.yml") \

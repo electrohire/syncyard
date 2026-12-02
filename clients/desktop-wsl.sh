@@ -1,5 +1,11 @@
 #!/bin/bash
 # desktop-wsl.sh - Syncyard client: run a bash command inside WSL2 on a
+# LEGACY DIRECT-DISPATCH CLIENT — constitution deviation on
+# record (specs/README.md, 2026-12-02): this client dispatches
+# workflows directly, outside the gatekeeper's one door
+# (constitution section I), and names workflows this repo no
+# longer carries. It is kept for interactive one-offs only;
+# all fleet work goes through the gatekeeper.
 # self-hosted runner machine via GitHub Actions (electrohire/syncyard,
 # workflow wsl.yml).
 #
