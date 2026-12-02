@@ -1,0 +1,256 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "gatekeeper staging harvester (gatekeeper/gk.py) + mini-server store"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Design settled as drafted (STAGING-STORE-SPEC-2026-11-09.md open question 1); the artifact-side guardrails are in the tree (retention-days: 1, the artifact-delete verb). No battery exercises the threshold decision itself, which lives in job design."
+    }
+   ],
+   "falsification_tests": [
+    "A job that uploads a file over 2 MB as an Actions artifact, or stages a file of 2 MB or under, without a recorded exception"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/046-staging-store/spec.md#FR-001",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "The 2 MB threshold: files of 2 MB or smaller do not use the store (they ride run logs or the backchannel); files over 2 MB must use the store and must not be uploaded as Actions artifacts."
+  },
+  {
+   "boundary": [
+    "gatekeeper staging harvester (gatekeeper/gk.py) + mini-server store"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Standing rule from the design record (2026-11-09); it is a policy claim with no mechanism test in the tree, so it rests at draft."
+    }
+   ],
+   "falsification_tests": [
+    "Any credential-bearing file found in the store in plaintext"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/046-staging-store/spec.md#FR-002",
+   "stage": "created",
+   "status": "draft",
+   "text": "No plaintext credentials, ever: secrets, keys, tokens, session files and credential stores never stage in plaintext at any size; credential material moves only by the owner's existing approved routes."
+  },
+  {
+   "boundary": [
+    "gatekeeper staging harvester (gatekeeper/gk.py) + mini-server store"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "The gatekeeper side is implemented in gatekeeper/gk.py (SFTP batch transport to the store, per-host store paths) and exercised against the fake store by the battery; the mini-server install itself is a program-side record (STAGING-STORE-BUILD-2026-11-09.md), not in this tree."
+    }
+   ],
+   "falsification_tests": [
+    "A staging transfer over a non-tailnet route or a fixed IP, or a new persistent staging daemon on any host"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/046-staging-store/spec.md#FR-003",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "Architecture: a dedicated directory on mini-server owned by a dedicated unprivileged staging user; transfers over SSH/SFTP, tailnet MagicDNS only, never fixed IP; no new daemon and no new persistent process; one keypair per producing host; the staging account locked to the staging directory."
+  },
+  {
+   "boundary": [
+    "gatekeeper staging harvester (gatekeeper/gk.py) + mini-server store"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "gatekeeper/test_staging.py (24 checks, ALL PASS 2026-12-02 after the battery's config-fixture fix; run in CI) \u2014 TC-2 drives exactly this layout (staged pair + meta) through a full harvest."
+    }
+   ],
+   "falsification_tests": [
+    "A staged file with no meta that the harvester pulls or delivers"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/046-staging-store/spec.md#FR-004",
+   "stage": "created",
+   "status": "supported",
+   "text": "Naming and the meta record: each staged file lives under its job id as <filename> plus <filename>.meta.json (job id, host, filename, bytes, sha256, push timestamp); the meta is written last and is the completion record; a file without its meta is invisible to the harvester."
+  },
+  {
+   "boundary": [
+    "gatekeeper staging harvester (gatekeeper/gk.py) + mini-server store"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "The marker half is implemented and battery-covered (TC-1: the harvester consumes exactly this marker grammar); the host-side push steps live in job scripts, not in this tree."
+    }
+   ],
+   "falsification_tests": [
+    "A completed push whose file appears under its final name before its bytes are complete, or with no STAGED_FILE marker in the run log"
+   ],
+   "id": "FR-005",
+   "kind": "requirement",
+   "source_ref": "specs/046-staging-store/spec.md#FR-005",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "Push lifecycle: bytes and sha256 computed on the host; transfer as .part then rename in place; meta written; the job prints STAGED_FILE job=<id> name=<filename> bytes=<n> sha256=<hex> as the notification."
+  },
+  {
+   "boundary": [
+    "gatekeeper staging harvester (gatekeeper/gk.py) + mini-server store"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "gatekeeper/test_staging.py (24 checks, ALL PASS 2026-12-02 after the battery's config-fixture fix; run in CI) \u2014 TC-2 pins the ordering (claim put before data get), the exact landed bytes, the remote deletion, and the staging_harvested + staging_deleted ledger lines."
+    }
+   ],
+   "falsification_tests": [
+    "A delivered file whose pulled sha256 differs from the recorded hash, or a remote delete issued before the verdict save lands"
+   ],
+   "id": "FR-006",
+   "kind": "requirement",
+   "source_ref": "specs/046-staging-store/spec.md#FR-006",
+   "stage": "created",
+   "status": "supported",
+   "text": "Pull, verify, conditional delete: the gatekeeper claims the pair before pulling, recomputes sha256 after pull, and the hash is the transfer's payload verdict; on match it records staging_harvested, then deletes remotely only after the verdict is durably on record and only when a re-pulled meta is byte-identical to the verified meta."
+  },
+  {
+   "boundary": [
+    "gatekeeper staging harvester (gatekeeper/gk.py) + mini-server store"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "The harvester half is battery-covered (TC-8: a tombstone earns staging_expired); the sweeper itself runs on mini-server under the program record, not from this tree."
+    }
+   ],
+   "falsification_tests": [
+    "A staged file older than 24 h still present with no sweeper deletion logged, or an expired file the harvester reports as merely missing"
+   ],
+   "id": "FR-007",
+   "kind": "requirement",
+   "source_ref": "specs/046-staging-store/spec.md#FR-007",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "TTL and the sweeper: TTL is 24 hours from the push timestamp; an hourly systemd timer on mini-server deletes expired job directories and logs each deletion, leaving tombstones the harvester reads."
+  },
+  {
+   "boundary": [
+    "gatekeeper staging harvester (gatekeeper/gk.py) + mini-server store"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Marker-side cap enforced at init and battery-covered (TC-1 refuses a 99,999,999,999-byte marker as bytes_out_of_range); the store-side cap is sweeper/daily-health territory on mini-server."
+    }
+   ],
+   "falsification_tests": [
+    "A staged file over 4 GB accepted, or staged content evicted before TTL to make room for a new push"
+   ],
+   "id": "FR-008",
+   "kind": "requirement",
+   "source_ref": "specs/046-staging-store/spec.md#FR-008",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "Caps, fail closed: per-file cap 4 GB refused at marker validation and push planning; store cap 20 GB; at the cap pushes fail closed (STAGE_REFUSED_CAP) and staged content is never evicted early to make room."
+  },
+  {
+   "boundary": [
+    "gatekeeper staging harvester (gatekeeper/gk.py) + mini-server store"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "gatekeeper/test_staging.py (24 checks, ALL PASS 2026-12-02 after the battery's config-fixture fix; run in CI) \u2014 TC-5 (mismatch + quarantine + both hashes), TC-6 (records disagreement with no data pull), TC-8 (expired vs missing vs found-in-quarantine), TC-10 (duplicate-push race requeue)."
+    }
+   ],
+   "falsification_tests": [
+    "A failure mode that ends with no ledger event and no job-record verdict, or mismatched bytes delivered"
+   ],
+   "id": "FR-009",
+   "kind": "requirement",
+   "source_ref": "specs/046-staging-store/spec.md#FR-009",
+   "stage": "created",
+   "status": "supported",
+   "text": "Failure modes are verdicts, never silence: host down at push (STAGE_FAIL_HOST_DOWN, file stays on host; artifact fallback recorded STAGE_FALLBACK_ARTIFACT); hash mismatch (no delivery, quarantine under a 7-day hold, staging_hash_mismatch with both hashes); partial push invisible; expired (staging_expired); bare absence (staging_missing); duplicate-push race requeues, never quarantines."
+  },
+  {
+   "boundary": [
+    "gatekeeper staging harvester (gatekeeper/gk.py) + mini-server store"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "gatekeeper/test_staging.py (24 checks, ALL PASS 2026-12-02 after the battery's config-fixture fix; run in CI) \u2014 TC-1: one pending entry from identical duplicates, five refused markers ledgered (job/name/bytes/sha), conflicting duplicates a mismatch entry."
+    }
+   ],
+   "falsification_tests": [
+    "A malformed marker silently dropped, or conflicting duplicates resolved by last-wins"
+   ],
+   "id": "FR-010",
+   "kind": "requirement",
+   "source_ref": "specs/046-staging-store/spec.md#FR-010",
+   "stage": "created",
+   "status": "supported",
+   "text": "Marker validation at init: STAGED_FILE markers are grammar-checked (job match, filename, sha256, byte range); refusals are ledgered as staging_refused with the reason; identical duplicates collapse to one pending entry; conflicting duplicates become a hash_mismatch entry, never last-wins."
+  },
+  {
+   "boundary": [
+    "gatekeeper staging harvester (gatekeeper/gk.py) + mini-server store"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "gatekeeper/test_staging.py (24 checks, ALL PASS 2026-12-02 after the battery's config-fixture fix; run in CI) \u2014 TC-3 (transport failure defers, attempts=1, no mismatch) and TC-4 (truncated pull stays pending, staged copy untouched, nothing quarantined)."
+    }
+   ],
+   "falsification_tests": [
+    "A transport failure recorded as a hash mismatch, or an entry retried forever with no escalation"
+   ],
+   "id": "FR-011",
+   "kind": "requirement",
+   "source_ref": "specs/046-staging-store/spec.md#FR-011",
+   "stage": "created",
+   "status": "supported",
+   "text": "Defer discipline: transport-class failures (store down, truncated pull) leave the entry pending with an incremented attempt count and a staging_deferred ledger line; a truncated pull defers as pull_size_mismatch, never a quarantine; at the escalation bound the entry leaves the pending set as deferred_escalated for a human."
+  },
+  {
+   "boundary": [
+    "gatekeeper staging harvester (gatekeeper/gk.py) + mini-server store"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "gatekeeper/test_staging.py (24 checks, ALL PASS 2026-12-02 after the battery's config-fixture fix; run in CI) \u2014 TC-9 (attempt change ledgered, entries re-derived), TC-11 (limit=1 processes exactly one job), TC-12 (mismatch/expired/missing pushes rendered for the notify chat)."
+    }
+   ],
+   "falsification_tests": [
+    "Stale entries from a superseded attempt still pending after re-derivation, or a terminal staging verdict that produces no outbox push for a job with a notify chat"
+   ],
+   "id": "FR-012",
+   "kind": "requirement",
+   "source_ref": "specs/046-staging-store/spec.md#FR-012",
+   "stage": "created",
+   "status": "supported",
+   "text": "Attempt re-derivation, pass shape, pushes: on a run-attempt change the entries are re-derived from the new attempt's markers (staging_attempt_changed); a harvest pass processes one job by default and gk staging-run runs a pass by hand; terminal staging verdicts render as outbox pushes to the job's notify chat."
+  }
+ ]
+}

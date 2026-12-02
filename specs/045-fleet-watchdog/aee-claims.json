@@ -1,0 +1,130 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "fleet hosts (systemd units + /usr/local/sbin/syncyard-sshd-watchdog.sh)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Rollout record 2026-11-24: Part A installed with timers active on tower-offsite (pilot), mini-server, sbc-inference, and laptop-bench (WATCHDOG-PROGRAM-2026-11-24.md, program record)."
+    }
+   ],
+   "falsification_tests": [
+    "A fleet Linux host with no active syncyard-sshd-watchdog.timer, or a stopped sshd that stays down past one timer interval"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/045-fleet-watchdog/spec.md#FR-001",
+   "stage": "created",
+   "status": "supported",
+   "text": "sshd self-check (Part A): the ssh unit carries Restart=always/RestartSec=5s; a 2-minute timer runs a watchdog that checks the unit is active AND that a TCP connection to 127.0.0.1:22 returns an SSH- banner within 5 s; either failure restarts the unit and logs a timestamped line; a still-failing post-restart probe logs SSHD_WATCHDOG_FAIL."
+  },
+  {
+   "boundary": [
+    "fleet hosts (systemd units + /usr/local/sbin/syncyard-sshd-watchdog.sh)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "TC-2 PASS 2026-11-24 on tower-offsite against the real sshd.service: listener SIGSTOPped, banner probe failed, watchdog restarted the unit, probe passed, log recorded the failure and recovery (12:47:36Z / 12:47:41Z)."
+    }
+   ],
+   "falsification_tests": [
+    "A wedged-but-active sshd (banner probe failing) that the watchdog leaves running because is-active passes"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/045-fleet-watchdog/spec.md#FR-002",
+   "stage": "created",
+   "status": "supported",
+   "text": "The banner probe is the point: an sshd that is active but wedged passes is-active and fails the probe, and the probe failure is what triggers recovery."
+  },
+  {
+   "boundary": [
+    "fleet hosts (systemd units + /usr/local/sbin/syncyard-sshd-watchdog.sh)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Part B finding 2026-11-24: all three reachable fixed hosts already had a hardware watchdog configured (tower-offsite 30 s, mini-server 30 s, sbc-inference 120 s) and the effective values were verified after daemon-reexec; tower-compute's arming awaits the owner's on-site session and TC-3 has not run."
+    }
+   ],
+   "falsification_tests": [
+    "A fixed-location host with a watchdog device where RuntimeWatchdogUSec reads 0, or a PID 1 freeze that produces no hardware reset"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/045-fleet-watchdog/spec.md#FR-003",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "Hardware watchdog (Part B): fixed-location machines arm the chipset watchdog via systemd (RuntimeWatchdogSec=60 standard, RebootWatchdogSec=10min), verified from the journal and systemctl show; if PID 1 stops petting the device the hardware resets the machine unattended."
+  },
+  {
+   "boundary": [
+    "fleet hosts (systemd units + /usr/local/sbin/syncyard-sshd-watchdog.sh)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Verified 2026-11-24 on tower-offsite: the inert drop-in briefly written was removed and the effective value verified at 30 s after daemon-reexec (program record)."
+    }
+   ],
+   "falsification_tests": [
+    "An install after which a host's effective RuntimeWatchdogSec differs from its pre-install value without a recorded decision"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/045-fleet-watchdog/spec.md#FR-004",
+   "stage": "created",
+   "status": "supported",
+   "text": "Pre-existing configuration is preserved: the installer detects a pre-existing RuntimeWatchdogSec and leaves it in force rather than shadowing it."
+  },
+  {
+   "boundary": [
+    "fleet hosts (systemd units + /usr/local/sbin/syncyard-sshd-watchdog.sh)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Rollout record 2026-11-24: laptop-bench Part A installed, Part B recorded NOT AVAILABLE (no /dev/watchdog); no installs on air-inference or the webinar laptop."
+    }
+   ],
+   "falsification_tests": [
+    "A watchdog install present on an excluded machine, or laptop-bench failing to boot with the Part B config present"
+   ],
+   "id": "FR-005",
+   "kind": "requirement",
+   "source_ref": "specs/045-fleet-watchdog/spec.md#FR-005",
+   "stage": "created",
+   "status": "supported",
+   "text": "Applicability and exclusions: Part A on every fleet Linux host; Part B only where a watchdog device exists (laptop-bench Part A only, Part B NOT AVAILABLE, and its config must not break boot); air-inference and the webinar laptop are excluded without the owner's explicit go."
+  },
+  {
+   "boundary": [
+    "fleet hosts (systemd units + /usr/local/sbin/syncyard-sshd-watchdog.sh)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "TC-2's failure and recovery lines are in tower-offsite's watchdog log with timestamps (2026-11-24T12:47:36Z / 12:47:41Z, program record)."
+    }
+   ],
+   "falsification_tests": [
+    "A watchdog restart of sshd with no corresponding timestamped line in /var/log/syncyard-watchdog.log"
+   ],
+   "id": "FR-006",
+   "kind": "requirement",
+   "source_ref": "specs/045-fleet-watchdog/spec.md#FR-006",
+   "stage": "created",
+   "status": "supported",
+   "text": "Every recovery is logged: each probe failure, restart, and recovery appends a timestamped line to /var/log/syncyard-watchdog.log."
+  }
+ ]
+}

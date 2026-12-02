@@ -1,0 +1,172 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "gatekeeper GPU scheduling (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Specified 2026-11-30 (owner directive, fleet-wide); not yet built. The starting point it generalizes (spec 043's arbiter) is live on tower-compute. Claim rests at draft until the phase lands with its test."
+    }
+   ],
+   "falsification_tests": [
+    "Acceptance test TC-1 in specs/044-gpu-management/spec.md fails when run against the built system"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/044-gpu-management/spec.md#FR-001",
+   "stage": "created",
+   "status": "draft",
+   "text": "GPU registry: per Syncyard host, per GPU \u2014 model, total and free VRAM, current tenants (process, owner program, since when), and reservations; refreshed by telemetry, readable by the gatekeeper and the sweep."
+  },
+  {
+   "boundary": [
+    "gatekeeper GPU scheduling (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Specified 2026-11-30 (owner directive, fleet-wide); not yet built. The starting point it generalizes (spec 043's arbiter) is live on tower-compute. Claim rests at draft until the phase lands with its test."
+    }
+   ],
+   "falsification_tests": [
+    "Acceptance test TC-2 in specs/044-gpu-management/spec.md fails when run against the built system"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/044-gpu-management/spec.md#FR-002",
+   "stage": "created",
+   "status": "draft",
+   "text": "Declared need: every gatekeeper job that uses a GPU declares it at submit time (GPU count, minimum VRAM, exclusive or shareable, expected minutes); undeclared GPU use is a submission defect."
+  },
+  {
+   "boundary": [
+    "gatekeeper GPU scheduling (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Specified 2026-11-30 (owner directive, fleet-wide); not yet built. The starting point it generalizes (spec 043's arbiter) is live on tower-compute. Claim rests at draft until the phase lands with its test."
+    }
+   ],
+   "falsification_tests": [
+    "Acceptance test TC-2 in specs/044-gpu-management/spec.md fails when run against the built system"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/044-gpu-management/spec.md#FR-003",
+   "stage": "created",
+   "status": "draft",
+   "text": "Admission: the scheduler admits a GPU job only when its declared need fits a real GPU on a candidate host, or when a registered window or a preemptible tenant makes room under policy; no silent oversubscription."
+  },
+  {
+   "boundary": [
+    "gatekeeper GPU scheduling (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Specified 2026-11-30 (owner directive, fleet-wide); not yet built. The starting point it generalizes (spec 043's arbiter) is live on tower-compute. Claim rests at draft until the phase lands with its test."
+    }
+   ],
+   "falsification_tests": [
+    "Acceptance test TC-4 in specs/044-gpu-management/spec.md fails when run against the built system"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/044-gpu-management/spec.md#FR-004",
+   "stage": "created",
+   "status": "draft",
+   "text": "CPU/GPU placement: placement weighs what the job is bound by across tower-compute and tower-offsite; CPU-bound work does not sit in a GPU queue behind GPU work."
+  },
+  {
+   "boundary": [
+    "gatekeeper GPU scheduling (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Specified 2026-11-30 (owner directive, fleet-wide); not yet built. The starting point it generalizes (spec 043's arbiter) is live on tower-compute. Claim rests at draft until the phase lands with its test."
+    }
+   ],
+   "falsification_tests": [
+    "Acceptance test TC-3/TC-6 in specs/044-gpu-management/spec.md fails when run against the built system"
+   ],
+   "id": "FR-005",
+   "kind": "requirement",
+   "source_ref": "specs/044-gpu-management/spec.md#FR-005",
+   "stage": "created",
+   "status": "draft",
+   "text": "Windows and standing tenants: registered windows generalize to any program; standing interactive tenants are registered non-preemptible; batch tenants are preemptible or window-bound by their registration."
+  },
+  {
+   "boundary": [
+    "gatekeeper GPU scheduling (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Specified 2026-11-30 (owner directive, fleet-wide); not yet built. The starting point it generalizes (spec 043's arbiter) is live on tower-compute. Claim rests at draft until the phase lands with its test."
+    }
+   ],
+   "falsification_tests": [
+    "Acceptance test TC-5 in specs/044-gpu-management/spec.md fails when run against the built system"
+   ],
+   "id": "FR-006",
+   "kind": "requirement",
+   "source_ref": "specs/044-gpu-management/spec.md#FR-006",
+   "stage": "created",
+   "status": "draft",
+   "text": "Enforcement: a periodic check compares live GPU processes against the registry; an unmanaged GPU process is reported to the owning chat and the Syncyard chat the same cycle it is first seen, and is never killed on sight."
+  },
+  {
+   "boundary": [
+    "gatekeeper GPU scheduling (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Specified 2026-11-30 (owner directive, fleet-wide); not yet built. The starting point it generalizes (spec 043's arbiter) is live on tower-compute. Claim rests at draft until the phase lands with its test."
+    }
+   ],
+   "falsification_tests": [
+    "Acceptance test TC-1 in specs/044-gpu-management/spec.md fails when run against the built system"
+   ],
+   "id": "FR-007",
+   "kind": "requirement",
+   "source_ref": "specs/044-gpu-management/spec.md#FR-007",
+   "stage": "created",
+   "status": "draft",
+   "text": "Progress and verdicts: every scheduled GPU job emits the standing timestamped progress indicators (work done vs total); wrapper success is never the verdict, the payload verdict governs."
+  },
+  {
+   "boundary": [
+    "gatekeeper GPU scheduling (unbuilt)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Specified 2026-11-30 (owner directive, fleet-wide); not yet built. The starting point it generalizes (spec 043's arbiter) is live on tower-compute. Claim rests at draft until the phase lands with its test."
+    }
+   ],
+   "falsification_tests": [
+    "Acceptance test TC-3 in specs/044-gpu-management/spec.md fails when run against the built system"
+   ],
+   "id": "FR-008",
+   "kind": "requirement",
+   "source_ref": "specs/044-gpu-management/spec.md#FR-008",
+   "stage": "created",
+   "status": "draft",
+   "text": "Local enforcement agent: the tower-compute arbiter generalizes into the per-host agent that executes the scheduler's decisions (start, stop, window transitions) and logs every transition with a timestamp and a reason."
+  }
+ ]
+}
