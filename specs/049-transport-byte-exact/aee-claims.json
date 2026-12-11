@@ -1,0 +1,109 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "runner/workflows/linux.yml + runner/workflows/linux-long.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Battery runner/test_spec049.py (TC-1, TC-2): extracted shipped decode lines byte-exact for no-LF/one-LF/multi-LF/CRLF/lone-CR/UTF-8/BOM/invalid-UTF-8/NUL/specials/large (>=11908 bytes, line >=764)/empty, invalid base64 fails, and whole Execute bodies print $0 hashes equal to the submitted bytes for executable cases."
+    }
+   ],
+   "falsification_tests": [
+    "Any case arriving with stripped trailing newlines, dropped NULs, or other changed bytes, or invalid base64 reaching the registry"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/049-transport-byte-exact/spec.md#FR-001",
+   "stage": "created",
+   "status": "supported",
+   "text": "Linux decodes directly to file: linux.yml and linux-long.yml base64 -d into the job file before the registry, no command substitution, invalid base64 still failing pre-registry."
+  },
+  {
+   "boundary": [
+    "runner/workflows/run.yml + runner/workflows/wsl.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Battery runner/test_spec049.py (TC-1, TC-2): extracted shipped decode lines under pwsh byte-exact on the same case set including CRLF and NUL, Execute bodies parse, invalid base64 fails under the runner's ErrorActionPreference stop, and $PSCommandPath self-hashes match for no-LF/one-LF/multi-LF/CRLF."
+    }
+   ],
+   "falsification_tests": [
+    "A UTF-8 string round-trip, an appended newline, or a CRLF rewrite anywhere on the script path"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/049-transport-byte-exact/spec.md#FR-002",
+   "stage": "created",
+   "status": "supported",
+   "text": "PowerShell keeps bytes: run.yml and wsl.yml WriteAllBytes the FromBase64String bytes, no UTF-8 string, no Set-Content job script, no invented newline, and wsl.yml no longer rewrites CRLF (CRLF scripts are the submitter's bytes)."
+  },
+  {
+   "boundary": [
+    "gatekeeper/gk.py dispatch_one"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Battery runner/test_spec049.py (TC-3): temp queue, gh stubbed; changed script returns False with no gh call, record submitted with recorded hash kept and mismatch error, dispatch_refused_script_hash_mismatch ledgered with both hashes, REFUSED on stderr; restored bytes dispatch byte-exact; no-hash record refused."
+    }
+   ],
+   "falsification_tests": [
+    "Changed bytes dispatched under the recorded hash, a silent re-hash, or a mismatch wedging the sweep"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/049-transport-byte-exact/spec.md#FR-003",
+   "stage": "created",
+   "status": "supported",
+   "text": "Dispatch proves identity: the gatekeeper re-reads the script once, refuses any hash mismatch (missing hash included) loudly without calling gh or re-hashing, and encodes the same verified buffer."
+  },
+  {
+   "boundary": [
+    "runner/workflows/*.yml + runner/fixtures/door-linux.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Battery runner/test_spec049.py (TC-4) static contract plus runner/test_workflow_contract.py: exact timeouts and input lists, lane/cwd/env/registry/exit pins, decode before registry, no new input or concurrency, fixture body byte-identical. Diff audit: docker.yml, macos.yml, grab.yml untouched."
+    }
+   ],
+   "falsification_tests": [
+    "Any ceiling, lane, timeout, concurrency, cwd, env, registry or exit change riding along with the byte fix"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/049-transport-byte-exact/spec.md#FR-004",
+   "stage": "created",
+   "status": "supported",
+   "text": "Preservation: ceilings (linux-long 7200), lanes, inputs, cwd, env, registry, checkout, invocation and exit semantics unchanged; no cmd_sha256, no concurrency, docker/macos/grab byte-unchanged; fixture body is canonical linux.yml with the owed door pin stated."
+  },
+  {
+   "boundary": [
+    "electrohire/desktop-runner door + the live gatekeeper + the actual lane"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Not run in this change (TC-5). Canonical batteries prove the shipped decode lines and dispatch identity only; the live transport is not byte-exact until the door carries these bytes and the probe passes."
+    }
+   ],
+   "falsification_tests": [
+    "Hash-pinned work relying on the live transport before the door reread and probe, or a probe $0 hash differing from the pre-registered hash"
+   ],
+   "id": "FR-005",
+   "kind": "requirement",
+   "source_ref": "specs/049-transport-byte-exact/spec.md#FR-005",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "The live act, owed: door deploy byte-identical with its CI gate fixed, deployed gatekeeper synced and hash-verified, live linux-long reread (7200), and a non-act actual-lane probe (>=11908 bytes, one trailing LF, line >=764) whose $0 hash equals its pre-registered local hash."
+  }
+ ]
+}

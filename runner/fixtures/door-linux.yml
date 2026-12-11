@@ -1,8 +1,16 @@
 # Vendored door-parity fixture - NOT a live workflow.
-# Source: electrohire/desktop-runner, .github/workflows/linux.yml,
-# pinned at commit 0b3bf7000d6eda93bd2b2ecaf8eddde5c521ab81
-# (source file sha256 ef99693f375c654014b1846dcf7e4356b7deb0ff5bfa08d3200beb2d62ede52c
-# before this fixture header was prepended).
+# Destination: electrohire/desktop-runner, .github/workflows/linux.yml.
+# Body below this header is this repo's canonical
+# runner/workflows/linux.yml at spec 049 (source file sha256
+# 1db7981a17b714061ce3a737a85ebc2084312ddad89485927280671abb73487f
+# before this fixture header was prepended), to be deployed to the
+# door byte-identical after this change merges. The door copy read
+# 2026-12-11 before the fix was commit
+# 05e3aea754e99af7b64e329806ec99caf03caf7c, linux.yml sha256
+# ec21a5b864d812e81788cd485ed8a7a2842a4dc8d3703a7f6c3858b98c43bd87;
+# the post-deploy record must pin the door commit that carries the
+# hash above. Until that deploy this fixture pins the canonical
+# bytes the door must receive, not bytes already live there.
 # Refresh duty: whenever the production door's linux.yml changes,
 # replace the body below this header with the new door copy in the
 # same change that updates runner/workflows/linux.yml, and update
@@ -71,7 +79,11 @@ jobs:
           CMD_B64: ${{ inputs.cmd_b64 }}
           SYNCYARD_HOLD_FILE: ${{ inputs.hold_file }}
         run: |
-          script="$(printf '%s' "$CMD_B64" | base64 -d)"
+          # Byte-exact (spec 049): decode directly to the job file.
+          # Command substitution would strip trailing newlines
+          # and drop NUL bytes.
+          f="$RUNNER_TEMP/job.sh"
+          printf '%s' "$CMD_B64" | base64 -d > "$f"
           # Running-job registry: same contract
           # as run.yml / wsl.yml - while this job runs, an entry
           # file in the `running` dir beside the holds dir names
@@ -95,8 +107,6 @@ jobs:
               } > "$reg_file.tmp" && mv "$reg_file.tmp" "$reg_file" || reg_file=""
             fi
           fi
-          f="$RUNNER_TEMP/job.sh"
-          printf '%s' "$script" > "$f"
           bash "$f"
           rc=$?
           if [ -n "$reg_file" ]; then rm -f "$reg_file"; fi

@@ -76,12 +76,17 @@ RESULTS = {}
 """
 
 BODY = r"""
+import hashlib
 missing = os.path.join(BASE_DIR, "no-such-script.sh")
 good = os.path.join(BASE_DIR, "good.sh")
 with open(good, "w") as f:
     f.write("echo ok\n")
-job("job-a-broken", "quick", missing, "2026-11-04T17:00:00Z", "sha-a")
-job("job-b-good", "quick", good, "2026-11-04T17:01:00Z", "sha-b")
+# Real recorded hashes: dispatch refuses changed bytes, so the
+# missing job records the bytes its restage below restores.
+job("job-a-broken", "quick", missing, "2026-11-04T17:00:00Z",
+    hashlib.sha256(b"echo revived\n").hexdigest())
+job("job-b-good", "quick", good, "2026-11-04T17:01:00Z",
+    hashlib.sha256(b"echo ok\n").hexdigest())
 
 # 1. dispatch_one alone: no raise, False, record back to submitted.
 jobs = gk.load_jobs()

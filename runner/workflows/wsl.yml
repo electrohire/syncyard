@@ -62,9 +62,10 @@ jobs:
                     if (-not (Test-Path $pwsh7)) { $pwshCmd = Get-Command pwsh -ErrorAction SilentlyContinue; if ($pwshCmd) { $pwsh7 = $pwshCmd.Source } }
           if (-not (Test-Path $pwsh7)) { throw "SYNCYARD_PS7_MISSING: pwsh.exe not found on this host (neither the canonical install path nor PATH, where the Store/MSIX install registers). Run runner\ensure-powershell7.cmd from electrohire/syncyard to install PowerShell 7, then re-dispatch." }
           if ([int](& $pwsh7 -NoProfile -Command '$PSVersionTable.PSVersion.Major') -lt 7) { throw "SYNCYARD_PS7_REQUIRED: $pwsh7 is not PowerShell 7." }
-          $script = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($env:CMD_B64))
+          # Byte-exact (spec 049): write the decoded bytes as submitted;
+          # no UTF-8 string round-trip and no CRLF rewrite.
           $f = Join-Path $env:RUNNER_TEMP 'job.sh'
-          [IO.File]::WriteAllText($f, ($script -replace "`r`n","`n"))
+          [IO.File]::WriteAllBytes($f, [Convert]::FromBase64String($env:CMD_B64))
           # Manual Windows->WSL path conversion (wslpath strips backslashes via pwsh arg passing)
           $wslPath = '/mnt/' + $f.Substring(0,1).ToLower() + ($f.Substring(2) -replace '\\','/')
           $inner = "cd '$env:WSL_CWD' && bash '$wslPath'"

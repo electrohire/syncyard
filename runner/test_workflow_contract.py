@@ -155,7 +155,12 @@ if os.path.isfile(DOOR_LINUX_FIXTURE):
           "electrohire/desktop-runner" in fixture
           and ".github/workflows/linux.yml" in fixture
           and "Refresh duty:" in fixture
-          and "0b3bf7000d6eda93bd2b2ecaf8eddde5c521ab81" in fixture)
+          and "05e3aea754e99af7b64e329806ec99caf03caf7c" in fixture
+          and "1db7981a17b714061ce3a737a85ebc2084312ddad89485927280671abb73487f"
+          in fixture)
+    check("door linux fixture body is canonical linux.yml byte-for-byte",
+          open(DOOR_LINUX_FIXTURE, "rb").read().endswith(
+              open(os.path.join(WF_DIR, "linux.yml"), "rb").read()))
     check_linux_door_parity("door linux fixture", fixture)
 check_linux_door_parity("linux.yml", ltext)
 
