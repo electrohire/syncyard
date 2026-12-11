@@ -99,7 +99,10 @@ refused at submit time — never silently rerouted.
 The list of dispatchable workflow file names (`run.yml`,
 `wsl.yml`, `grab.yml` in the founding fleet; the example
 config shows how `linux.yml` / `macos.yml` / `docker.yml`
-join when their hosts are declared).
+join when their hosts are declared). `linux-long.yml` is
+`linux.yml`'s identical twin at a 7200-minute (five-day) job
+timeout instead of 1440; only a submission that names it
+gets the long window.
 
 ## Lanes
 
@@ -115,6 +118,16 @@ with), and its watermarks in minutes:
   by `floor: [warn, escalate]`.
 - `concurrency` — 1 (serial) unless a lane says otherwise;
   the GPU lane is serial on purpose.
+- `workflow` — an optional pin: the lane serves that one
+  workflow and no other.
+- `additional_workflow_allowlist` — an optional mapping of
+  workflow to `execute`|`grab`, unioned with the host's
+  `workflows` (host checked first), so one lane can serve a
+  workflow its sibling lanes do not. It must not overlap the
+  host's workflows at all, same kind included; a pin narrows
+  both halves; a host `cwd` entry grants no route. Every
+  profile is validated fail-closed, and `gk profile` renders
+  the additions as `+workflows=<workflow>:<kind>`.
 
 ## Endpoints and retention
 

@@ -50,6 +50,7 @@ keep it current when a spec lands (constitution section VII).
 | 045-fleet-watchdog | Fleet Watchdog Program — sshd Self-Check and Hardware Watchdog | yes |
 | 046-staging-store | The Staging Store — Fleet-Owned Large-File Harvest | yes |
 | 047-long-window-transport | The Long-Window Transport — linux-long.yml | yes |
+| 048-per-lane-workflow-allowlist | The Additive Per-Lane Workflow Allowlist | yes |
 
 ## Numbering gaps (disposition, recorded 2026-12-02)
 

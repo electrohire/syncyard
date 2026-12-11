@@ -39,6 +39,23 @@ $GK submit --program <your-program> --workflow wsl.yml \
     --lane <lane> --script <script.sh> --cwd '<wsl cwd>' \
     [--expected-min N] --key <unique-key>
 
+# Submit a Linux bash job. linux.yml carries a 1440-minute
+# (24-hour) job timeout, the stuck-job backstop for ordinary
+# work. linux-long.yml is its identical twin at 7200 minutes
+# (five days, the self-hosted ceiling; spec 047) for blocks
+# that genuinely run for days — only a submission that names
+# it gets the long window, and only on a lane that serves it
+# (a host declaration, or that lane's own
+# additional_workflow_allowlist; spec 048). A long-window job
+# holds its runner and lane slot for the whole run, its log
+# finalizes only at job end, and a host reboot mid-job kills it.
+$GK submit --program <your-program> --workflow linux.yml \
+    --lane <lane> --script <script.sh> [--cwd '<linux cwd>'] \
+    [--expected-min N] --key <unique-key>
+$GK submit --program <your-program> --workflow linux-long.yml \
+    --lane <lane-that-serves-it> --script <script.sh> \
+    --expected-min N --key <unique-key>
+
 # Return one file from the machine as an artifact (no script; path only)
 $GK submit --program <your-program> --workflow grab.yml \
     --lane quick --grab-path '<path on the machine>' --key <unique-key>
@@ -114,7 +131,8 @@ $GK lock --list
 # config (lanes.profiles.<name>); exactly one is active.
 # fleet-default is today's four lanes unchanged; a profile may
 # also define lanes from scratch (host, resource class
-# cpu|gpu|any, duration band, optional workflow pin). Render
+# cpu|gpu|any, duration band, optional workflow pin, optional
+# additional_workflow_allowlist). Render
 # them here; switching the active profile is a config edit
 # (lanes.active_profile) that takes effect at the next sweep.
 $GK profile --list
@@ -423,6 +441,20 @@ Every dispatch declares a lane. **No lane declared = not dispatched.**
   not take a lane; the status checks *about* them are `quick` jobs.
 - Jobs expected to exceed 60 minutes are announced to the coordination
   point before dispatch, with their expected duration.
+- **A lane serves its host's workflows, plus its own additions.**
+  `additional_workflow_allowlist` in a lane's config (spec 048) maps
+  workflow to `execute`|`grab` and unions with the host's `workflows`,
+  host checked first — how one lane gets `linux-long.yml` without every
+  lane on its host getting the five-day window. Absent, nothing changes.
+  It may not overlap the host's workflows at all (same kind included:
+  one declaration per route), every profile is validated fail-closed,
+  a workflow pin narrows host and additions alike, and a host `cwd`
+  entry grants no route. One check decides submit, adopt, auto routing
+  (whose eligibility an addition expands — an auto job naming the added
+  workflow may land on that lane), hold signals, and probes; dispatch
+  does not revalidate queued work. `gk profile` renders additions as
+  `+workflows=<workflow>:<kind>`. Deploy code before config: a
+  gatekeeper that does not know the key ignores it silently.
 
 ## Windowless supervision 
 

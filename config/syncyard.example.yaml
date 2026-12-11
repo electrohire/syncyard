@@ -226,8 +226,18 @@ workflows:
   - grab.yml
 
 # --- Adopter examples (not this fleet) -----------------------
-# A Linux host and lane (uncomment and adjust; also add
-# linux.yml to the workflows list above):
+# A Linux host and lanes (uncomment and adjust; also add
+# linux.yml and linux-long.yml to the workflows list above).
+# linux.yml times out at 1440 minutes; linux-long.yml is its
+# identical twin at 7200. Here the host does NOT declare
+# linux-long.yml: the long lane alone adds it through
+# additional_workflow_allowlist (spec 048), so the quick lane
+# keeps the 24-hour backstop and a linux-long.yml submission
+# there is refused, never rerouted. The host's linux-long.yml
+# cwd entry only supplies the directory once that route
+# exists; a cwd entry grants no route. An addition must not
+# overlap the host's workflows at all, same kind included,
+# and a workflow pin narrows host and additions alike.
 # hosts:
 #   linuxbox:
 #     type: linux
@@ -237,14 +247,26 @@ workflows:
 #     identity: [LID_HOST, LID_USER, LID_OS]
 #     cwd:
 #       linux.yml: /home/you
+#       linux-long.yml: /home/you
 # lanes:
-#   linuxlane:
-#     host: linuxbox
-#     runner_label: lane-linuxlane
-#     queued: [20, 45]
-#     executing:
-#       mode: fixed
-#       values: [45, 90]
+#   profiles:
+#     fleet-default:
+#       linux-quick:
+#         host: linuxbox
+#         runner_label: lane-linux-quick
+#         queued: [10, 30]
+#         executing:
+#           mode: fixed
+#           values: [5, 15]
+#       linux-long:
+#         host: linuxbox
+#         runner_label: lane-linux-long
+#         additional_workflow_allowlist:
+#           linux-long.yml: execute
+#         queued: [45, 120]
+#         executing:
+#           mode: expectation
+#           floor: [90, 180]
 #
 # A Docker venue — a named image run on any runner carrying
 # its lane label (the image is the venue; jobs may name their
@@ -267,7 +289,9 @@ workflows:
 # concurrency (1 = serial unless a lane says otherwise),
 # resource class (cpu|gpu|any) and expected-duration band in
 # minutes ([lo, hi], either end null = open) for auto routing,
-# an optional workflow pin, and an enabled flag. Watermarks
+# an optional workflow pin, an optional
+# additional_workflow_allowlist (above), and an enabled
+# flag. Watermarks
 # are minutes: queued/executing (warn, escalate); executing
 # mode is `fixed` (table values) or `expectation` (the job's
 # declared expectation scaled, floored by `floor`). Switching

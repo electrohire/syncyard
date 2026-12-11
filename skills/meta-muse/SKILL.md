@@ -48,6 +48,23 @@ $GK submit --program <your-program> --workflow wsl.yml \
     --lane <lane> --script <script.sh> --cwd '<cwd>' \
     [--expected-min N] --key <unique-key>
 
+# Submit a Linux bash job. linux.yml carries a 1440-minute
+# (24-hour) job timeout, the stuck-job backstop for ordinary
+# work. linux-long.yml is its identical twin at 7200 minutes
+# (five days, the self-hosted ceiling; spec 047) for blocks
+# that genuinely run for days — only a submission that names
+# it gets the long window, and only on a lane that serves it
+# (a host declaration, or that lane's own
+# additional_workflow_allowlist; spec 048). A long-window job
+# holds its runner and lane slot for the whole run, its log
+# finalizes only at job end, and a host reboot mid-job kills it.
+$GK submit --program <your-program> --workflow linux.yml \
+    --lane <lane> --script <script.sh> [--cwd '<linux cwd>'] \
+    [--expected-min N] --key <unique-key>
+$GK submit --program <your-program> --workflow linux-long.yml \
+    --lane <lane-that-serves-it> --script <script.sh> \
+    --expected-min N --key <unique-key>
+
 # Return one file from the machine as an artifact (no script; path only)
 $GK submit --program <your-program> --workflow grab.yml \
     --lane quick --grab-path '<path on the machine>' --key <unique-key>
@@ -225,7 +242,8 @@ $GK outbox
 - **Profiles and auto routing.** Lanes are defined
   by the active config profile; profiles may define lanes
   from scratch (resource class cpu|gpu|any, duration band,
-  optional workflow pin), and switching profiles is an
+  optional workflow pin, optional
+  additional_workflow_allowlist), and switching profiles is an
   operator config edit, never a runtime verb. `--lane auto`
   is opt-in placement: the sweep resolves the lane once, from
   declared hints, your program's median actuals, load, locks,
@@ -278,9 +296,24 @@ Every dispatch declares a lane. **No lane declared = not dispatched.**
   `quick` jobs.
 - Jobs expected to exceed 60 minutes are announced to the
   coordination point before dispatch, with their expected duration.
-- GitHub's job execution limit is exactly 360 minutes; longer work
-  is designed as chunked/resume-safe stages or a detached,
-  checkpointed process the gatekeeper probes — never one long run.
+- The window is a property of the workflow file, not the dispatch:
+  run/wsl/macos/docker carry 360 minutes, `linux.yml` 1440 (the
+  24-hour stuck-job backstop), and `linux-long.yml` — its identical
+  twin, spec 047 — 7200 (five days, the self-hosted ceiling). Only a
+  submission naming `linux-long.yml` gets the long window, and only
+  on a lane that serves it. Work past its window is still designed
+  as chunked, resume-safe stages.
+- **A lane serves its host's workflows, plus its own additions.**
+  `additional_workflow_allowlist` in a lane's config (spec 048) maps
+  workflow to `execute`|`grab` and unions with the host's
+  `workflows`, host checked first — how one lane gets
+  `linux-long.yml` without every lane on its host getting the
+  five-day window. It may not overlap the host's workflows at all,
+  every profile is validated fail-closed, a pin narrows both halves,
+  and a `cwd` entry grants no route. One check decides submit,
+  adopt, auto routing (whose eligibility an addition expands), hold
+  signals, and probes; dispatch does not revalidate queued work.
+  `gk profile` renders `+workflows=<workflow>:<kind>`.
 
 ## Marker verdicts
 

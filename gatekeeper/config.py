@@ -37,6 +37,12 @@ Validation (load time, all named errors):
     staleness bound a positive number of seconds
   - lane lock TTLs: default and maximum TTL
     integers, positive, with default <= maximum
+  - a lane's optional additional_workflow_allowlist
+    (spec 048) is a non-empty mapping of declared workflows
+    to execute|grab, never overlapping its host's workflows
+    (same kind or not); on a wsl2 host each addition must be
+    served by the via host with the same kind. Every profile
+    is validated, active or not
 """
 import os
 import re
@@ -656,9 +662,10 @@ def validate(cfg):
                     raise ConfigError(
                         f"hosts.{name}: workflow {wname!r} rides via host "
                         f"{host.get('via')!r}, which must serve it with the same kind")
-    for wname in declared:
-        if wname not in served:
-            raise ConfigError(f"workflows: {wname!r} is served by no host")
+    # The served-by-someone check runs after the lane table
+    # below: a lane addition (spec 048) can be a declared
+    # workflow's only route, so host service alone is not
+    # the whole census any more.
     # lanes live in named profiles.
     # Validation is fail-closed over the whole table — every
     # profile, active or not — and the pre-016 flat shape
@@ -713,6 +720,55 @@ def validate(cfg):
                 raise ConfigError(
                     f"{lwhere}: workflow pin {pin!r} is not in the "
                     f"top-level workflows list")
+            # Spec 048: the optional additive per-lane
+            # allowlist. Absent means the lane serves exactly
+            # its host's workflows, as before. Present, it
+            # must be a non-empty mapping of declared
+            # workflows to execute|grab, and it must not
+            # overlap the host's workflows at all — a
+            # same-kind restatement is rejected along with a
+            # conflicting kind, so every effective route has
+            # exactly one declaration to audit. On a wsl2
+            # host an addition rides the via host's runner,
+            # so the via host must serve it with the same
+            # kind, exactly as for the wsl2 host's own
+            # workflows.
+            if "additional_workflow_allowlist" in lane:
+                extra = lane["additional_workflow_allowlist"]
+                ewhere = f"{lwhere}.additional_workflow_allowlist"
+                if not isinstance(extra, dict) or not extra:
+                    raise ConfigError(
+                        f"{ewhere}: must be a non-empty mapping "
+                        f"of workflow to execute|grab")
+                host = hosts[lane["host"]]
+                host_wf = host.get("workflows") or {}
+                for wname, kind in extra.items():
+                    if wname not in declared:
+                        raise ConfigError(
+                            f"{ewhere}: workflow {wname!r} is not "
+                            f"in the top-level workflows list")
+                    if kind not in WORKFLOW_KINDS:
+                        raise ConfigError(
+                            f"{ewhere}: workflow {wname!r} kind "
+                            f"must be execute|grab")
+                    if wname in host_wf:
+                        raise ConfigError(
+                            f"{ewhere}: workflow {wname!r} is "
+                            f"already served by host "
+                            f"{lane['host']!r} as "
+                            f"{host_wf[wname]!r}; lane additions "
+                            f"must not overlap the host's "
+                            f"workflows, same kind or not")
+                    if host.get("type") == "wsl2":
+                        via_wf = ((hosts.get(host.get("via")) or {})
+                                  .get("workflows") or {})
+                        if via_wf.get(wname) != kind:
+                            raise ConfigError(
+                                f"{ewhere}: workflow {wname!r} "
+                                f"rides via host "
+                                f"{host.get('via')!r}, which must "
+                                f"serve it with the same kind")
+                    served.add(wname)
             _check_pair(lane.get("queued"), f"{lwhere}.queued")
             ex = lane.get("executing") or {}
             mode = ex.get("mode")
@@ -754,6 +810,11 @@ def validate(cfg):
         if enabled == 0:
             raise ConfigError(
                 f"{where}: profile has no enabled lanes")
+    for wname in declared:
+        if wname not in served:
+            raise ConfigError(
+                f"workflows: {wname!r} is served by no host "
+                f"and no lane addition")
     # Host drain: the drain windows are
     # validated here; a per-lane window must name a lane of the
     # ACTIVE profile (: those are the lanes that exist

@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Added
+- Spec 048, the additive per-lane workflow allowlist
+  (2026-12-10, owner ruling that linux-long.yml run on one
+  named lane only): a lane may carry
+  `additional_workflow_allowlist`, a workflow-to-kind mapping
+  unioned with its host's `workflows` in the one routing
+  check behind submit, adopt, auto routing, hold signals, and
+  probes. Absent, the route table is exactly what it was.
+  Validation is fail-closed in every profile and rejects any
+  host overlap, same kind included, so each route has one
+  declaration to audit; pins narrow both halves and a `cwd`
+  entry grants no route. `gk profile` renders the additions.
+  SKILL.md also documents linux.yml / linux-long.yml, which
+  spec 047 landed without a skill entry. Repo half only: the
+  fleet config act and its smoke follow the merge, code
+  before config (spec 048 FR-006, partially_supported).
 - Spec-kit + AEE enforcement (2026-12-02, owner-approved slop
   audit follow-through): all 46 specs now carry an
   `aee-claims.json` in the current engine format — the nine
