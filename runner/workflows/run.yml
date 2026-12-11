@@ -63,7 +63,9 @@ jobs:
                     if (-not (Test-Path $pwsh7)) { $pwshCmd = Get-Command pwsh -ErrorAction SilentlyContinue; if ($pwshCmd) { $pwsh7 = $pwshCmd.Source } }
           if (-not (Test-Path $pwsh7)) { throw "SYNCYARD_PS7_MISSING: pwsh.exe not found on this host (neither the canonical install path nor PATH, where the Store/MSIX install registers). Run runner\ensure-powershell7.cmd from electrohire/syncyard to install PowerShell 7, then re-dispatch." }
           if ([int](& $pwsh7 -NoProfile -Command '$PSVersionTable.PSVersion.Major') -lt 7) { throw "SYNCYARD_PS7_REQUIRED: $pwsh7 is not PowerShell 7." }
-          $script = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($env:CMD_B64))
+          # Byte-exact (spec 049): keep the decoded bytes; a UTF-8
+          # string round-trip is lossy and Set-Content appends a newline.
+          $scriptBytes = [Convert]::FromBase64String($env:CMD_B64)
           if ($env:SYNCYARD_HOLD_FILE) { New-Item -ItemType Directory -Force -Path (Split-Path $env:SYNCYARD_HOLD_FILE) | Out-Null }
           # Running-job registry: while this
           # job runs, an entry file in the `running` dir beside
@@ -88,7 +90,7 @@ jobs:
             } catch { $regFile = $null }
           }
           $f = Join-Path $env:RUNNER_TEMP 'job.ps1'
-          Set-Content -Path $f -Value $script -Encoding UTF8
+          [IO.File]::WriteAllBytes($f, $scriptBytes)
           & $pwsh7 -NoProfile -ExecutionPolicy Bypass -File $f
           $rc = $LASTEXITCODE
           if ($regFile) { Remove-Item -Force -ErrorAction SilentlyContinue $regFile }

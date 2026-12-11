@@ -2315,7 +2315,7 @@ def dispatch_one(job, jobs):
     else:
         try:
             with open(job["script_path"], "rb") as f:
-                payload = base64.b64encode(f.read()).decode("ascii")
+                script_data = f.read()
         except OSError as e:
             # A missing or unreadable script file must fail THIS job
             # only, never the sweep. The classic cause is a script
@@ -2335,6 +2335,33 @@ def dispatch_one(job, jobs):
             ledger("dispatch_failed_retryable", job_id=job["id"],
                    key=job["key"], error=job["last_dispatch_error"])
             return False
+        # Byte-exact identity (spec 049): the file is re-read at
+        # dispatch, so prove it is still the submitted bytes before
+        # encoding that same buffer. A changed, overwritten, or
+        # truncated script -- or a record with no recorded hash --
+        # is refused loudly for this job only, never dispatched
+        # under the old hash and never silently re-hashed. The job
+        # returns to submitted, so restoring the submitted bytes
+        # revives it on a later sweep, as with an unreadable script.
+        actual_sha256 = hashlib.sha256(script_data).hexdigest()
+        if actual_sha256 != job.get("script_sha256"):
+            job["state"] = "submitted"
+            job["last_dispatch_error"] = (
+                "script hash mismatch: recorded=%s actual=%s; "
+                "refusing to dispatch changed bytes"
+                % (job.get("script_sha256"), actual_sha256))[:300]
+            job.pop("dispatching_at", None)
+            save_job_safe(job, "dispatch_refused_script_hash_mismatch")
+            ledger("dispatch_refused_script_hash_mismatch",
+                   job_id=job["id"], key=job["key"],
+                   recorded_script_sha256=job.get("script_sha256"),
+                   actual_script_sha256=actual_sha256,
+                   error=job["last_dispatch_error"])
+            print("REFUSED dispatch job %s: %s"
+                  % (job["id"], job["last_dispatch_error"]),
+                  file=sys.stderr)
+            return False
+        payload = base64.b64encode(script_data).decode("ascii")
         gh_args = ["workflow", "run", job["workflow"], "-R", REPO,
                    "-f", "cmd_b64=" + payload,
                    "-f", "lane=" + lane_label]

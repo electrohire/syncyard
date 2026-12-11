@@ -271,7 +271,7 @@ finally:
 # signal-capable venues gain the hold_file input; grab
 # and docker jobs gain nothing).
 DISPATCH_DRIVER = r"""
-import base64, importlib.util, json, os
+import base64, hashlib, importlib.util, json, os
 spec = importlib.util.spec_from_file_location("gk_under_test",
                                               os.path.join(BASE_DIR, "gk.py"))
 gk = importlib.util.module_from_spec(spec)
@@ -288,7 +288,8 @@ open(script, "w").write("echo hi\n")
 b64 = base64.b64encode(b"echo hi\n").decode()
 def job(**kw):
     j = {"id": "j1", "key": "k", "program": "golden", "state": "submitted",
-         "flags": [], "run_id": None}
+         "flags": [], "run_id": None,
+         "script_sha256": hashlib.sha256(b"echo hi\n").hexdigest()}
     j.update(kw)
     return j
 out = {}

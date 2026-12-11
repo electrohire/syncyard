@@ -71,7 +71,11 @@ jobs:
           CMD_B64: ${{ inputs.cmd_b64 }}
           SYNCYARD_HOLD_FILE: ${{ inputs.hold_file }}
         run: |
-          script="$(printf '%s' "$CMD_B64" | base64 -d)"
+          # Byte-exact (spec 049): decode directly to the job file.
+          # Command substitution would strip trailing newlines
+          # and drop NUL bytes.
+          f="$RUNNER_TEMP/job.sh"
+          printf '%s' "$CMD_B64" | base64 -d > "$f"
           # Running-job registry: same contract
           # as run.yml / wsl.yml - while this job runs, an entry
           # file in the `running` dir beside the holds dir names
@@ -95,8 +99,6 @@ jobs:
               } > "$reg_file.tmp" && mv "$reg_file.tmp" "$reg_file" || reg_file=""
             fi
           fi
-          f="$RUNNER_TEMP/job.sh"
-          printf '%s' "$script" > "$f"
           bash "$f"
           rc=$?
           if [ -n "$reg_file" ]; then rm -f "$reg_file"; fi

@@ -455,6 +455,20 @@ Every dispatch declares a lane. **No lane declared = not dispatched.**
   does not revalidate queued work. `gk profile` renders additions as
   `+workflows=<workflow>:<kind>`. Deploy code before config: a
   gatekeeper that does not know the key ignores it silently.
+- **Scripts travel byte-exact (spec 049).** Every execute workflow
+  decodes `cmd_b64` directly to the job file as bytes — no command
+  substitution, no UTF-8 string, no appended newline, and wsl.yml
+  no longer rewrites CRLF to LF, so a CRLF bash script fails in
+  bash exactly as submitted (submit LF for bash). A job may hash
+  its own `$0` / `$PSCommandPath` against the submitted file.
+  Dispatch re-hashes the script file and refuses the job loudly
+  (`dispatch_refused_script_hash_mismatch`, record back to
+  submitted) if it changed after submit: never edit a queued
+  job's script in place and expect the new bytes — cancel and
+  resubmit, or restore the submitted bytes to revive it.
+  Until the spec 049 door deploy and actual-lane probe are
+  recorded (FR-005), do not rely on the live door being
+  byte-exact.
 
 ## Windowless supervision 
 

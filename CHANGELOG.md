@@ -46,6 +46,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   extension 1.7.0, spec-kit-evaluator extension 1.1.2.
 
 ### Fixed
+- Spec 049, byte-exact script transport (2026-12-11, after a
+  hash-pinned job refused when its 11,908-byte script arrived
+  11,907 bytes): linux.yml and linux-long.yml decode base64
+  directly to the job file instead of through bash command
+  substitution (which stripped trailing newlines and dropped
+  NULs); run.yml and wsl.yml WriteAllBytes the decoded bytes
+  instead of a lossy UTF-8 string, an appended newline, or a
+  CRLF rewrite — CRLF scripts are now the submitter's bytes, so
+  bash authors submit LF. Gatekeeper dispatch re-hashes the
+  script it re-reads and refuses a mismatch loudly rather than
+  sending changed bytes under the recorded hash. Ceilings
+  (linux-long 7200), lanes, inputs, cwd, registry, and exit
+  semantics are unchanged; docker/macos/grab are untouched, with
+  the openssl silent-empty manual-input mode named as an accepted
+  limit. Repo half only: the door deploy and actual-lane probe
+  follow the merge (spec 049 FR-005, partially_supported).
 - `gatekeeper/test_staging.py` failed at head (4 FAIL + crash)
   and was run by no CI workflow: the battery assumed the fleet's
   lane-to-host mapping from the operator's local `syncyard.yaml`
