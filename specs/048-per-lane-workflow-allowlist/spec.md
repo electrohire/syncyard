@@ -1,11 +1,10 @@
 # Feature Specification: The Additive Per-Lane Workflow Allowlist
 
-**Status**: **Implemented in this repo; the fleet act is
-pending.** Code, battery, and docs land here first. The live
-config act and its end-to-end smoke follow the merge, in that
-order, and FR-006 stays `partially_supported` until the smoke
-proves it. Nothing in this landing claims the live fleet has
-changed. Owner ruling, 2026-12-10 22:55 EST: "Spec 055
+**Status**: **Implemented, deployed live, and smoke-proven
+2026-12-11.** Code landed in PR #115 (merge
+d8541a1393dc47f3aed891e9d8dcc3db1b1d1813), was installed
+before the config, and FR-006 is `supported` by the census and
+end-to-end smoke recorded under TC-5. Owner ruling, 2026-12-10 22:55 EST: "Spec 055
 per-cell timeouts + linux-long on tower-compute-long only
 (recommended)". The per-cell timeouts are the requesting
 program's own work; this spec is the Syncyard half, the
@@ -122,7 +121,7 @@ tower-compute-long × linux-long.yml as execute.
   nothing extra for a lane without them, so the effective
   table can be read off the board without opening the
   config.
-- **FR-006 — The fleet act (pending its smoke).** After this
+- **FR-006 — The fleet act (smoke-proven 2026-12-11).** After this
   code is merged and deployed — code before config, because
   a gatekeeper that does not know the key would silently
   ignore it — the live fleet config gains exactly two
@@ -148,9 +147,8 @@ tower-compute-long × linux-long.yml as execute.
   `tower-compute-long` exactly, and whose payload marker
   prints on the host, as in spec 047 TC-3. A marker without
   those record fields proves some job ran, not this route.
-  Until that smoke runs, this requirement is
-  `partially_supported` and no record may call the live
-  route open.
+  TC-5 ran that smoke on 2026-12-11; the live route is open
+  on tower-compute-long alone.
 
 ## Test cases
 
@@ -195,8 +193,43 @@ tower-compute-long × linux-long.yml as execute.
   in FR-006 present before and after, and a smoke whose
   queue record shows `workflow` = `linux-long.yml` and
   `lane` = `tower-compute-long` exactly, dispatching and
-  printing its payload marker on the host. **Not yet run at
-  this landing**; it is the act that closes FR-006.
+  printing its payload marker on the host. **Run and passed
+  2026-12-11.** Before the act, linux.yml routed on
+  tower-compute-long as (tower-compute, execute) with no
+  refusal; no pause, stop, lane lock, sweep lock, pending
+  auto job, or tower-compute-long queue entry stood in the
+  way. The live door linux-long.yml was re-read at
+  2026-12-11T04:27:57Z: sha256
+  d8324c4f244871f9e0f9bc1f8d176ea58fdf3bfcc5eca1f8a50e65cc511b3a20,
+  `timeout-minutes: 7200` (so ceiling_minutes = 7200 from
+  that file), `runs-on: [self-hosted, "${{ inputs.lane }}"]`.
+  Merged code with the old config censused 22/50, pair for
+  pair the baseline, in a temp copy and again live; the
+  config act then censused 23/50 in temp copy and live, sole
+  delta tower-compute-long x linux-long.yml execute, nothing
+  removed or changed. tower-compute-quick x linux-long.yml
+  stays unrouted and refused, linux.yml routes on both
+  tower-compute lanes, grab.yml is preserved, tower-offsite
+  is unchanged including tower-quick's pre-existing
+  linux-long.yml execute route, the default cwd is
+  /var/lib/runner, and `gk profile` shows
+  `+workflows=linux-long.yml:execute` on tower-compute-long
+  only. Smoke queue record
+  20261211T042809Z-linux-long-tower-compute-smoke-2026-12-11-5f936a
+  shows workflow=linux-long.yml and lane=tower-compute-long
+  exactly, cwd /var/lib/runner, run 48713474584,
+  completed/success, harvested by the 2026-12-11T04:30:14Z
+  sweep, with markers LINUXLONG_SMOKE_HOST tower-compute,
+  LINUXLONG_SMOKE_USER runner, LINUXLONG_SMOKE_PWD
+  /var/lib/runner, LINUXLONG_SMOKE_OK, and
+  LINUXLONG_SMOKE_PAYLOAD_EXIT 0. Caveat, stated: 15
+  run-holding jobs exceeded the global cap of 4, so the
+  smoke was an authorized operator lift via dispatch_one
+  under the sweep lock, ledgered operator_priority_dispatch;
+  it proves the route and payload, not ordinary admission.
+  Auto eligibility expands as FR-002 states. Rollback is
+  restoring the backed-up pre-act config (and, if ever
+  needed, code) under the sweep lock and re-censusing.
 
 ## Accepted limits
 

@@ -113,7 +113,7 @@
    "depends_on": [],
    "evidence": [
     {
-     "ref": "At this landing only the repo half exists: code, battery, and docs, with the 2026-12-10 census (22/50 active-lane x workflow pairs, live gatekeeper byte-identical to main) as the baseline. The config act and TC-5 smoke follow the merge and have not run, so the claim is partially_supported and no record may call the live route open. Live door reread 2026-12-10: electrohire/desktop-runner .github/workflows/linux-long.yml sha256 d8324c4f244871f9e0f9bc1f8d176ea58fdf3bfcc5eca1f8a50e65cc511b3a20, timeout-minutes 7200 read from that file, byte-identical to the canonical copy; the deploy record re-reads it rather than relying on this line."
+     "ref": "TC-5 live 2026-12-11: linux.yml confirmed routing on tower-compute-long (tower-compute, execute, refusal None) before the act; live door electrohire/desktop-runner .github/workflows/linux-long.yml re-read 2026-12-11T04:27:57Z sha256 d8324c4f244871f9e0f9bc1f8d176ea58fdf3bfcc5eca1f8a50e65cc511b3a20, timeout-minutes 7200 (ceiling_minutes from that file), runs-on self-hosted inputs.lane. Merged code + old config 22/50 temp and live pair-identical; config act 23/50 temp and live, sole delta tower-compute-long x linux-long.yml execute, tower-compute-quick refused, linux.yml both tower-compute lanes, grab preserved, tower-offsite/tower-quick unchanged, default cwd /var/lib/runner, profile +workflows=linux-long.yml:execute. Smoke record 20261211T042809Z-linux-long-tower-compute-smoke-2026-12-11-5f936a workflow=linux-long.yml lane=tower-compute-long exactly, run 48713474584 completed/success, markers host tower-compute user runner pwd /var/lib/runner LINUXLONG_SMOKE_OK LINUXLONG_SMOKE_PAYLOAD_EXIT 0. Operator cap lift (15 run-holding vs cap 4) ledgered; route/payload proof, not ordinary admission."
     }
    ],
    "falsification_tests": [
@@ -123,8 +123,8 @@
    "kind": "requirement",
    "source_ref": "specs/048-per-lane-workflow-allowlist/spec.md#FR-006",
    "stage": "created",
-   "status": "partially_supported",
-   "text": "The fleet act, pending its smoke: after merge and deploy (code before config), with linux.yml first confirmed routing on tower-compute-long (else stop and report a blocker) and ceiling_minutes read first-hand from the live door linux-long.yml with its hash recorded, tower-compute-long gains {linux-long.yml: execute} and tower-compute a linux-long.yml /var/lib/runner cwd, tower-offsite and tower-quick untouched, census 22/50 to 23/50 with that sole delta, proven by a live smoke whose queue record shows workflow=linux-long.yml and lane=tower-compute-long exactly."
+   "status": "supported",
+   "text": "The fleet act, smoke-proven 2026-12-11: after merge and deploy (code before config), with linux.yml first confirmed routing on tower-compute-long (else stop and report a blocker) and ceiling_minutes read first-hand from the live door linux-long.yml with its hash recorded, tower-compute-long gains {linux-long.yml: execute} and tower-compute a linux-long.yml /var/lib/runner cwd, tower-offsite and tower-quick untouched, census 22/50 to 23/50 with that sole delta, proven by a live smoke whose queue record shows workflow=linux-long.yml and lane=tower-compute-long exactly."
   }
  ]
 }
