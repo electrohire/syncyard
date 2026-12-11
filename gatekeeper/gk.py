@@ -245,14 +245,23 @@ LANE_CLASS = {n: l.get("resource_class", "any")
 LANE_BAND = {n: tuple(l.get("duration_band") or (None, None))
              for n, l in _CFG["lanes"].items()}
 LANE_PIN = {n: l.get("workflow") for n, l in _CFG["lanes"].items()}
+# Spec 048: the additive per-lane workflow
+# allowlist. Absent in config means an empty mapping here, so
+# the lane serves exactly its host's workflows, as before.
+# Config validation guarantees an addition never overlaps the
+# host's workflows, so every effective route has exactly one
+# declaration.
+LANE_WORKFLOW_ADDITIONS = {
+    n: dict(l.get("additional_workflow_allowlist") or {})
+    for n, l in _CFG["lanes"].items()}
 ACTIVE_PROFILE = _CFG.get("active_lane_profile", "fleet-default")
 LANES_AUTO_DEFAULT = bool(_CFG.get("lanes_auto_default", False))
 CAPABILITY_MAX_AGE_MIN = int(_CFG.get("lanes_capability_max_age_min", 60))
 
 # Host routing: a job names a lane; the
-# lane's host is the venue. A workflow the host does not serve is
-# refused at submit/adopt — never silently rerouted to another
-# venue.
+# lane's host is the venue. A workflow neither the host nor
+# the lane's own additions (spec 048) serve is refused at
+# submit/adopt — never silently rerouted to another venue.
 LANE_HOST = {n: l["host"] for n, l in _CFG["lanes"].items()}
 HOST_TYPE = {n: h["type"] for n, h in _CFG["hosts"].items()}
 HOST_VIA = {n: h.get("via") for n, h in _CFG["hosts"].items()}
@@ -265,12 +274,23 @@ HOST_IMAGE = {n: h.get("image") for n, h in _CFG["hosts"].items()}
 
 
 def route_check(lane, workflow):
-    """(host, kind) if the lane's host serves this workflow, else None.
+    """(host, kind) if this lane serves this workflow, else None.
 
-    a lane may pin itself to one workflow
-    (lanes.profiles.<p>.<lane>.workflow); a pinned lane serves
-    no other workflow, exactly like a host that does not serve
-    it — the job is refused, never silently rerouted."""
+    The single routing choke point: submit and adopt (through
+    route_refusal), auto routing, the checkpoint hold-signal
+    writer, and the capability probe all ask here, so they can
+    never disagree about a route. A lane may pin itself to one
+    workflow (lanes.profiles.<p>.<lane>.workflow); a pinned
+    lane serves no other workflow, exactly like a host that
+    does not serve it — the job is refused, never silently
+    rerouted. Unpinned (or pinned to this workflow), the
+    effective allowlist is the host's workflows union the
+    lane's additional_workflow_allowlist (spec 048), host
+    checked first; validation rejects any overlap, so the
+    order can never change a kind. Dispatch does not
+    revalidate a queued job's route: admission is decided
+    here, at submit/adopt/auto time, and a later config edit
+    neither strands nor reroutes work already queued."""
     host = LANE_HOST.get(lane)
     if host is None:
         return None
@@ -278,6 +298,8 @@ def route_check(lane, workflow):
     if pin is not None and pin != workflow:
         return None
     kind = HOST_WORKFLOWS.get(host, {}).get(workflow)
+    if kind is None:
+        kind = LANE_WORKFLOW_ADDITIONS.get(lane, {}).get(workflow)
     return (host, kind) if kind else None
 
 
@@ -1609,8 +1631,9 @@ def find_active(jobs, key=None, run_id=None):
 
 def route_refusal(lane, workflow):
     """None if the (lane, workflow) pair routes; else a refusal line.
-    Script jobs need an execute workflow on the lane's host; grab
-    jobs need its grab workflow (no silent venue fallback)."""
+    Script jobs need an execute workflow on the lane (its host's
+    workflows union its own additions, spec 048); grab jobs
+    need its grab workflow (no silent venue fallback)."""
     want = "grab" if workflow == "grab.yml" else "execute"
     r = route_check(lane, workflow)
     if r is None or r[1] != want:
@@ -2552,10 +2575,12 @@ def resolve_auto_lane(job, ctx):
                     and "docker" not in (usable.get("venues") or []):
                 reasons.append("docker venue not probed on host %s" % host)
         elif venue == "wsl":
-            serves_wsl = "wsl.yml" in HOST_WORKFLOWS.get(host, {})
+            # Through route_check, not the host table
+            # alone, so a lane addition counts here too.
+            serves_wsl = route_check(name, "wsl.yml") is not None
             if HOST_TYPE.get(host) != "wsl2" and not serves_wsl:
-                reasons.append("wsl venue: host %s serves no wsl.yml"
-                               % host)
+                reasons.append("wsl venue: lane %s serves no wsl.yml"
+                               % name)
             elif usable is not None and HOST_TYPE.get(host) == "windows" \
                     and "wsl" not in (usable.get("venues") or []):
                 reasons.append("wsl venue not probed on host %s" % host)
@@ -7501,14 +7526,18 @@ def cmd_profile(args):
     for lname in sorted(prof):
         lane = prof[lname] or {}
         band = lane.get("duration_band") or [None, None]
+        extra = lane.get("additional_workflow_allowlist") or {}
         print("  %-12s host=%-16s class=%-4s conc=%d band=[%s, %s] "
-              "enabled=%s queued=%s%s"
+              "enabled=%s queued=%s%s%s"
               % (lname, lane.get("host"),
                  lane.get("resource_class", "any"),
                  lane.get("concurrency", 1), band[0], band[1],
                  lane.get("enabled", True), lane.get("queued"),
                  (" pin=" + str(lane["workflow"]))
-                 if lane.get("workflow") else ""))
+                 if lane.get("workflow") else "",
+                 (" +workflows=" + ",".join(
+                     "%s:%s" % (w, extra[w]) for w in sorted(extra)))
+                 if extra else ""))
     return 0
 
 

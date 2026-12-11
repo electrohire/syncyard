@@ -1,0 +1,130 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "gatekeeper/config.py lane table + gatekeeper/gk.py LANE_WORKFLOW_ADDITIONS / route_check"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Battery gatekeeper/test_spec048.py (TC-1): the absent-allowlist census equals the host-only table pair for pair on a fictional fleet, and one addition moves the census by exactly one pair (alpha-long x linux-long.yml execute)."
+    }
+   ],
+   "falsification_tests": [
+    "An absent allowlist changing any route, or one lane's addition routing a sibling lane, another host, or another profile"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/048-per-lane-workflow-allowlist/spec.md#FR-001",
+   "stage": "created",
+   "status": "supported",
+   "text": "The additive allowlist: a lane's optional additional_workflow_allowlist (workflow to execute|grab) unions with its host's workflows, host checked first; absent, the lane serves exactly its host's workflows."
+  },
+  {
+   "boundary": [
+    "gatekeeper/gk.py route_check and its callers (route_refusal, resolve_auto_lane, _submit_signal_job, cmd_probe_host, dispatch_pass)"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Battery gatekeeper/test_spec048.py (TC-2): real submit/adopt in a temp queue succeed on the added route and refuse the sibling with exit 3, auto eligibility expands to the added lane only, the hold-signal writer and the capability probe both ride the addition. Dispatch non-revalidation is read off dispatch_pass/dispatch_one, which dispatch the recorded lane and workflow without calling route_check; this landing changes no line of either."
+    }
+   ],
+   "falsification_tests": [
+    "Any caller deciding a route from the host table alone, a refused pair landing on another lane, or a queued job stranded or rerouted by a later config edit"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/048-per-lane-workflow-allowlist/spec.md#FR-002",
+   "stage": "created",
+   "status": "supported",
+   "text": "One choke point, never a reroute: route_check decides submit, adopt, auto routing (whose eligibility an addition expands), the hold-signal writer, and the probe; dispatch does not revalidate a queued job's route."
+  },
+  {
+   "boundary": [
+    "gatekeeper/config.py validate()"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Battery gatekeeper/test_spec048.py (TC-3): non-dict, list, and empty allowlists, undeclared workflow, bad kind, same-kind and conflicting-kind overlap, both wsl2 via failures, and a bad inactive-profile addition all raise named ConfigErrors; the via-kind wsl2 addition and the lane-only route load."
+    }
+   ],
+   "falsification_tests": [
+    "A config loading with any of those shapes, or a valid addition refused"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/048-per-lane-workflow-allowlist/spec.md#FR-003",
+   "stage": "created",
+   "status": "supported",
+   "text": "Fail-closed validation in every profile: non-empty mapping, declared workflows, execute|grab kinds, no host overlap at all (same kind rejected with conflicting, one declaration to audit), wsl2 additions served by the via host at the same kind; a lane addition may be a workflow's only route."
+  },
+  {
+   "boundary": [
+    "gatekeeper/gk.py route_check / default_cwd"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Battery gatekeeper/test_spec048.py (TC-1, TC-4): linux.yml and grab.yml routes and the other host are pair-identical across the addition, a linux-long cwd alone routes nothing and then supplies the added route's directory, and pins to the addition and to a host workflow each serve exactly one workflow. The fictional other host's quick lane keeps its host-level linux-long.yml route before and after, and linux.yml routes on the added lane before and after."
+    }
+   ],
+   "falsification_tests": [
+    "An existing route lost or re-kinded by an addition, a pin leaking the other half, or a cwd entry opening a route, or a pre-existing quick-lane route changed in the name of this spec"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/048-per-lane-workflow-allowlist/spec.md#FR-004",
+   "stage": "created",
+   "status": "supported",
+   "text": "Preservation, pins, and cwd: existing routes keep their kinds, a workflow pin narrows host and addition alike, and a host cwd entry grants no route. Scope adds one lane and removes none: tower-offsite's pre-existing tower-quick linux-long.yml route, actively used, is not authorized to change."
+  },
+  {
+   "boundary": [
+    "gatekeeper/gk.py cmd_profile"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Battery gatekeeper/test_spec048.py (TC-4): gk profile renders +workflows=linux-long.yml:execute on the added fictional lane only."
+    }
+   ],
+   "falsification_tests": [
+    "A profile render hiding an addition or inventing one"
+   ],
+   "id": "FR-005",
+   "kind": "requirement",
+   "source_ref": "specs/048-per-lane-workflow-allowlist/spec.md#FR-005",
+   "stage": "created",
+   "status": "supported",
+   "text": "The profile render shows it: gk profile renders +workflows=<workflow>:<kind> (sorted) beside the pin, and nothing extra without additions."
+  },
+  {
+   "boundary": [
+    "gatekeeper fleet config (syncyard.yaml, local-only by design) + the live gatekeeper"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "At this landing only the repo half exists: code, battery, and docs, with the 2026-12-10 census (22/50 active-lane x workflow pairs, live gatekeeper byte-identical to main) as the baseline. The config act and TC-5 smoke follow the merge and have not run, so the claim is partially_supported and no record may call the live route open. Live door reread 2026-12-10: electrohire/desktop-runner .github/workflows/linux-long.yml sha256 d8324c4f244871f9e0f9bc1f8d176ea58fdf3bfcc5eca1f8a50e65cc511b3a20, timeout-minutes 7200 read from that file, byte-identical to the canonical copy; the deploy record re-reads it rather than relying on this line."
+    }
+   ],
+   "falsification_tests": [
+    "A live census delta other than tower-compute-long x linux-long.yml execute, tower-offsite changed by the act, or the smoke marker not printing on the host, the act proceeding without linux.yml routing on tower-compute-long, a ceiling taken from memory, or a smoke record naming any other workflow or lane"
+   ],
+   "id": "FR-006",
+   "kind": "requirement",
+   "source_ref": "specs/048-per-lane-workflow-allowlist/spec.md#FR-006",
+   "stage": "created",
+   "status": "partially_supported",
+   "text": "The fleet act, pending its smoke: after merge and deploy (code before config), with linux.yml first confirmed routing on tower-compute-long (else stop and report a blocker) and ceiling_minutes read first-hand from the live door linux-long.yml with its hash recorded, tower-compute-long gains {linux-long.yml: execute} and tower-compute a linux-long.yml /var/lib/runner cwd, tower-offsite and tower-quick untouched, census 22/50 to 23/50 with that sole delta, proven by a live smoke whose queue record shows workflow=linux-long.yml and lane=tower-compute-long exactly."
+  }
+ ]
+}
