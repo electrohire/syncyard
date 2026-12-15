@@ -291,6 +291,12 @@ def job(**kw):
          "flags": [], "run_id": None,
          "script_sha256": hashlib.sha256(b"echo hi\n").hexdigest()}
     j.update(kw)
+    # Dispatch is a claim on the disk record (exact-once guard):
+    # persist the fixture in the throwaway queue first, exactly
+    # as submit would. Assertions below are unchanged.
+    os.makedirs(gk.QUEUE_DIR, exist_ok=True)
+    with open(gk.job_path(j["id"]), "w", encoding="utf-8") as f:
+        json.dump(j, f)
     return j
 out = {}
 gk.dispatch_one(job(workflow="wsl.yml", lane="quick",

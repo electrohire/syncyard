@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Fixed
+- Spec 050, the exact-once dispatch guard (2026-12-15):
+  `dispatch_one` no longer trusts the in-memory record its caller
+  holds. Whoever calls it, it holds the sweep lock, re-reads the
+  queue record from disk, and dispatches only `submitted` with a
+  lane set, no `run_id`, and no `backend`; claimed, dispatched,
+  cancelled, lane-less, missing, or unparseable records are
+  refused with no `gh` call (`dispatch_refused_claimed`), and
+  unsaved in-memory mutations are discarded. Every sweep-lock
+  release goes through `release_lock()`, which resets the
+  in-process held flag and never removes another process's lock.
+  This lands the hash-pinned deployed guard bytes
+  (`gatekeeper/gk.py` `f089e553…9500`) so a repository deploy
+  cannot revert them; no live machine is touched by the change.
+  New battery `gatekeeper/test_dispatch_guard.py`, run by CI; the
+  golden fixture persists its throwaway queue record before
+  dispatch, assertions unchanged. The pre-existing stale-lock
+  steal and its pre-claim window are named as accepted limits in
+  the spec.
 ### Added
 - Spec 048, the additive per-lane workflow allowlist
   (2026-12-10, owner ruling that linux-long.yml run on one

@@ -39,6 +39,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 QUEUE_DIR = os.path.join(BASE, "queue")
 LEDGER = os.path.join(BASE, "ledger.jsonl")
 LOCK_DIR = os.path.join(BASE, ".sweep.lock")
+_SWEEP_LOCK_HELD = False  # this process holds LOCK_DIR (acquire_lock)
 PAUSE_FILE = os.path.join(BASE, "PAUSED.json")
 # Staged hold-signal writer scripts; durable
 # under BASE like every other gatekeeper script (never /tmp).
@@ -2295,6 +2296,35 @@ def dispatch_one(job, jobs):
     """Returns True if the job now holds a run. Caller has already applied
     the lane/cap gates. Sets state=dispatching BEFORE the gh call so a
     killed sweep cannot double-dispatch."""
+    # ChronoMesh exit guard (specs/019 lane E): dispatch is a claim,
+    # and a claim needs the sweep lock plus a fresh disk re-read.
+    # Before this, any unlocked caller (bespoke operator lifts, the
+    # fleet mirror) dispatched whatever in-memory record it held, in
+    # any state -- so no external dispatcher could claim a job
+    # exact-once. Callers already holding the lock in this process
+    # (sweep, disciplined lifts) pass straight through.
+    if _SWEEP_LOCK_HELD and not os.path.isdir(LOCK_DIR):
+        release_lock()  # released behind our back; flag only
+    if not _SWEEP_LOCK_HELD:
+        if not acquire_lock():
+            return False
+        try:
+            return dispatch_one(job, jobs)
+        finally:
+            release_lock()
+    try:
+        with open(job_path(job["id"]), encoding="utf-8") as f:
+            disk = json.load(f)
+    except (OSError, ValueError):
+        return False
+    if (disk.get("state") != "submitted" or disk.get("run_id")
+            or disk.get("backend") or not disk.get("lane")):
+        ledger_soft("dispatch_refused_claimed", job_id=job["id"],
+                    key=disk.get("key"), state=disk.get("state"),
+                    backend=disk.get("backend"))
+        job.clear(); job.update(disk)
+        return False
+    job.clear(); job.update(disk)
     job["state"] = "dispatching"
     job["dispatching_at"] = now_iso()
     if not save_job_safe(job, "pre_dispatch"):
@@ -3700,10 +3730,7 @@ def cmd_staging_run(args):
         print("STAGING_RUN processed=%d" % n)
         return 0
     finally:
-        try:
-            os.rmdir(LOCK_DIR)
-        except OSError:
-            pass
+        release_lock()
 
 
 def exec_thresholds(job):
@@ -3860,8 +3887,10 @@ def watch_pass(jobs, runs_by_id):
 # --- sweep: main ------------------------------------------------------------
 
 def acquire_lock():
+    global _SWEEP_LOCK_HELD
     try:
         os.mkdir(LOCK_DIR)
+        _SWEEP_LOCK_HELD = True
         return True
     except FileExistsError:
         age = minutes_between(
@@ -3871,11 +3900,29 @@ def acquire_lock():
             try:
                 os.rmdir(LOCK_DIR)
                 os.mkdir(LOCK_DIR)
+                _SWEEP_LOCK_HELD = True
                 return True
             except OSError:
                 return False
         return False
 
+
+
+def release_lock():
+    """Release the sweep lock this process holds, resetting the
+    in-process held flag. Every release path goes through here
+    (sweep, staging-run, the dispatch guard), so a long-lived
+    importer that acquired and released can never still believe
+    it holds the lock. A no-op when this process does not hold
+    it: never remove another process's lock."""
+    global _SWEEP_LOCK_HELD
+    if not _SWEEP_LOCK_HELD:
+        return
+    _SWEEP_LOCK_HELD = False
+    try:
+        os.rmdir(LOCK_DIR)
+    except OSError:
+        pass
 
 def maybe_settle_drain(jobs=None):
     """The drain settle: when a draining
@@ -4033,10 +4080,7 @@ def cmd_sweep(_args):
         hlog(summary)
         return 0
     finally:
-        try:
-            os.rmdir(LOCK_DIR)
-        except OSError:
-            pass
+        release_lock()
 
 
 # --- status ------------------------------------------------------------------
