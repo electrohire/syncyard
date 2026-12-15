@@ -1,0 +1,88 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "gatekeeper/gk.py dispatch_one + acquire_lock"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Battery gatekeeper/test_dispatch_guard.py (TC-1): unlocked dispatch, foreign-lock deferral, vanished-lock reacquire, exception frees lock and flag."
+    }
+   ],
+   "falsification_tests": [
+    "A dispatch proceeding without the sweep lock, or a foreign lock removed or ignored"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/050-exact-once-dispatch-guard/spec.md#FR-001",
+   "stage": "created",
+   "status": "supported",
+   "text": "Dispatch holds the sweep lock: an unlocked dispatch_one caller acquires it and releases it afterwards, a fresh foreign lock defers intact, an in-process holder passes through, and a vanished lock directory is reacquired, never trusted."
+  },
+  {
+   "boundary": [
+    "gatekeeper/gk.py dispatch_one"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Battery gatekeeper/test_dispatch_guard.py (TC-2): stale clean in-memory copies of backend/run-id/lane-less/dispatched/cancelled/missing records all refused with zero fake gh calls."
+    }
+   ],
+   "falsification_tests": [
+    "Any claimed or non-submitted disk record reaching gh, or a stale in-memory copy overriding the disk record"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/050-exact-once-dispatch-guard/spec.md#FR-002",
+   "stage": "created",
+   "status": "supported",
+   "text": "Dispatch re-reads the disk record under the lock and dispatches only submitted with a lane, no run_id and no backend; claimed, dispatched, cancelled, lane-less, missing or unparseable records are refused with no gh call, and unsaved in-memory mutations are discarded."
+  },
+  {
+   "boundary": [
+    "gatekeeper/gk.py release_lock"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Battery gatekeeper/test_dispatch_guard.py (TC-1): foreign no-op, acquire-release-dispatch reacquires, cmd_sweep and cmd_staging_run finally release lock and flag."
+    }
+   ],
+   "falsification_tests": [
+    "A release leaving the held flag set, or removing another process's lock"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/050-exact-once-dispatch-guard/spec.md#FR-003",
+   "stage": "created",
+   "status": "supported",
+   "text": "One release path: release_lock() resets the in-process held flag and removes only a lock this process holds, used by the dispatch guard, cmd_sweep and cmd_staging_run; a no-op on a foreign lock."
+  },
+  {
+   "boundary": [
+    "gatekeeper/ + .github/workflows/ci.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Full gatekeeper battery on real disk including golden (TC-3) plus CI; diff audit shows no workflow trigger, runner, ceiling or verdict change."
+    }
+   ],
+   "falsification_tests": [
+    "Any lane, workflow, ceiling, verdict or exit change riding along with the guard"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/050-exact-once-dispatch-guard/spec.md#FR-004",
+   "stage": "created",
+   "status": "supported",
+   "text": "Preservation: lane/capacity gates, script-hash refusal, workflows, ceilings, marker verdicts, API discipline and exit semantics unchanged; golden fixture persists its throwaway record with assertions unchanged."
+  }
+ ]
+}

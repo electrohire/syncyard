@@ -469,6 +469,17 @@ Every dispatch declares a lane. **No lane declared = not dispatched.**
   Until the spec 049 door deploy and actual-lane probe are
   recorded (FR-005), do not rely on the live door being
   byte-exact.
+- **Dispatch is an exact-once claim (spec 050).** `dispatch_one`,
+  whoever calls it, holds the sweep lock, re-reads the queue
+  record from disk, and dispatches only `submitted` with a lane,
+  no `run_id`, and no `backend`; a claimed, dispatched,
+  cancelled, lane-less, or missing record is refused with no
+  `gh` call (`dispatch_refused_claimed`). A stale in-memory copy
+  never dispatches, and unsaved mutations are discarded — persist
+  a record change before dispatching it, and never save a stale
+  record over the queue file. Release the sweep lock only through
+  `release_lock()`. Exact-once is not priority: whoever claims
+  first under the lock owns the job.
 
 ## Windowless supervision 
 

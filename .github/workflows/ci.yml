@@ -44,6 +44,7 @@ jobs:
           python3 gatekeeper/test_spec042.py
           python3 gatekeeper/test_spec047.py
           python3 gatekeeper/test_spec048.py
+          python3 gatekeeper/test_dispatch_guard.py
 
       - name: Transport workflow contract battery
         run: python3 runner/test_workflow_contract.py
