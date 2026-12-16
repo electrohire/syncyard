@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- Spec 051, the sole-lifter dispatch hold and harvest gap
+  (2026-12-16): a machine-readable `dispatch_hold` queue field
+  the ordinary sweep must honor fail-closed, set at submit with
+  `--sole-lifter` or by operator with `gk dispatch-hold` under
+  the sweep lock, and lifted only by the named lifter through
+  `gk dispatch`, with budget, pause/stop, host, lock, cap, lane,
+  duplicate and script-hash gates all still binding. A malformed
+  hold dispatches for nobody. Completions also record
+  `run_updated_at` and `harvest_gap_s` from the watch read
+  already made, so a late harvest is never read as a long run,
+  and future dispatches carry `job-timings/1` claim, dispatch
+  call, log-fetch and queue-close stamps (payload stamps null
+  until a runner wrapper provides them; no backfill).
+  New battery `gatekeeper/test_dispatch_hold.py`, run by CI.
+  Not deployed by this change.
 ### Fixed
 - Spec 050, the exact-once dispatch guard (2026-12-15):
   `dispatch_one` no longer trusts the in-memory record its caller

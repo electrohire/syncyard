@@ -1,0 +1,109 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "gatekeeper/gk.py _dispatch_hold + dispatch_pass + dispatch_one"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Battery gatekeeper/test_dispatch_hold.py (TC-1): ordinary pass skips held, dispatch_one refuses no/wrong lifter and five malformed shapes with zero fake gh calls."
+    }
+   ],
+   "falsification_tests": [
+    "A held or malformed record reaching gh through the sweep or any dispatch_one caller"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/051-sole-lifter-dispatch-hold/spec.md#FR-001",
+   "stage": "created",
+   "status": "supported",
+   "text": "The hold is a queue field and fails closed: presence of dispatch_hold means held, malformed dispatches for nobody, the sweep skips it and dispatch_one re-checks the disk record before gh."
+  },
+  {
+   "boundary": [
+    "gatekeeper/gk.py cmd_submit + cmd_dispatch_hold"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Battery gatekeeper/test_dispatch_hold.py (TC-1): submit record carries the hold, auto/maintenance/invalid refused, operator set under lock, no overwrite, exact-lifter and malformed clear rules."
+    }
+   ],
+   "falsification_tests": [
+    "A window in which a sweep sees the job unheld, or an overwritten hold"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/051-sole-lifter-dispatch-hold/spec.md#FR-002",
+   "stage": "created",
+   "status": "supported",
+   "text": "Safe ways to set it: submit writes the hold in the first saved record; the operator verb sets it under the sweep lock on a fresh disk read; lane-pinned non-maintenance only; clears are exact and ledgered."
+  },
+  {
+   "boundary": [
+    "gatekeeper/gk.py cmd_dispatch + dispatch_pass"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Battery gatekeeper/test_dispatch_hold.py (TC-2): unheld/wrong/malformed refused, budget and lane gates defer, named lifter dispatches exactly that job."
+    }
+   ],
+   "falsification_tests": [
+    "The explicit path dispatching ordinary work, another job, or past an ordinary gate"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/051-sole-lifter-dispatch-hold/spec.md#FR-003",
+   "stage": "created",
+   "status": "supported",
+   "text": "One explicit lift path: gk dispatch, held jobs and named lifter only, budget stand-down and every ordinary dispatch gate still binding, no run list read."
+  },
+  {
+   "boundary": [
+    "gatekeeper/gk.py watch_pass"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Battery gatekeeper/test_dispatch_hold.py (TC-3): exact harvest gap, claim/dispatch/closure stamps, payload null, legacy record unbackfilled, no extra call."
+    }
+   ],
+   "falsification_tests": [
+    "A backfilled legacy record, a GitHub run time presented as a payload time, or an added API call for a stamp"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/051-sole-lifter-dispatch-hold/spec.md#FR-004",
+   "stage": "created",
+   "status": "supported",
+   "text": "Harvest gap and job-timings/1 recorded at no API cost: run_updated_at and harvest_gap_s from the watch read already made, timings created at the dispatch claim with the dispatch call bracketed, payload stamps null, closure merging only into an existing dict, no backfill."
+  },
+  {
+   "boundary": [
+    "gatekeeper/ + .github/workflows/ci.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Full gatekeeper battery on real disk (TC-4); diff audit shows no workflow trigger, runner, ceiling or verdict change."
+    }
+   ],
+   "falsification_tests": [
+    "Any lane, workflow, ceiling, verdict or unheld-behavior change riding along"
+   ],
+   "id": "FR-005",
+   "kind": "requirement",
+   "source_ref": "specs/051-sole-lifter-dispatch-hold/spec.md#FR-005",
+   "stage": "created",
+   "status": "supported",
+   "text": "Preservation: unheld records behave as before apart from two completion fields; no workflow, ceiling, verdict or API discipline change."
+  }
+ ]
+}
