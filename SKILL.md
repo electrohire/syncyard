@@ -109,6 +109,19 @@ $GK priority <job-id-or-key> 10
 $GK hold <job-id-or-key>
 $GK resume --job <job-id-or-key>
 
+# Sole-lifter dispatch hold (spec 051): a job only one named
+# lifter may dispatch, after gates the gatekeeper does not
+# verify. Set it at submit (no unheld window) or by operator
+# under the sweep lock; the ordinary sweep never lifts it and
+# a malformed hold dispatches for nobody. Lane-pinned,
+# non-maintenance jobs only. The named lifter lifts it
+# explicitly, with budget, pause/stop, host, lock, cap, lane
+# and duplicate gates all still binding.
+$GK submit ... --sole-lifter <name> [--hold-reason TEXT]
+$GK dispatch-hold <job-id-or-key> --sole-lifter <name>
+$GK dispatch <job-id-or-key> --sole-lifter <name>
+$GK dispatch-hold <job-id-or-key> --sole-lifter <name> --clear
+
 # Lane priority lock: one program holds a lane so
 # no other program's jobs can dispatch on it — priority can
 # never trump a lock (a non-holder's priority-200 job waits;
@@ -480,6 +493,18 @@ Every dispatch declares a lane. **No lane declared = not dispatched.**
   record over the queue file. Release the sweep lock only through
   `release_lock()`. Exact-once is not priority: whoever claims
   first under the lock owns the job.
+- **A sole-lifter restriction is a queue field, never prose
+  (spec 051).** If only one named operator may dispatch a job,
+  submit it with `--sole-lifter` (or set `gk dispatch-hold`
+  before capacity can free); a note in another file stops
+  nothing. The name is a discipline token, not a credential,
+  and older gatekeeper copies do not honor the field, so
+  hash-verify every dispatching copy before relying on it.
+  Completions record `run_updated_at` and `harvest_gap_s`: a
+  large gap is scheduler absence, not payload runtime, and
+  anything scheduled ahead of the sweep needs a hard timeout.
+  Future dispatches carry `timings` (`job-timings/1`); payload
+  stamps stay null until a wrapper provides them verbatim.
 
 ## Windowless supervision 
 

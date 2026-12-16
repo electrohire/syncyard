@@ -53,6 +53,7 @@ keep it current when a spec lands (constitution section VII).
 | 048-per-lane-workflow-allowlist | The Additive Per-Lane Workflow Allowlist | yes |
 | 049-transport-byte-exact | Byte-Exact Script Transport | yes |
 | 050-exact-once-dispatch-guard | Exact-Once Dispatch Guard | yes |
+| 051-sole-lifter-dispatch-hold | Sole-Lifter Dispatch Hold and Harvest Gap | yes |
 
 ## Numbering gaps (disposition, recorded 2026-12-02)
 

@@ -314,6 +314,23 @@ def now_iso():
     return now_dt().strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def now_ms_iso():
+    """Wall clock, millisecond ISO: the job-timings/1 stamp form.
+    Legacy record fields keep their second-resolution meanings."""
+    return now_dt().strftime("%Y-%m-%dT%H:%M:%S.%f")[:23] + "Z"
+
+
+def _job_timings(job):
+    """The record's job-timings/1 dict, or None. Closure merges
+    into an existing dict only: a record dispatched before the
+    schema, or carrying anything else, is never backfilled."""
+    t = job.get("timings")
+    if isinstance(t, dict) and t.get("schema") == "job-timings/1" \
+            and t.get("backend") == "syncyard":
+        return t
+    return None
+
+
 def parse_iso(s):
     if not s:
         return None
@@ -1766,6 +1783,194 @@ def cmd_artifact_delete(args):
     return 0
 
 
+# --- sole-lifter dispatch hold (spec 051) --------------------------------
+# A machine-readable per-job hold, never prose in another file: the
+# mere presence of `dispatch_hold` on the queue record means the
+# ordinary sweep (and every other caller) must not dispatch the job.
+# Only the named sole lifter, through the explicit `gk dispatch`
+# path, may lift it, and a malformed hold dispatches for nobody.
+
+_SOLE_LIFTER_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+
+
+def _dispatch_hold(job):
+    """(hold, error) for a record: (None, None) when no hold field
+    exists, (hold, None) for a well-formed hold, (None, error) for
+    a present but malformed one. Presence is what fails closed, so
+    null, a string, a missing lifter, an unparseable stamp, or an
+    unknown key are all malformed, never 'no hold'."""
+    if "dispatch_hold" not in job:
+        return None, None
+    hold = job.get("dispatch_hold")
+    if not isinstance(hold, dict):
+        return None, "dispatch_hold is not an object"
+    if set(hold) - {"sole_lifter", "set_at", "set_by", "reason"}:
+        return None, "dispatch_hold has unknown keys"
+    lifter = hold.get("sole_lifter")
+    if not isinstance(lifter, str) or not _SOLE_LIFTER_RE.match(lifter):
+        return None, "dispatch_hold sole_lifter is missing or invalid"
+    if not isinstance(hold.get("set_at"), str) \
+            or parse_iso(hold.get("set_at")) is None:
+        return None, "dispatch_hold set_at is missing or unparseable"
+    if hold.get("set_by") not in ("submit", "operator"):
+        return None, "dispatch_hold set_by must be submit or operator"
+    reason = hold.get("reason")
+    if reason is not None and (not isinstance(reason, str)
+                               or len(reason) > 500):
+        return None, "dispatch_hold reason must be a short string"
+    return hold, None
+
+
+def _new_dispatch_hold(sole_lifter, set_by, reason=None):
+    hold = {"sole_lifter": sole_lifter, "set_at": now_iso(),
+            "set_by": set_by}
+    if reason:
+        hold["reason"] = reason
+    return hold
+
+
+def _sole_lifter_arg_error(name, reason=None):
+    if name is not None and not _SOLE_LIFTER_RE.match(name or ""):
+        return ("--sole-lifter must be 1-128 characters of letters, "
+                "digits, dot, underscore or hyphen, starting "
+                "alphanumeric")
+    if reason is not None and len(reason) > 500:
+        return "--hold-reason must be at most 500 characters"
+    return None
+
+
+def cmd_dispatch_hold(args):
+    """Set or clear a sole-lifter dispatch hold (spec 051), under
+    the sweep lock against a fresh disk read, so an ordinary sweep
+    cannot dispatch between the check and the write. Setting is
+    for a still-submitted, lane-pinned, non-maintenance job with
+    no run, no backend and no existing hold; it never overwrites
+    another lifter's hold. Clearing a well-formed hold requires
+    naming its exact sole lifter; clearing a malformed one
+    requires the explicit --malformed flag. Both acts ledger."""
+    if not acquire_lock():
+        print("REFUSED: another sweep holds the lock; retry")
+        return 4
+    try:
+        job = _find_job(load_jobs(), args.job)
+        if job is None:
+            print("ERROR: no job with id/key '%s'" % args.job)
+            return 2
+        try:
+            with open(job_path(job["id"]), encoding="utf-8") as f:
+                job = json.load(f)
+        except (OSError, ValueError):
+            print("ERROR: queue record for %s is unreadable" % args.job)
+            return 4
+        hold, hold_err = _dispatch_hold(job)
+        if args.clear:
+            if hold is None and hold_err is None:
+                print("job %s has no dispatch hold" % job["id"])
+                return 0
+            if hold_err and not args.malformed:
+                print("REFUSED: hold on %s is malformed (%s); pass "
+                      "--malformed to clear it deliberately"
+                      % (job["id"], hold_err))
+                return 3
+            if hold and args.sole_lifter != hold["sole_lifter"]:
+                print("REFUSED: hold on %s names a different sole "
+                      "lifter" % job["id"])
+                return 3
+            job.pop("dispatch_hold", None)
+            save_job(job)
+            ledger("dispatch_hold_cleared", job_id=job["id"],
+                   key=job.get("key"),
+                   sole_lifter=(hold or {}).get("sole_lifter"),
+                   malformed=bool(hold_err))
+            print("DISPATCH HOLD CLEARED for %s" % job["id"])
+            return 0
+        err = _sole_lifter_arg_error(args.sole_lifter,
+                                     getattr(args, "hold_reason", None))
+        if err or not args.sole_lifter:
+            print("ERROR: %s" % (err or "--sole-lifter is required"))
+            return 2
+        if hold is not None or hold_err:
+            print("REFUSED: %s already carries a dispatch hold%s"
+                  % (job["id"], " (malformed)" if hold_err else ""))
+            return 3
+        if (job.get("state") != "submitted" or job.get("run_id")
+                or job.get("backend") or not job.get("lane")
+                or job.get("maintenance")):
+            print("REFUSED: a dispatch hold needs a submitted, "
+                  "lane-pinned, non-maintenance job with no run and "
+                  "no backend (%s is state=%s lane=%s)"
+                  % (job["id"], job.get("state"), job.get("lane")))
+            return 3
+        job["dispatch_hold"] = _new_dispatch_hold(
+            args.sole_lifter, "operator",
+            getattr(args, "hold_reason", None))
+        save_job(job)
+        ledger("dispatch_hold_set", job_id=job["id"], key=job.get("key"),
+               sole_lifter=args.sole_lifter, set_by="operator")
+        print("DISPATCH HOLD SET for %s: only %s may lift it, via "
+              "'gk dispatch'" % (job["id"], args.sole_lifter))
+        return 0
+    finally:
+        release_lock()
+
+
+def cmd_dispatch(args):
+    """The sole lifter's explicit dispatch path (spec 051), and
+    the only one: it refuses an unheld job (ordinary work flows
+    through the sweep, this is no bypass door), a malformed hold,
+    and any lifter but the named one. Under the sweep lock it
+    checks the shared API budget exactly as a sweep does, then
+    runs the ordinary dispatch pass restricted to this one job,
+    so pause/stop, host holds, lane locks, the active cap, lane
+    serialization and the duplicate check all still bind; no run
+    list is read. dispatch_one re-checks the hold on the disk
+    record before any gh call."""
+    if not acquire_lock():
+        print("REFUSED: another sweep holds the lock; retry")
+        return 4
+    try:
+        jobs = load_jobs()
+        job = _find_job(jobs, args.job)
+        if job is None:
+            print("ERROR: no job with id/key '%s'" % args.job)
+            return 2
+        hold, hold_err = _dispatch_hold(job)
+        if hold_err:
+            print("REFUSED: hold on %s is malformed (%s); it "
+                  "dispatches for nobody" % (job["id"], hold_err))
+            return 3
+        if hold is None:
+            print("REFUSED: %s carries no dispatch hold; ordinary "
+                  "jobs dispatch through the sweep" % job["id"])
+            return 3
+        if args.sole_lifter != hold["sole_lifter"]:
+            print("REFUSED: %s may be lifted only by its named "
+                  "sole lifter" % job["id"])
+            return 3
+        remaining, err = rate_limit_remaining()
+        if err or remaining < STANDDOWN_REMAINING:
+            print("DEFERRED: API budget %s; nothing dispatched"
+                  % ("unknown (%s)" % err if err else remaining))
+            return 4
+        n = dispatch_pass(jobs, {}, only_job_id=job["id"],
+                          sole_lifter=args.sole_lifter)
+        if n:
+            ledger("dispatch_hold_lifted", job_id=job["id"],
+                   key=job.get("key"), sole_lifter=args.sole_lifter,
+                   run_id=job.get("run_id"))
+            print("DISPATCHED %s run_id=%s by sole lifter %s"
+                  % (job["id"], job.get("run_id"), args.sole_lifter))
+            return 0
+        print("DEFERRED: %s is still %s; an ordinary dispatch "
+              "gate (pause/stop, host hold, lane lock, cap, lane "
+              "serialization, duplicate) or the dispatch itself "
+              "did not pass; the hold stands"
+              % (job["id"], job.get("state")))
+        return 4
+    finally:
+        release_lock()
+
+
 def cmd_submit(args):
     jobs = load_jobs()
     dup = find_active(jobs, key=args.key)
@@ -1810,6 +2015,19 @@ def cmd_submit(args):
     if venue not in ("auto", "native", "wsl", "docker"):
         print("ERROR: --venue must be auto|native|wsl|docker")
         return 2
+    sole_lifter = getattr(args, "sole_lifter", None)
+    hold_reason = getattr(args, "hold_reason", None)
+    if sole_lifter is not None or hold_reason is not None:
+        err = _sole_lifter_arg_error(sole_lifter, hold_reason)
+        if err or not sole_lifter:
+            print("ERROR: %s" % (err or "--hold-reason needs "
+                                 "--sole-lifter"))
+            return 2
+        if auto or getattr(args, "maintenance", False):
+            print("ERROR: --sole-lifter needs a lane-pinned, "
+                  "non-maintenance job (no --lane auto, no "
+                  "--maintenance)")
+            return 2
     if not auto:
         refusal = route_refusal(lane_arg, args.workflow)
         if refusal:
@@ -1887,6 +2105,11 @@ def cmd_submit(args):
             job["cwd_auto"] = True
     if needs:
         job["needs"] = needs
+    if sole_lifter:
+        # In the first saved record, so there is no window in
+        # which an ordinary sweep can see the job unheld.
+        job["dispatch_hold"] = _new_dispatch_hold(
+            sole_lifter, "submit", hold_reason)
     if args.workflow == "grab.yml":
         if not args.grab_path:
             print("ERROR: grab.yml jobs require --grab-path "
@@ -2292,7 +2515,7 @@ def capture_run_id(workflow, before_iso, taken):
     return int(cands[0]["databaseId"])
 
 
-def dispatch_one(job, jobs):
+def dispatch_one(job, jobs, sole_lifter=None):
     """Returns True if the job now holds a run. Caller has already applied
     the lane/cap gates. Sets state=dispatching BEFORE the gh call so a
     killed sweep cannot double-dispatch."""
@@ -2309,7 +2532,7 @@ def dispatch_one(job, jobs):
         if not acquire_lock():
             return False
         try:
-            return dispatch_one(job, jobs)
+            return dispatch_one(job, jobs, sole_lifter=sole_lifter)
         finally:
             release_lock()
     try:
@@ -2324,9 +2547,30 @@ def dispatch_one(job, jobs):
                     backend=disk.get("backend"))
         job.clear(); job.update(disk)
         return False
+    hold, hold_err = _dispatch_hold(disk)
+    if hold_err or (hold and sole_lifter != hold["sole_lifter"]):
+        # Spec 051, the last gate before gh, whoever called: a
+        # held record dispatches only for its named sole lifter,
+        # a malformed hold for nobody. The ordinary sweep passes
+        # no lifter, so it can never lift one.
+        ledger_soft("dispatch_refused_hold", job_id=job["id"],
+                    key=disk.get("key"),
+                    sole_lifter=(hold or {}).get("sole_lifter"),
+                    malformed=bool(hold_err), error=hold_err)
+        job.clear(); job.update(disk)
+        return False
     job.clear(); job.update(disk)
     job["state"] = "dispatching"
     job["dispatching_at"] = now_iso()
+    # job-timings/1, created at this claim for future dispatches
+    # only (spec 051). Payload stamps stay null: no runner wrapper
+    # returns payload exec/exit today, and GitHub run times are
+    # not substitutes. A retryable failure's next claim starts a
+    # fresh dict, so stamps never mix attempts.
+    job["timings"] = {"schema": "job-timings/1", "backend": "syncyard",
+                      "claim_at": now_ms_iso(),
+                      "payload_started_at_ms": None,
+                      "payload_finished_at_ms": None}
     if not save_job_safe(job, "pre_dispatch"):
         # Never dispatch what could not be recorded first:
         # the record on disk still reads submitted, so the job is
@@ -2404,7 +2648,9 @@ def dispatch_one(job, jobs):
         hold_path = hold_signal_path(job)
         if hold_path:
             gh_args += ["-f", "hold_file=" + hold_path]
+    job["timings"]["dispatch_call_started_at"] = now_ms_iso()
     rc, out, err = run_cmd(["gh"] + gh_args, timeout=60)
+    job["timings"]["dispatch_call_returned_at"] = now_ms_iso()
     run_id = None
     # Newer gh prints the created run URL on stdout - most robust capture.
     m = re.search(r"/actions/runs/(\d+)", out or "")
@@ -2707,7 +2953,8 @@ def _resolve_auto_jobs(jobs, locks, held_hosts):
     unmet-reason set, so a waiting job does not spam the
     ledger every sweep."""
     pending = [j for j in jobs
-               if j.get("state") == "submitted" and j.get("lane") is None]
+               if j.get("state") == "submitted" and j.get("lane") is None
+               and "dispatch_hold" not in j]
     if not pending:
         return
     hosts_state = load_hosts_state()
@@ -2763,8 +3010,11 @@ def _resolve_auto_jobs(jobs, locks, held_hosts):
                        program=job["program"], reasons=reasons)
 
 
-def dispatch_pass(jobs, runs_by_id):
-    """Returns number of jobs dispatched this sweep."""
+def dispatch_pass(jobs, runs_by_id, only_job_id=None, sole_lifter=None):
+    """Returns number of jobs dispatched this sweep. With
+    only_job_id (the sole lifter's explicit path, spec 051) the
+    pass considers that one job only and touches nothing else:
+    no auto routing, no stale-dispatching flags for other jobs."""
     dispatched = 0
     # Lane locks: expiry is evaluated at
     # dispatch time, at the head of the pass — an expired lock
@@ -2782,9 +3032,10 @@ def dispatch_pass(jobs, runs_by_id):
     # resolved job then faces every gate below exactly as an
     # explicit submission does; an unresolved one is skipped
     # by the loop and re-evaluated next pass.
-    _resolve_auto_jobs(jobs, locks, held_hosts)
+    if only_job_id is None:
+        _resolve_auto_jobs(jobs, locks, held_hosts)
     # Stale dispatching states: flag for a human, never auto-redispatch.
-    for j in jobs:
+    for j in jobs if only_job_id is None else []:
         if j["state"] == "dispatching" and not j.get("run_id"):
             age = minutes_between(parse_iso(j.get("dispatching_at")), now_dt())
             if age is not None and age > STALE_DISPATCHING_MIN:
@@ -2806,7 +3057,9 @@ def dispatch_pass(jobs, runs_by_id):
     # optimizer's unified key, evaluated once against a single
     # instant so the whole pass orders consistently.
     now = now_dt()
-    waiting = sorted([j for j in jobs if j["state"] == "submitted"],
+    waiting = sorted([j for j in jobs if j["state"] == "submitted"
+                      and (only_job_id is None
+                           or j["id"] == only_job_id)],
                      key=lambda j: dispatch_sort_key(j, now))
     # Admission under a pause/focus record is one rule,
     # evaluated before ordering: maintenance flows; a
@@ -2832,6 +3085,8 @@ def dispatch_pass(jobs, runs_by_id):
     for job in waiting:
         if job.get("lane") is None:
             continue  # auto job with no fit yet: waits
+        if "dispatch_hold" in job and sole_lifter is None:
+            continue  # spec 051: only its named lifter, explicitly
         maint = bool(job.get("maintenance"))
         if gate_active and not maint:
             if prec is None or focus_match(job, prec) is None:
@@ -2865,7 +3120,11 @@ def dispatch_pass(jobs, runs_by_id):
                    key=job["key"], workflow=job["workflow"],
                    script_sha256=job.get("script_sha256"))
             continue
-        if dispatch_one(job, jobs):
+        # The ordinary pass keeps the two-argument call shape
+        # existing callers and stubs use; only an explicit lift
+        # names a lifter.
+        if (dispatch_one(job, jobs) if sole_lifter is None
+                else dispatch_one(job, jobs, sole_lifter=sole_lifter)):
             dispatched += 1
             if lock_foreign_active and maint:
                 # the operator's class is
@@ -3835,6 +4094,11 @@ def watch_pass(jobs, runs_by_id):
         job["not_in_list_noted"] = False
         if not job.get("run_created_at"):
             job["run_created_at"] = run.get("createdAt")
+        if run.get("updatedAt"):
+            # Already in the batched list / per-id read: recording
+            # it costs no API call, and without it a late harvest
+            # is indistinguishable from a long run (spec 051).
+            job["run_updated_at"] = run.get("updatedAt")
         old_status = job.get("run_status")
         new_status = run.get("status")
         if new_status == "in_progress" and not job.get(
@@ -3850,8 +4114,13 @@ def watch_pass(jobs, runs_by_id):
                    conclusion=run.get("conclusion"))
         if new_status == "completed":
             job["run_conclusion"] = run.get("conclusion")
+            _timings = _job_timings(job)
             if not job.get("log_fetched_at"):
+                if _timings is not None:
+                    _timings["log_fetch_started_at"] = now_ms_iso()
                 fetch_log_once(job)
+                if _timings is not None:
+                    _timings["log_fetch_returned_at"] = now_ms_iso()
             if checkpoint_marker_seen(job):
                 # the job stopped itself at a
                 # cooperative checkpoint. A distinct terminal
@@ -3860,6 +4129,8 @@ def watch_pass(jobs, runs_by_id):
                 # conclusion is kept on the record verbatim.
                 job["state"] = "held_at_checkpoint"
                 job["held_at_checkpoint_at"] = now_iso()
+                if _timings is not None:
+                    _timings["queue_closed_at"] = now_ms_iso()
                 save_job_safe(job, "held_at_checkpoint")
                 ledger_soft("held_at_checkpoint", job_id=job["id"],
                        key=job["key"], run_id=job["run_id"],
@@ -3877,6 +4148,24 @@ def watch_pass(jobs, runs_by_id):
                 # harvested markers; the sweep's staging pass (and
                 # the staging-run verb) do the pulling.
                 staging_init(job)
+                _gap = minutes_between(
+                    parse_iso(job.get("run_updated_at")),
+                    parse_iso(job.get("completed_at")))
+                if _gap is not None:
+                    # Queue harvest gap: the run's last GitHub
+                    # update to this queue completion. A scheduler
+                    # that does not invoke the sweep shows up here,
+                    # never as payload runtime.
+                    job["harvest_gap_s"] = round(_gap * 60)
+                    ledger_soft("harvest_gap", job_id=job["id"],
+                                key=job["key"], run_id=job["run_id"],
+                                run_updated_at=job.get("run_updated_at"),
+                                completed_at=job.get("completed_at"),
+                                harvest_gap_s=job["harvest_gap_s"])
+                if _timings is not None:
+                    # Inside the closure mutation, immediately
+                    # before the save (job-timings/1).
+                    _timings["queue_closed_at"] = now_ms_iso()
                 save_job_safe(job, "completed")
         else:
             breaches += eval_watermarks(job, run)
@@ -4091,6 +4380,13 @@ def job_issues(j):
     for fl in j.get("flags", []):
         if fl.startswith("watermark"):
             out.append(fl.replace("_", " "))
+    _hold, _hold_err = _dispatch_hold(j)
+    if _hold_err:
+        out.append("malformed dispatch hold (%s); dispatches for nobody"
+                   % _hold_err)
+    elif _hold and j["state"] == "submitted":
+        out.append("sole-lifter dispatch hold: only %s may lift it"
+                   % _hold["sole_lifter"])
     if j.get("log_pending"):
         out.append("log harvest failed/pending (verdict not yet readable)")
     if j["state"] == "dispatching":
@@ -8168,8 +8464,8 @@ def snapshot_held(job, prec, stopped, held_hosts):
     pass state, not record state, and are not marks here —
     `gk status` likewise renders lock-held as a separate
     mark from held."""
-    if stopped:
-        return True
+    if stopped or "dispatch_hold" in job:
+        return True  # spec 051: malformed included, fail closed
     held = False
     if prec is not None and not job.get("maintenance"):
         held = focus_match(job, prec) is None
@@ -8407,6 +8703,14 @@ def main(argv=None):
                    help="human-set dispatch priority: "
                         "higher dispatches first; setting "
                         "it pins the job against the optimizer")
+    p.add_argument("--sole-lifter", default=None,
+                   help="sole-lifter dispatch hold (spec 051): the "
+                        "ordinary sweep never dispatches this job; "
+                        "only the named lifter may, via 'gk "
+                        "dispatch'. Lane-pinned, non-maintenance "
+                        "jobs only")
+    p.add_argument("--hold-reason", default=None,
+                   help="short reason recorded on the dispatch hold")
     p.set_defaults(fn=cmd_submit)
 
     p = sub.add_parser("pause")
@@ -8567,6 +8871,29 @@ def main(argv=None):
     p = sub.add_parser("cancel")
     p.add_argument("job", help="job id or key (local only, pre-dispatch)")
     p.set_defaults(fn=cmd_cancel)
+
+    p = sub.add_parser("dispatch-hold",
+                       help="set or clear a sole-lifter dispatch "
+                            "hold (spec 051), under the sweep lock")
+    p.add_argument("job", help="job id or key")
+    p.add_argument("--sole-lifter", default=None,
+                   help="the only lifter who may dispatch the job "
+                        "(required to set, and to clear a "
+                        "well-formed hold)")
+    p.add_argument("--hold-reason", default=None)
+    p.add_argument("--clear", action="store_true")
+    p.add_argument("--malformed", action="store_true",
+                   help="with --clear: deliberately clear a "
+                        "malformed hold")
+    p.set_defaults(fn=cmd_dispatch_hold)
+
+    p = sub.add_parser("dispatch",
+                       help="the sole lifter's explicit dispatch "
+                            "path (spec 051): held jobs only, "
+                            "every ordinary gate still binds")
+    p.add_argument("job", help="job id or key")
+    p.add_argument("--sole-lifter", required=True)
+    p.set_defaults(fn=cmd_dispatch)
 
     p = sub.add_parser("sweep")
     p.set_defaults(fn=cmd_sweep)
