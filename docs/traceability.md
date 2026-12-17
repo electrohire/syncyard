@@ -714,3 +714,11 @@ Claims cross-check: FRs in spec but not in aee-claims.json: none; claims without
 | FR-003 | spec-named: TC-2 |
 | FR-004 | spec-named: TC-3 |
 
+## 053-indexed-submit
+
+| FR | Coverage |
+|---|---|
+| FR-001 | spec-named: TC-1 |
+| FR-002 | spec-named: TC-1 |
+| FR-003 | spec-named: TC-2 |
+| FR-004 | spec-named: TC-3 |

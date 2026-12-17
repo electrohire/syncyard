@@ -1,0 +1,88 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "gatekeeper/gk.py active_jobs_indexed + _queue_index_load/save"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Battery gatekeeper/test_indexed_submit.py (TC-1): warm history not opened, same-size mtime-preserved rewrite re-parsed, corrupt/foreign index rebuilt loudly."
+    }
+   ],
+   "falsification_tests": [
+    "An inactive record served from the index after a rewrite, or a foreign index trusted"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/053-indexed-submit/spec.md#FR-001",
+   "stage": "created",
+   "status": "supported",
+   "text": "The active set is indexed by exact file identity, revalidated by stat, derived from and naming its own queue; a bad index rebuilds loudly."
+  },
+  {
+   "boundary": [
+    "gatekeeper/gk.py active_jobs_indexed + cmd_submit/cmd_adopt"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Battery gatekeeper/test_indexed_submit.py (TC-1): unreadable husk exit 5, nothing queued."
+    }
+   ],
+   "falsification_tests": [
+    "A submission queued beside an unreadable record that could hold its key"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/053-indexed-submit/spec.md#FR-002",
+   "stage": "created",
+   "status": "supported",
+   "text": "Unprovable queue records refuse submit and adopt whole, naming the record."
+  },
+  {
+   "boundary": [
+    "gatekeeper/gk.py _submit_lock + _cmd_submit_locked + _cmd_adopt_locked"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Battery gatekeeper/test_indexed_submit.py (TC-2): locked re-read sees the racer, adopt run-id duplicate, tampered read-back exit 4."
+    }
+   ],
+   "falsification_tests": [
+    "Two concurrent submits of one key both queued, or a read-back parsing the whole queue"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/053-indexed-submit/spec.md#FR-003",
+   "stage": "created",
+   "status": "supported",
+   "text": "Submit and adopt are serialized under a submit lock with a pre-save recheck and an own-record read-back verifying id, key, state and script hash."
+  },
+  {
+   "boundary": [
+    "gatekeeper/ + .github/workflows/ci.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Full gatekeeper battery (TC-3) and CI; diff audit shows no sweep, admission, workflow, ceiling or verdict change."
+    }
+   ],
+   "falsification_tests": [
+    "Any sweep or admission change riding along"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/053-indexed-submit/spec.md#FR-004",
+   "stage": "created",
+   "status": "supported",
+   "text": "Preservation: sweep and dispatch unchanged; old code ignores the index and lock file."
+  }
+ ]
+}

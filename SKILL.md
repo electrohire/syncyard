@@ -514,6 +514,13 @@ Every dispatch declares a lane. **No lane declared = not dispatched.**
   lock holder from the sibling owner record beside the lock
   directory, or says the owner is unknown; never put a file
   inside the lock directory, whose release is a bare `rmdir`.
+- **Submit is indexed and locked (spec 053).** Inactive queue
+  records are cached by exact file identity beside the queue and
+  revalidated by stat, so a submission parses only the active, the
+  changed and the unknown; the first submit after the index is lost
+  parses the queue once, loudly if the index was corrupt. An
+  unreadable queue record refuses submit and adopt with exit 5,
+  naming it: repair or remove that record, never route around it.
 
 ## Windowless supervision 
 
