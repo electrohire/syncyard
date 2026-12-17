@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Fixed
+- Spec 053, indexed submit (2026-12-17): `gk submit` no longer
+  parses the whole queue twice, nor `gk adopt` once. Records proved
+  inactive are indexed beside the queue by exact file identity
+  (device, inode, size, mtime_ns, ctime_ns) and revalidated by stat
+  on every scan, so a rewritten record is always re-parsed and a
+  corrupt or foreign index rebuilds loudly by one full parse. An
+  unreadable queue record now refuses submit and adopt with exit 5
+  instead of being skipped past a possible active duplicate. Submit
+  and adopt are serialized under a submit lock (never the sweep
+  lock), the duplicate check runs again immediately before the save,
+  and the read-back verifies only the record just written. Sweep and
+  dispatch admission are unchanged. New battery
+  `gatekeeper/test_indexed_submit.py`, run by CI. Not deployed by
+  this change.
 - Spec 052, the outbox byte cursor and sweep-lock owner
   (2026-12-16): outbox cursor and read markers carry a byte
   offset beside the authoritative line number, used only when it

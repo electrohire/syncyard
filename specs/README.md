@@ -55,6 +55,7 @@ keep it current when a spec lands (constitution section VII).
 | 050-exact-once-dispatch-guard | Exact-Once Dispatch Guard | yes |
 | 051-sole-lifter-dispatch-hold | Sole-Lifter Dispatch Hold and Harvest Gap | yes |
 | 052-outbox-cursor-lock-owner | Outbox Byte Cursor and Sweep-Lock Owner | yes |
+| 053-indexed-submit | Indexed Submit | yes |
 
 ## Numbering gaps (disposition, recorded 2026-12-02)
 

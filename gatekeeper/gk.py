@@ -21,6 +21,7 @@ Python 3 stdlib only.
 
 import argparse
 import base64
+import contextlib
 import hashlib
 import json
 import math
@@ -1653,6 +1654,187 @@ def load_jobs():
     return jobs
 
 
+
+# --- indexed submit (spec 053) ---------------------------------
+# Submit and adopt need only the ACTIVE set (a duplicate --key or
+# run id can only be active), but they parsed the whole queue, and
+# submit parsed it twice (duplicate check, then read-back).  With
+# thousands of completed records that is the whole history, read
+# on every submission.  Records proved inactive are indexed by
+# exact file identity (device, inode, size, mtime_ns, ctime_ns)
+# and revalidated by stat on every scan: any rewrite, including
+# one preserving size and mtime, changes ctime or inode and is
+# parsed again, so a record that leaves or re-enters the active
+# set is never served from the index.  The index is a cache beside
+# the queue, derived from QUEUE_DIR so a fixture queue can never
+# share a live one; a missing, unreadable or malformed index is
+# rebuilt by one full parse, loudly, never trusted.  An
+# unreadable or non-job queue record refuses the scan whole: it
+# could be the active duplicate, and skipping it (the bulk
+# loader's rule, right for reporting) would queue that duplicate.
+
+QUEUE_INDEX_SCHEMA = "syncyard-queue-inactive-index/1"
+
+
+def _queue_index_path():
+    return os.path.join(os.path.dirname(os.path.abspath(QUEUE_DIR)),
+                        ".queue-inactive-index.json")
+
+
+def _file_identity(st):
+    return [st.st_dev, st.st_ino, st.st_size,
+            st.st_mtime_ns, st.st_ctime_ns]
+
+
+def _queue_index_load():
+    path = _queue_index_path()
+    if not os.path.exists(path):
+        return {}
+    try:
+        with open(path, encoding="utf-8") as f:
+            v = json.load(f)
+    except (OSError, ValueError) as e:
+        print("WARNING: queue index unreadable (%s); rebuilding by "
+              "one full queue parse" % e, file=sys.stderr)
+        return {}
+    if not isinstance(v, dict) or v.get("schema") != QUEUE_INDEX_SCHEMA \
+            or v.get("queue") != os.path.realpath(QUEUE_DIR) \
+            or not isinstance(v.get("inactive"), dict) \
+            or any(not isinstance(k, str) or "/" in k
+                   or not isinstance(x, list) or len(x) != 5
+                   or not all(isinstance(i, int)
+                              and not isinstance(i, bool) for i in x)
+                   for k, x in v["inactive"].items()):
+        print("WARNING: queue index is not its schema for this "
+              "queue; rebuilding by one full queue parse",
+              file=sys.stderr)
+        return {}
+    return v["inactive"]
+
+
+def _queue_index_save(inactive):
+    # Cache only: a failed save costs a slower next submit, never
+    # a wrong one, so it is loud but not fatal.
+    path = _queue_index_path()
+    tmp = "%s.%d.tmp" % (path, os.getpid())
+    try:
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump({"schema": QUEUE_INDEX_SCHEMA,
+                       "queue": os.path.realpath(QUEUE_DIR),
+                       "inactive": inactive}, f, sort_keys=True)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    except OSError as e:
+        print("WARNING: queue index not saved (%s); the next submit "
+              "parses more of the queue" % e, file=sys.stderr)
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+
+
+def active_jobs_indexed():
+    """(active jobs, error).  Stats every record, parses only the
+    active, the changed and the unknown; error is a refusal line
+    when the active set cannot be proved."""
+    if not os.path.isdir(QUEUE_DIR):
+        return [], None
+    try:
+        names = sorted(n for n in os.listdir(QUEUE_DIR)
+                       if n.endswith(".json") and not n.startswith("."))
+    except OSError as e:
+        return [], "queue unreadable (%s)" % e
+    old = _queue_index_load()
+    inactive, active = {}, []
+    for name in names:
+        path = os.path.join(QUEUE_DIR, name)
+        for _attempt in range(3):
+            try:
+                st = os.stat(path)
+            except FileNotFoundError:
+                break       # removed since the listing; blocks nothing
+            except OSError as e:
+                return [], "queue record %s unstatable (%s)" % (name, e)
+            ident = _file_identity(st)
+            if old.get(name) == ident:
+                inactive[name] = ident
+                break
+            try:
+                with open(path, encoding="utf-8") as f:
+                    job = json.load(f)
+            except FileNotFoundError:
+                break
+            except (OSError, ValueError) as e:
+                return [], ("queue record %s unreadable (%s); it could "
+                            "be an active duplicate, so nothing is "
+                            "queued until it is repaired or removed"
+                            % (name, e))
+            try:
+                after = _file_identity(os.stat(path))
+            except OSError:
+                after = None
+            if after != ident:
+                continue    # rewritten mid-read: read the new record
+            if not isinstance(job, dict) \
+                    or not isinstance(job.get("state"), str) \
+                    or not job.get("id"):
+                return [], ("queue record %s is not a job object with "
+                            "id/state; the active set cannot be proved"
+                            % name)
+            if job["state"] in ACTIVE_STATES:
+                active.append(job)
+            else:
+                inactive[name] = ident
+            break
+        else:
+            return [], ("queue record %s kept changing under the "
+                        "scan; the active set cannot be proved" % name)
+    if inactive != old:
+        _queue_index_save(inactive)
+    return active, None
+
+
+@contextlib.contextmanager
+def _submit_lock():
+    """One submit/adopt at a time, so the duplicate check and the
+    save are one act: two concurrent submits of one key used to
+    both pass an unlocked check.  This is never the sweep lock (a
+    submission must not queue behind a sweep, and a sweep must not
+    wait on a submission); sweep state changes stay outside it, so
+    the check is run again immediately before the save and a job
+    the sweep finished mid-submit can only cause a safe refusal.
+    flock where the platform has it (released by the kernel if the
+    holder dies), a lock directory otherwise."""
+    base = os.path.dirname(os.path.abspath(QUEUE_DIR))
+    os.makedirs(base, exist_ok=True)
+    try:
+        import fcntl
+    except ImportError:
+        lock_dir = os.path.join(base, ".submit.lock")
+        deadline = time.monotonic() + 600
+        while True:
+            try:
+                os.mkdir(lock_dir)
+                break
+            except FileExistsError:
+                if time.monotonic() >= deadline:
+                    raise IOError("submit lock %s held for 600s"
+                                  % lock_dir)
+                time.sleep(0.05)
+        try:
+            yield
+        finally:
+            try:
+                os.rmdir(lock_dir)
+            except OSError:
+                pass
+        return
+    with open(os.path.join(base, ".submit.lock"), "a+") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
 def new_job_id(key):
     slug = re.sub(r"[^a-z0-9-]+", "-", key.lower()).strip("-")[:48] or "job"
     return "%s-%s-%s" % (now_dt().strftime("%Y%m%dT%H%M%SZ"), slug,
@@ -2065,7 +2247,15 @@ def cmd_dispatch(args):
 
 
 def cmd_submit(args):
-    jobs = load_jobs()
+    with _submit_lock():
+        return _cmd_submit_locked(args)
+
+
+def _cmd_submit_locked(args):
+    jobs, err = active_jobs_indexed()
+    if err:
+        print("REFUSED submit: %s" % err)
+        return 5
     dup = find_active(jobs, key=args.key)
     if dup:
         print("REFUSED duplicate key '%s': active job %s (state=%s, run_id=%s)"
@@ -2226,6 +2416,19 @@ def cmd_submit(args):
             job["image"] = image
         if getattr(args, "mounts", None):
             job["mounts"] = args.mounts
+    # Locked re-read immediately before the save (spec 053): the
+    # indexed scan is cheap, and it closes the window in which a
+    # mutator outside the submit lock (a sweep state change, an
+    # internal signal job) could have made this key active.
+    jobs, err = active_jobs_indexed()
+    if err:
+        print("REFUSED submit: %s" % err)
+        return 5
+    dup = find_active(jobs, key=args.key)
+    if dup:
+        print("REFUSED duplicate key '%s': active job %s (state=%s, run_id=%s)"
+              % (args.key, dup["id"], dup["state"], dup.get("run_id")))
+        return 3
     try:
         save_job(job)
     except (IOError, OSError) as exc:
@@ -2250,10 +2453,18 @@ def cmd_submit(args):
     ledger("submitted", job_id=job["id"], key=job["key"],
            program=job["program"], workflow=job["workflow"],
            lane=job["lane"], script_sha256=job["script_sha256"])
-    # a submission is only reported queued after the loader
-    # reads back the exact record that was written.
-    landed = find_active(load_jobs(), key=job["key"])
-    if (landed is None or landed["id"] != job["id"]
+    # a submission is only reported queued after the exact record
+    # written is read back from its own path (spec 053: one open,
+    # not a second whole-queue parse; the locked duplicate check
+    # above is what proves no other active record holds the key).
+    try:
+        with open(job_path(job["id"]), encoding="utf-8") as f:
+            landed = json.load(f)
+    except (OSError, ValueError):
+        landed = None
+    if (not isinstance(landed, dict) or landed.get("id") != job["id"]
+            or landed.get("key") != job["key"]
+            or landed.get("state") not in ACTIVE_STATES
             or landed.get("script_sha256") != job["script_sha256"]):
         print("ERROR: submission %s did not verify on read-back; "
               "it is NOT queued" % job["id"])
@@ -2265,7 +2476,15 @@ def cmd_submit(args):
 
 
 def cmd_adopt(args):
-    jobs = load_jobs()
+    with _submit_lock():
+        return _cmd_adopt_locked(args)
+
+
+def _cmd_adopt_locked(args):
+    jobs, err = active_jobs_indexed()
+    if err:
+        print("REFUSED adopt: %s" % err)
+        return 5
     dup = find_active(jobs, key=args.key)
     if dup:
         print("REFUSED duplicate key '%s': active job %s" % (args.key,
