@@ -505,6 +505,15 @@ Every dispatch declares a lane. **No lane declared = not dispatched.**
   anything scheduled ahead of the sweep needs a hard timeout.
   Future dispatches carry `timings` (`job-timings/1`); payload
   stamps stay null until a wrapper provides them verbatim.
+- **The outbox cursor seeks; the line is the authority
+  (spec 052).** Cursor and read markers carry `{"line", "byte"}`:
+  the byte is used only on a proved line boundary, a bad byte
+  falls back to the line scan, and a torn final ledger append is
+  re-read whole rather than acked past. The outbox loads only the
+  queue records its unread events name. A skipped sweep names the
+  lock holder from the sibling owner record beside the lock
+  directory, or says the owner is unknown; never put a file
+  inside the lock directory, whose release is a bare `rmdir`.
 
 ## Windowless supervision 
 

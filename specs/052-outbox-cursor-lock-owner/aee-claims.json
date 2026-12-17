@@ -1,0 +1,88 @@
+{
+ "claims": [
+  {
+   "boundary": [
+    "gatekeeper/gk.py _outbox_marker + _ledger_tail + cmd_outbox"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Battery gatekeeper/test_pause_fix.py (TC-1): init, legacy marker, observed-only ack, refusal and force, torn append, bad byte fallback."
+    }
+   ],
+   "falsification_tests": [
+    "A bad byte offset skipping or replaying events, or a torn append acked past"
+   ],
+   "id": "FR-001",
+   "kind": "requirement",
+   "source_ref": "specs/052-outbox-cursor-lock-owner/spec.md#FR-001",
+   "stage": "created",
+   "status": "supported",
+   "text": "The outbox cursor seeks and the line stays the authority: byte used only on a proved line boundary, legacy markers work, only newline-terminated lines consumed, ack covers only the observed read."
+  },
+  {
+   "boundary": [
+    "gatekeeper/gk.py _load_named_jobs + cmd_outbox"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Battery gatekeeper/test_pause_fix.py (TC-1): named loads, traversal and id-mismatch skip, non-job events; test_audit_fixes.py assertions unchanged on real records."
+    }
+   ],
+   "falsification_tests": [
+    "An outbox read parsing the whole queue, or a traversal id reaching outside the queue directory"
+   ],
+   "id": "FR-002",
+   "kind": "requirement",
+   "source_ref": "specs/052-outbox-cursor-lock-owner/spec.md#FR-002",
+   "stage": "created",
+   "status": "supported",
+   "text": "The outbox loads only the records its unread events name, by job_path(id), skipping unsafe, unreadable, and mismatched records."
+  },
+  {
+   "boundary": [
+    "gatekeeper/gk.py _write_lock_owner + lock_owner + acquire_lock + release_lock"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Battery gatekeeper/test_pause_fix.py (TC-2): sibling owner record, empty lock directory, stale record not attributed to a foreign holder, held lock refused."
+    }
+   ],
+   "falsification_tests": [
+    "A file inside the lock directory breaking rmdir, or a crashed holder's record attributed to a later holder"
+   ],
+   "id": "FR-003",
+   "kind": "requirement",
+   "source_ref": "specs/052-outbox-cursor-lock-owner/spec.md#FR-003",
+   "stage": "created",
+   "status": "supported",
+   "text": "Sweep-lock contention names its holder best effort: mtime-stamped sibling owner record, never inside the lock directory, attribution never gating the lock."
+  },
+  {
+   "boundary": [
+    "gatekeeper/ + .github/workflows/ci.yml"
+   ],
+   "conflicts_with": [],
+   "depends_on": [],
+   "evidence": [
+    {
+     "ref": "Admission fixtures in gatekeeper/test_pause_fix.py (TC-3), the full gatekeeper battery on real disk, and CI; diff audit shows no admission, workflow, ceiling, or verdict change."
+    }
+   ],
+   "falsification_tests": [
+    "Any admission, lane, workflow, ceiling, or verdict change riding along, or an admission switch created"
+   ],
+   "id": "FR-004",
+   "kind": "requirement",
+   "source_ref": "specs/052-outbox-cursor-lock-owner/spec.md#FR-004",
+   "stage": "created",
+   "status": "supported",
+   "text": "Preservation: dispatch admission unchanged and pinned on fixtures, external-backend holding records counting by state and run status; nothing deployed or enabled."
+  }
+ ]
+}
