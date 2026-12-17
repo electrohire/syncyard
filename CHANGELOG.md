@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Fixed
+- Spec 052, the outbox byte cursor and sweep-lock owner
+  (2026-12-16): outbox cursor and read markers carry a byte
+  offset beside the authoritative line number, used only when it
+  still proves out as a line boundary, so a read seeks instead
+  of rescanning the whole ledger; legacy line-only markers keep
+  working, only newline-terminated lines are consumed (a torn
+  final append is no longer acked past), and an ack still covers
+  only what the last plain read observed. The outbox loads only
+  the queue records its unread events name, by `job_path(id)`,
+  skipping unsafe, unreadable, and id-mismatched records. Sweep
+  lock contention now names its holder from a best-effort,
+  mtime-stamped sibling owner record, never a file inside the
+  lock directory. Dispatch admission is unchanged and pinned by
+  fixture; no admission switch is created. New battery
+  `gatekeeper/test_pause_fix.py`, run by CI; the audit battery's
+  outbox fixture writes real queue records, assertions unchanged.
+  Not deployed by this change.
 ### Added
 - Spec 051, the sole-lifter dispatch hold and harvest gap
   (2026-12-16): a machine-readable `dispatch_hold` queue field

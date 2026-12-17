@@ -93,7 +93,16 @@ def outbox_job(job_id, key):
 
 JOB_O1 = outbox_job("20260101T000000Z-outbox-one-aaa111", "outbox-one")
 JOB_O2 = outbox_job("20260101T000001Z-outbox-two-bbb222", "outbox-two")
-gk.load_jobs = lambda: [JOB_O1, JOB_O2]
+# Real queue records, written through save_job (2026-12-16 pause
+# fix): the outbox loads only the records its unread events name,
+# by job_path(id), instead of parsing the whole queue. A load_jobs
+# stub would fixture jobs that exist nowhere in the state model
+# and pin the outbox to the bulk loader it no longer uses; every
+# assertion below is unchanged.
+gk.QUEUE_DIR = os.path.join(outbox_dir, "queue")
+os.makedirs(gk.QUEUE_DIR)
+gk.save_job(JOB_O1)
+gk.save_job(JOB_O2)
 
 
 def ledger_line(job):

@@ -39,6 +39,11 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 QUEUE_DIR = os.path.join(BASE, "queue")
 LEDGER = os.path.join(BASE, "ledger.jsonl")
 LOCK_DIR = os.path.join(BASE, ".sweep.lock")
+# Owner attribution is a SIBLING of the lock dir, never inside it:
+# gk's stale steal and release, and an external dispatcher's
+# release, are bare os.rmdir(LOCK_DIR), which a file inside the dir
+# would break permanently (2026-12-16 pause fix).
+LOCK_OWNER_FILE = LOCK_DIR + ".owner.json"
 _SWEEP_LOCK_HELD = False  # this process holds LOCK_DIR (acquire_lock)
 PAUSE_FILE = os.path.join(BASE, "PAUSED.json")
 # Staged hold-signal writer scripts; durable
@@ -1236,6 +1241,90 @@ def cmd_purge(args):
     return 0
 
 
+def _outbox_marker(path):
+    """(line, byte-or-None) from an outbox cursor/read file, or None.
+    Pre-2026-12-16 markers carry only {"line": N}; new markers also
+    carry the byte offset of that line boundary, so a read seeks
+    instead of scanning the whole (84 MB and growing) ledger."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            rec = json.load(f)
+        line = int(rec["line"])
+        byte = rec.get("byte")
+        byte = int(byte) if byte is not None else None
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return None
+    if line < 0 or (byte is not None and byte < 0):
+        return None
+    return line, byte
+
+
+def _ledger_tail(line, byte):
+    """Complete ledger lines past (line, byte), plus the (line, byte)
+    boundary this read observed. Append-only ledger, snapshot size
+    taken once: events appended mid-read stay owed. Only newline-
+    terminated lines are consumed, so a torn final append is re-read
+    whole next pass instead of being acked past. A byte offset that
+    no longer lands on a line boundary (truncation, replacement,
+    corrupt marker) falls back to the line number and a full scan:
+    the line stays the authority, the byte is only an accelerator."""
+    try:
+        f = open(LEDGER, "rb")
+    except OSError:
+        return [], 0, 0
+    with f:
+        size = os.fstat(f.fileno()).st_size
+        start = None
+        if byte is not None and byte <= size:
+            if byte == 0:
+                start = 0
+            else:
+                f.seek(byte - 1)
+                if f.read(1) == b"\n":
+                    start = byte
+        if start is None:
+            # Line-authoritative scan (legacy marker or bad byte).
+            f.seek(0)
+            seen, pos, out = 0, 0, []
+            while pos < size:
+                raw = f.readline(size - pos)
+                if not raw.endswith(b"\n"):
+                    break
+                pos += len(raw)
+                seen += 1
+                if seen > line:
+                    out.append(raw.decode("utf-8", "replace"))
+            return out, seen, pos
+        f.seek(start)
+        data = f.read(size - start)
+        cut = data.rfind(b"\n") + 1
+        data = data[:cut]
+        lines = data.decode("utf-8", "replace").splitlines(True)
+        return lines, line + len(lines), start + cut
+
+
+def _load_named_jobs(job_ids):
+    """Full records for exactly these ids. save_job writes every
+    record at job_path(id), so a named record is one open, not a
+    parse of the whole queue (160 MB / 4,272 records at 2026-12-16).
+    Ids that are not plain record names, unreadable records, and
+    records whose own id disagrees with the filename are skipped,
+    exactly as load_jobs skips what it cannot trust."""
+    jobs = {}
+    for jid in job_ids:
+        if not isinstance(jid, str) or not jid or "/" in jid \
+                or "\\" in jid or jid in (".", ".."):
+            continue
+        try:
+            with open(job_path(jid), encoding="utf-8") as f:
+                job = json.load(f)
+        except (OSError, ValueError):
+            continue
+        if isinstance(job, dict) and job.get("id") == jid:
+            jobs[jid] = job
+    return jobs
+
+
 def cmd_outbox(args):
     """Push-notification outbox. Reads ledger events past the stored
     cursor and prints, grouped by each job's notify_chat, the pushes
@@ -1246,26 +1335,20 @@ def cmd_outbox(args):
     --ack advances the cursor once the caller has delivered the
     pushes; delivery itself is the caller's act (the coordination
     chat forwards each group into the named chat)."""
-    try:
-        with open(LEDGER, encoding="utf-8") as f:
-            lines = f.readlines()
-    except OSError:
-        lines = []
-    cursor = None
-    if os.path.isfile(OUTBOX_CURSOR):
-        try:
-            with open(OUTBOX_CURSOR, encoding="utf-8") as f:
-                cursor = int(json.load(f)["line"])
-        except (OSError, ValueError, KeyError, TypeError):
-            cursor = None
-    if cursor is None:
-        _write_text_file(OUTBOX_CURSOR, json.dumps({"line": len(lines)}))
+    marker = _outbox_marker(OUTBOX_CURSOR) \
+        if os.path.isfile(OUTBOX_CURSOR) else None
+    if marker is None:
+        _lines, end_line, end_byte = _ledger_tail(0, 0)
+        _write_text_file(OUTBOX_CURSOR,
+                         json.dumps({"line": end_line, "byte": end_byte}))
         print("OUTBOX initialized at line %d (history not replayed)"
-              % len(lines))
+              % end_line)
         return 0
+    cursor, cursor_byte = marker
+    lines, end_line, end_byte = _ledger_tail(cursor, cursor_byte)
     if args.ack:
         if getattr(args, "force_ack", False):
-            ack_line = len(lines)
+            ack_line, ack_byte = end_line, end_byte
         else:
             # Ack only what the last plain read observed (OUTBOX_READ),
             # not the ledger end at ack time: events landing between a
@@ -1274,45 +1357,55 @@ def cmd_outbox(args):
             # ack (audit F3): silently falling back to the ledger end
             # would reintroduce the swallow this fix removed. The
             # operator override is the explicit --force-ack flag.
-            ack_line = None
-            try:
-                with open(OUTBOX_READ, encoding="utf-8") as f:
-                    ack_line = int(json.load(f)["line"])
-                if ack_line < 0:
-                    ack_line = None
-            except (OSError, ValueError, KeyError, TypeError):
-                ack_line = None
-            if ack_line is None:
+            read = _outbox_marker(OUTBOX_READ)
+            if read is None:
                 print("REFUSED OUTBOX ACK: no valid read marker at %s "
                       "— run a plain `outbox` read first so the ack "
                       "covers only what was observed, or pass "
                       "--force-ack to ack to the ledger end (%d) "
-                      "explicitly." % (OUTBOX_READ, len(lines)))
+                      "explicitly." % (OUTBOX_READ, end_line))
                 return 2
-            ack_line = min(ack_line, len(lines))
-        _write_text_file(OUTBOX_CURSOR, json.dumps({"line": ack_line}))
+            ack_line, ack_byte = read
+            if ack_line >= end_line:
+                ack_line, ack_byte = end_line, end_byte
+            elif ack_byte is not None:
+                # Keep the accelerator only if it still proves out
+                # as this line's boundary; otherwise the next read
+                # re-derives it from the line number.
+                _t, _l, _b = _ledger_tail(ack_line, ack_byte)
+                if _l != end_line or _b != end_byte:
+                    ack_byte = None
+        rec = {"line": ack_line}
+        if ack_byte is not None:
+            rec["byte"] = ack_byte
+        _write_text_file(OUTBOX_CURSOR, json.dumps(rec))
         print("OUTBOX ACK line=%d" % ack_line)
         return 0
-    # Record the line this read observed, so a later --ack advances
-    # the cursor only to here (see the note at OUTBOX_CURSOR). The
-    # marker is advisory for ack; the listing is the product, so a
-    # failed marker write warns and never fails the read (audit F2 —
-    # during a write-denial wave the read itself used to fail and no
-    # notifications could be listed at all).
+    # Record the boundary this read observed, so a later --ack
+    # advances the cursor only to here (see the note at
+    # OUTBOX_CURSOR). The marker is advisory for ack; the listing is
+    # the product, so a failed marker write warns and never fails
+    # the read (audit F2 — during a write-denial wave the read itself
+    # used to fail and no notifications could be listed at all).
     try:
-        _write_text_file(OUTBOX_READ, json.dumps({"line": len(lines)}))
+        _write_text_file(OUTBOX_READ,
+                         json.dumps({"line": end_line, "byte": end_byte}))
     except (IOError, OSError) as exc:
         print("WARNING: could not record the outbox read marker "
               "(%s); the listing stands, but a later --ack will "
               "refuse until a read marker lands." % exc,
               file=sys.stderr)
-    jobs = {j["id"]: j for j in load_jobs()}
-    groups = {}
-    for raw in lines[cursor:]:
+    events = []
+    for raw in lines:
         try:
             ev = json.loads(raw)
         except ValueError:
             continue
+        if isinstance(ev, dict):
+            events.append(ev)
+    jobs = _load_named_jobs({ev.get("job_id") for ev in events})
+    groups = {}
+    for ev in events:
         # Lane-lock notices: lock events
         # carry their notice address on the event itself —
         # there is no single job to look up — and are owed
@@ -4175,11 +4268,41 @@ def watch_pass(jobs, runs_by_id):
 
 # --- sweep: main ------------------------------------------------------------
 
+def _write_lock_owner():
+    """Best-effort owner attribution beside the lock dir. The lock
+    dir's mtime is stamped in, so a reader can tell this holder's
+    record from a crashed holder's leavings or a foreign holder
+    (an external dispatcher takes the same lock and writes no
+    owner file). Attribution never gates the lock itself."""
+    try:
+        rec = {"pid": os.getpid(),
+               "verb": sys.argv[1] if len(sys.argv) > 1 else None,
+               "started_at": now_iso(),
+               "lock_mtime_ns": os.stat(LOCK_DIR).st_mtime_ns}
+        _write_text_file(LOCK_OWNER_FILE, json.dumps(rec, sort_keys=True))
+    except (OSError, IOError):
+        pass
+
+
+def lock_owner():
+    """The current holder's owner record, or None when absent,
+    unreadable, or stamped for a different lock dir instance."""
+    try:
+        with open(LOCK_OWNER_FILE, encoding="utf-8") as f:
+            rec = json.load(f)
+        if rec.get("lock_mtime_ns") != os.stat(LOCK_DIR).st_mtime_ns:
+            return None
+        return rec
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
 def acquire_lock():
     global _SWEEP_LOCK_HELD
     try:
         os.mkdir(LOCK_DIR)
         _SWEEP_LOCK_HELD = True
+        _write_lock_owner()
         return True
     except FileExistsError:
         age = minutes_between(
@@ -4190,6 +4313,7 @@ def acquire_lock():
                 os.rmdir(LOCK_DIR)
                 os.mkdir(LOCK_DIR)
                 _SWEEP_LOCK_HELD = True
+                _write_lock_owner()
                 return True
             except OSError:
                 return False
@@ -4208,6 +4332,12 @@ def release_lock():
     if not _SWEEP_LOCK_HELD:
         return
     _SWEEP_LOCK_HELD = False
+    owner = lock_owner()
+    if owner is not None and owner.get("pid") == os.getpid():
+        try:
+            os.unlink(LOCK_OWNER_FILE)
+        except OSError:
+            pass
     try:
         os.rmdir(LOCK_DIR)
     except OSError:
@@ -4252,7 +4382,13 @@ def maybe_settle_drain(jobs=None):
 
 def cmd_sweep(_args):
     if not acquire_lock():
-        print("SWEEP skipped: another sweep holds the lock")
+        owner = lock_owner()
+        print("SWEEP skipped: another sweep holds the lock (%s)"
+              % ("pid=%s verb=%s since=%s"
+                 % (owner.get("pid"), owner.get("verb"),
+                    owner.get("started_at")) if owner
+                 else "owner unknown: foreign holder or no owner "
+                      "record"))
         return 0
     try:
         stopped = stop_state()
